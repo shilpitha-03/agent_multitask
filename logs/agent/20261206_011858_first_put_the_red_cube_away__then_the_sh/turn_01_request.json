@@ -1,0 +1,4 @@
+{
+  "role": "user",
+  "content": "Instruction from the operator: first put the red cube away, then the sharpener, then the yellow cube\n\nRobot state: not holding anything; vision calls used 0/25\n\nWrite the first code block."
+}

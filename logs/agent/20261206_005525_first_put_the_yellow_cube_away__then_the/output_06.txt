@@ -1,0 +1,2 @@
+err no safe path to the scene pose: no safe path: joint jump 36 deg between waypoints; tilting rise: IK error 5.0 mm; direct move passes -10 mm over the brown cup rim (< 20)
+err2 no pose 'search_centre' in poses.yaml (have: home_look, scene, search_left, search_right, verify_brown_cup, verify_red_cup, rest); record it with: python tools/pose_arm.py --save search_centre

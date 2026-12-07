@@ -1,0 +1,2 @@
+time,run_dir,query,model,found,confidence,x_mm,y_mm,yaw_deg,mask_dx_mm,mask_dy_mm,plan_ok,plan_problem,tilt_deg,executed,grip_after_close,grip_after_lift,outcome
+2026-12-05T17:43:57,/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/pick/20261205_174357_yellow_cube,yellow cube,claude-sonnet-5-5,True,0.9,202.9,29.3,3.6,-0.1,-0.6,True,,0,True,3.9,,missed

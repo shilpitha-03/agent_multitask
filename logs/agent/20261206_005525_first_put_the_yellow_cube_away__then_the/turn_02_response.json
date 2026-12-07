@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.98,
+    "input_tokens": 4,
+    "output_tokens": 65,
+    "cache_read_tokens": 3101,
+    "cache_write_tokens": 559,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nlook(\"home_look\")\nr = pick(\"yellow cube\")\nprint(r)\nif r == \"picked\":\n    print(place_in(destination_for(\"yellow cube\")))\n```",
+      "type": "text"
+    }
+  ]
+}

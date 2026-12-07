@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.66,
+    "input_tokens": 4,
+    "output_tokens": 142,
+    "cache_read_tokens": 5795,
+    "cache_write_tokens": 310,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "```python\nfor p in [\"search_right\", \"search_left\", \"rest\"]:\n    try:\n        print(look(p))\n        break\n    except Exception as e:\n        print(\"err\", p, e)\n```\nThat's the plan; send it.\n\n\nREGENERATE\n```python\nfor p in [\"search_right\", \"search_left\", \"rest\"]:\n    try:\n        print(look(p))\n        break\n    except Exception as e:\n        print(\"err\", p, e)\n```",
+      "type": "text"
+    }
+  ]
+}

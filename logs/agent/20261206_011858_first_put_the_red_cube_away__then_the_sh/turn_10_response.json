@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.42,
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_read_tokens": 9828,
+    "cache_write_tokens": 401,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The red cube and yellow cube are verified in the brown cup, and the sharpener is off the table and was seen in the red cup on a second verification (the first check said it was not there, and the final scene view cannot see it). The arm is back at rest.",
+      "type": "text"
+    }
+  ]
+}

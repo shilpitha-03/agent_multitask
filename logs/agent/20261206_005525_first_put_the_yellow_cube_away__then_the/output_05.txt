@@ -1,0 +1,2 @@
+
+ERROR: SkillError: no safe path to the home_look pose: no safe path: IK error 4.3 mm; tilting rise: IK error 3.3 mm; direct move passes -3 mm over the brown cup rim (< 20) (your code, line 1: )

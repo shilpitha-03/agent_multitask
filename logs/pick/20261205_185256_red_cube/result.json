@@ -1,0 +1,42 @@
+[
+  {
+    "time": "2026-12-05T18:52:56",
+    "run_dir": "/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/pick/20261205_185256_red_cube",
+    "mode": "pick",
+    "query": "red cube",
+    "model": "claude-sonnet-5-5",
+    "executed": true,
+    "table_z_mm": 0.0,
+    "confidence": 0.85,
+    "found": true,
+    "mask_dx_mm": -2.4,
+    "mask_dy_mm": 0.8,
+    "x_mm": 207.9,
+    "y_mm": 34.3,
+    "yaw_deg": -4.5,
+    "plan_ok": true,
+    "plan_problem": "",
+    "tilt_deg": 0,
+    "closeup_x_mm": 214.7,
+    "closeup_y_mm": 37.9,
+    "correction_mm": 7.7,
+    "tcp_meas_mm": [
+      192.6,
+      39.3,
+      11.8
+    ],
+    "tcp_err_mm": [
+      -3.6,
+      0.7,
+      -0.7
+    ],
+    "target_mm": [
+      196.2,
+      38.6,
+      12.5
+    ],
+    "grip_after_close": 3.6,
+    "grip_after_lift": 3.6,
+    "outcome": "picked, put back"
+  }
+]

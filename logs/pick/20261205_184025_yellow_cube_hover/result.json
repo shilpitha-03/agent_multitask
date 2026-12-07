@@ -1,0 +1,37 @@
+[
+  {
+    "time": "2026-12-05T18:40:25",
+    "run_dir": "/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/pick/20261205_184025_yellow_cube_hover",
+    "mode": "hover",
+    "query": "yellow cube",
+    "model": "claude-sonnet-5-5",
+    "executed": true,
+    "table_z_mm": 0.0,
+    "confidence": 0.93,
+    "found": true,
+    "mask_dx_mm": 0.9,
+    "mask_dy_mm": 0.6,
+    "x_mm": 202.1,
+    "y_mm": 96.7,
+    "yaw_deg": -4.5,
+    "target_mm": [
+      202.1,
+      96.7,
+      40.0
+    ],
+    "plan_ok": true,
+    "plan_problem": "",
+    "tilt_deg": 5,
+    "tcp_meas_mm": [
+      201.7,
+      93.7,
+      39.4
+    ],
+    "tcp_err_mm": [
+      -0.7,
+      -2.5,
+      -0.6
+    ],
+    "outcome": "hovered"
+  }
+]

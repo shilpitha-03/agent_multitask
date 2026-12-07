@@ -1,0 +1,35 @@
+{
+  "detection": {
+    "query": "yellow cube",
+    "found": false,
+    "center_px": null,
+    "bbox_px": null,
+    "angle_deg": null,
+    "confidence": 0.0,
+    "notes": "",
+    "image_wh": [
+      480,
+      640
+    ],
+    "backend": "claude",
+    "model": "claude-sonnet-5-5",
+    "latency_s": 0.6746511459350586,
+    "attempts": 1,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0
+    },
+    "raw": [],
+    "request_ids": [],
+    "error": "TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted\""
+  },
+  "locate": {
+    "found": false,
+    "xyz": null,
+    "yaw": null,
+    "score": 0.0,
+    "why": "TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted\""
+  }
+}

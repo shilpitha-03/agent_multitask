@@ -1,0 +1,92 @@
+[
+  {
+    "latency_s": 1.48,
+    "input_tokens": 4,
+    "output_tokens": 30,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3205,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.41,
+    "input_tokens": 4,
+    "output_tokens": 96,
+    "cache_read_tokens": 3205,
+    "cache_write_tokens": 560,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.57,
+    "input_tokens": 4,
+    "output_tokens": 107,
+    "cache_read_tokens": 3765,
+    "cache_write_tokens": 1315,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.89,
+    "input_tokens": 4,
+    "output_tokens": 203,
+    "cache_read_tokens": 5080,
+    "cache_write_tokens": 355,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 3.53,
+    "input_tokens": 4,
+    "output_tokens": 428,
+    "cache_read_tokens": 5435,
+    "cache_write_tokens": 459,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.31,
+    "input_tokens": 4,
+    "output_tokens": 61,
+    "cache_read_tokens": 5894,
+    "cache_write_tokens": 1749,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.92,
+    "input_tokens": 4,
+    "output_tokens": 132,
+    "cache_read_tokens": 7643,
+    "cache_write_tokens": 391,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.58,
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_read_tokens": 8034,
+    "cache_write_tokens": 468,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.18,
+    "input_tokens": 4,
+    "output_tokens": 46,
+    "cache_read_tokens": 8502,
+    "cache_write_tokens": 1326,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.42,
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_read_tokens": 9828,
+    "cache_write_tokens": 401,
+    "stop_reason": "end_turn",
+    "request_id": null
+  }
+]

@@ -1,0 +1,4 @@
+[locate] pencil sharpener at (208, 27) mm, yaw 64.4, check double_call ok
+True None [207.5, 26.7, 12.0] 64.4 {'method': 'double_call', 'ok': True, 'diff_mm': 0.0}
+[pick] plan failed: pick: jaw tips 15.6 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)
+plan failed: pick: jaw tips 15.6 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)

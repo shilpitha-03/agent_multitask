@@ -1,0 +1,4 @@
+[1/1] Move to the verify_brown_cup pose
+[look] at verify_brown_cup, gripper point [357.9, 44.4, 84.8] mm
+[verify_in] yellow cube in brown cup: False (The yellow cube sits on the table below the cup, outside it, while the cup's opening shows only the dark table and blue inner wall.)
+{'inside': False, 'confidence': 0.95, 'notes': "The yellow cube sits on the table below the cup, outside it, while the cup's opening shows only the dark table and blue inner wall.", 'image': '/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/agent/20261206_005525_first_put_the_yellow_cube_away__then_the/skills/008_verify_yellow_cube_in_brown_cup.png'}

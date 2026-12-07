@@ -1,0 +1,67 @@
+{
+  "created": "2026-12-05T16:36:36",
+  "files": {
+    "camera_matrix.npy": {
+      "source": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/camera_matrix.npy",
+      "sha256": "586f5b14692f1bb5c40decbc45e6399ee4ebc8e9e598a3187a10685de040bdee",
+      "source_mtime": "2026-10-09T13:18:03"
+    },
+    "dist_coeffs.npy": {
+      "source": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/dist_coeffs.npy",
+      "sha256": "24463ba25b8e97704b23e8b941c779e4cc9895160435308e0d2cef0bd7fc3689",
+      "source_mtime": "2026-10-09T13:18:03"
+    },
+    "T_gripper_camera.npy": {
+      "source": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/outputs/T_gripper_camera.npy",
+      "sha256": "847c757d095e955ef03ad988882edb4b15ae52dae9f6e6907295b442603d446a",
+      "source_mtime": "2026-10-27T17:07:30"
+    },
+    "so101_new_calib.urdf": {
+      "source": "/home/shilpitha/Documents/so101/SO-ARM100/Simulation/SO101/so101_new_calib.urdf",
+      "sha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+      "source_mtime": "2026-10-16T18:27:42"
+    },
+    "so101_new_calib_kinematic.urdf": {
+      "source": "derived from so101_new_calib.urdf (visual/collision removed)",
+      "sha256": "e77f95fce249f1fe84dd50a33d982920f60da7fa259e9a0b18b77870bd86c5c4"
+    }
+  },
+  "image_size_wh": [
+    640,
+    480
+  ],
+  "image_rotation": 0,
+  "camera_open": "cv2.VideoCapture(dev, cv2.CAP_V4L2), no size/fourcc set (driver default 640x480)",
+  "distortion_model": "opencv plumb_bob (k1, k2, p1, p2, k3)",
+  "ee_frame": "gripper_frame_link",
+  "hand_eye_meaning": "T_gripper_camera = pose of the OpenCV camera frame in gripper_frame_link (tip_offset 0), metres",
+  "hand_eye_method": "DANIILIDIS (02_run_handeye_calibration.py, 31 samples)",
+  "joint_offsets_deg_at_calibration": [
+    0.48,
+    106.07,
+    -89.05,
+    1.36,
+    -0.13
+  ],
+  "K": [
+    [
+      571.5156447306126,
+      0.0,
+      295.04986133246734
+    ],
+    [
+      0.0,
+      570.0690771921373,
+      288.1684737997848
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "notes": [
+    "Verified 2026-12-05: re-estimating the ChArUco poses on data/images with camera_matrix.npy reproduces the stored T_camera_charuco exactly; *_standard_5coef.npy is off by 23-28 mm.",
+    "FK of SO101Kinematics(tip_offset_m=0) reproduces every stored T_base_gripper (0.0 mm)."
+  ]
+}

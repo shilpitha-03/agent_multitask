@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.18,
+    "input_tokens": 4,
+    "output_tokens": 46,
+    "cache_read_tokens": 8502,
+    "cache_write_tokens": 1326,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nr = scene_report(move=True)\nprint(r[\"objects\"], r[\"notes\"])\ngo_rest()\n```",
+      "type": "text"
+    }
+  ]
+}

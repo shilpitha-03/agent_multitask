@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.09,
+    "input_tokens": 4,
+    "output_tokens": 206,
+    "cache_read_tokens": 4884,
+    "cache_write_tokens": 543,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSiQcKEAgUGAI4AUIIdGhpbmtpbmcSDO1bc/eFcqhSyjbuJhoMhAmxFS1I3q0mHeHgIjDjHA6JXQXbnxuVWkchUj9YKn8LN1VEWZ7+ws2zpxRbZOVA6oZeJ7T3mWd41/2EDMMqpgbWhw+VzCtitCGnEW1jrNSZRTu37ZKLCst9uLofAAg2+CLn16oBQyWAX3Y1tllI7VYYK24ELXlsdrakQi8PWTbVQnOuTYnPofoTNAP7vOCRiRl15hvrhtCI/1ym0QLOvtkuS9HmzvOpvJU6HmtUPh3JfCS34Soeccg1VDYud4sxQeo2QfZRYUU70M1NeqkXyJ7uLXqA5XzR7o3FYe346u0T85BPR8hsiXYh5sh6xhbK5rmVL/nk4TT7vdHSY04RwHJZXFT3wzd2/ljiLRybsJGObxbLABMRDwy99EoVpHGQh8MTkJgOdIsz8mtuk/XBj+guhmRfU2qA2rx3l29JbIIYGIbtfXsWfi9hg/a56KYqBsdYFIXMJGB8pWhpyjNB1OsO+gv2TdXT2dknxCC25cIU/k4ejbhIFkiIbEjAij59t85d1oiuDCFMIUyaQR65fSmAo4vKF5Ht9xJP1P33iqLgQOSUium4NmXRyjT7RnvEjBTZFy5nEat3GpHH+1SE+rwWQP6JpNzYccdNbGQ/IyuRdqviKoLWMslB/FcEWJ/1/oYAJeP/DkEZOixyhxOSdZzqeRttgBTH86WK1RMTy+U09fxf6cKc4MwWP+QNsEY8VP7wNdIv4pJY5rf67Fpna7GYvn+EB70XEe+b2nExBE9CApA4HFfI/zX0nMDEkCQ2YwIDnvNB3UeKVfcjCyUCmvsZvCopbdA5e6Jadxumt4BNBb9S6MoLBqZSLiULzeqePnN7ypZ/vXTQb2IVe6uxd9qcpzYU9ro3WGaDAgN7lH8fCnjVI8XojX8+GPkX01x6rzyCmbTM6NxOUBoTKllcByms2iOs6JOX5+xspHIwPeZ4dhypprhvY5xKvmTFXZr4YbM3GTGaM2cXAih+3F7l3ktltBuwRj4qczOajxWNw/x01fJXpLdQi202FlF9RPhUSPZNepPMF4ENSfWD4f3yBCmeyVjzTD3T00o2v4Y23GtUcSgf8kGyVQh+O+4peQg4B2ocIoy0O/4TompurGetW2Kp2FlOnyiMO6cbJx01UQuDIYuliqvFEWgm6cDyc/0WwGU9XqaZORgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nlook(\"home_look\")\nr = search(\"yellow cube\")\nprint(r[\"found\"], r[\"xyz_mm\"], r[\"check\"], r[\"pose\"])\nif r[\"found\"] and r[\"check\"][\"ok\"]:\n    p = pick(\"yellow cube\")\n    print(p)\n    if p == \"picked\":\n        print(place_in(destination_for(\"yellow cube\")))\n        print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

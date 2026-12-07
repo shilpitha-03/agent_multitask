@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.38,
+    "input_tokens": 4,
+    "output_tokens": 68,
+    "cache_read_tokens": 6105,
+    "cache_write_tokens": 199,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nfor p in [\"search_right\", \"search_left\", \"rest\"]:\n    try:\n        print(look(p))\n        break\n    except Exception as e:\n        print(\"err\", p, e)\n```",
+      "type": "text"
+    }
+  ]
+}

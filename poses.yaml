@@ -1,0 +1,106 @@
+# Named arm poses, written by tools/pose_arm.py (s NAME / --save NAME).
+# joints_deg: LeRobot degrees [pan, lift, elbow, wrist_flex, wrist_roll]; gripper 0..100.
+home_look:
+  joints_deg:
+  - -9.89
+  - 0.22
+  - 0.09
+  - 62.99
+  - -4.09
+  gripper: 3.4
+  tcp_mm:
+  - 185.7
+  - 27.4
+  - 38.6
+  saved: '2026-12-05 18:16:48'
+scene:
+  joints_deg:
+  - -7.69
+  - 67.03
+  - -93.36
+  - 100.62
+  - -1.54
+  gripper: 4.2
+  tcp_mm:
+  - 195.7
+  - 22.7
+  - 181.8
+  saved: '2026-12-05 19:24:47'
+search_left:
+  joints_deg:
+  - -36.0
+  - 66.95
+  - -93.36
+  - 100.62
+  - -1.54
+  gripper: 4.2
+  tcp_mm:
+  - 166.1
+  - 94.3
+  - 182.0
+  saved: '2026-12-05 19:27:28'
+search_right:
+  joints_deg:
+  - 33.01
+  - 66.95
+  - -93.27
+  - 100.53
+  - -1.54
+  gripper: 4.2
+  tcp_mm:
+  - 172.6
+  - -85.1
+  - 181.8
+  saved: '2026-12-05 19:28:43'
+verify_brown_cup:
+  joints_deg:
+  - -6.64
+  - 145.01
+  - -147.16
+  - 78.55
+  - -1.54
+  gripper: 4.2
+  tcp_mm:
+  - 362.6
+  - 40.6
+  - 96.5
+  saved: '2026-12-05 19:35:43'
+verify_red_cup:
+  joints_deg:
+  - 4.7
+  - 118.64
+  - -94.15
+  - 39.16
+  - -5.32
+  gripper: 3.1
+  tcp_mm:
+  - 361.1
+  - -23.1
+  - 89.4
+  saved: '2026-12-06 00:10:11'
+rest:
+  joints_deg:
+  - 0.66
+  - 0.4
+  - 0.0
+  - 63.78
+  - -1.54
+  gripper: 4.2
+  tcp_mm:
+  - 186.4
+  - -0.3
+  - 37.1
+  saved: '2026-12-05 19:30:56'
+cups:
+  brown cup:
+    xy_mm:
+    - 361.7
+    - 54.7
+    rim_height_mm: 77.6
+    saved: '2026-12-05 23:20:07'
+  red cup:
+    xy_mm:
+    - 361.4
+    - -21.6
+    rim_height_mm: 79.3
+    saved: '2026-12-05 23:21:15'

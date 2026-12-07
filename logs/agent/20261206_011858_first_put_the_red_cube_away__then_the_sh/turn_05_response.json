@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 3.53,
+    "input_tokens": 4,
+    "output_tokens": 428,
+    "cache_read_tokens": 5435,
+    "cache_write_tokens": 459,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDDwJjDCoqinfdY0O1xoMcjEztQHPCqFNBEWjIjD952zdbhY7wr031fQZPTDtFV2QTuxCLP9qOeqaYV0Q2R6LFvo/BgV6e6FwPkAe9h4q0wgcHFh3STl9QeOmFxKzUjQt+bR41V0EkVIWIPN/Vh6ineMq3AQn1OMwC7g6ojwUkuyONDoa35SSVPNQa5+0/6BfZyeiFRkzJgDqWoQBDwWExFnvAFz7gKLO/EENpDuMoNaM1yTExhlJPnkkXwvT4g+KhucmDgbt/p1pqXY0Kq7bWYLQ4/qYiqqjBAysLJOkd2OXyLb8am5AvyuCEws0pzIQX43GOZ21TroczT6YHQUNFVfYZoLeNKBCTuT5GCHOLu7AwoLvQ6hNEpxxQw4PrRtxbVTS/lfpI9I8fBjK1fpxyPb0/5eOqJ+t6PEB+8oQWAuabCLSLsMCpysfRBiVDcZyc17PC/0Z2Ub/sbj/ccv3tljeAb+axc23N1nP0eq+BgmCCqlCz7U91kP1g2DJ8DZ/JLIeLJ4wFesN2BvajbpHv4tAArpzUTxX+V2PsBexlAtw6GC5njr3xAziU0uprOC6CgOdTDX8M+3Xou8RCVhSYA1VN+zeeuaegWrAM9QM9nCVgGlt4aM3zUhUvNVel5JRVhezYiU/sJggg+syc2aVWEnGaMEdr4J74EQSBKw+FV5+53yKDMDtvlt8821UAV7qSJ7ZDtX2T9oFjzk/MZ7wxmorzANyyAg7prHUbBikyy6C7BtxUyvy81aoc1VjbVWE5BzH2F/lHB62ayZiOhLjoy22zuXmN7BJHbYzcFta0GXzmEq+B2AFkaMUiL/j2llYK1E9P4qu6XGrySaAboNwivv4Or8KaacH2SwvPo5TLE7r8CGpkBBqsxrcm+KPHFL4UUVbuFDmEElHzvfPNkiL0WSup43N7R//fEs7yQdU7d3AatEMj9562VozGhOVTlTXIrAGtLFx7J6b7HxWxDbkwkmZWao9eFNczyKleRqYqUB+J2a9erRF//hb3HXjmTuU6/TCtZSAg4uZCB1bvcK00O48u+6woARSATS0H0Eh1FXLo0UQ8S/HJ1kTxavF4iDZS79wbC8j4Wsm85eD2JszuP2JjM4sB+H+TfQygPdY8Cy7+L/Pu21y7yTj1RITeWuAL9p6959wlshcS8QctVjAxtTtvdi7l/dip3Wdb4a7hr2vJVWlfXJxA9DFMYsXCJfRl1U4kuiw7JjPeIHsOgns2bbbNQEfe0PDuH20LRdj4dShSsDJ+RytHOgnqys6AqMYSN5fjER3CESmdAyoE5vzJvgzX91UJWQxj4QNF1zqr3RbG+5VD207nkUQuoA/fUg9zoybi5UBw47POXTN5QqNwjKgpGiVxLlJoGTNJV6fTblMM0tV1UdPTPmqAo5EtGwjOXRX0aSDCZLZxT/ZMtiXM5Et8WFttt6hfKQEhZlN5rDv5qkTfiIj4s8CuMA6GJ/dbJlvCZgCq/dYxCnUvMc4/oLbm8ZibKhAdXnOL3l16kebHmsPcRCO7kK8Nfu7lqtVngOa8S+QC4Vd5WB6ixz7MEBK1mOB+XV5+a4VmkXWuL1nixEYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\ndone = False\nfor pose in [\"search_left\", \"search_right\", \"scene\"]:\n    look(pose)\n    r = locate(\"pencil sharpener\")\n    print(pose, r.get(\"found\"), r.get(\"xyz_mm\"), r.get(\"yaw_deg\"), r.get(\"check\"))\n    if not (r.get(\"found\") and r[\"check\"][\"ok\"]):\n        continue\n    p = pick(\"pencil sharpener\")\n    print(pose, p)\n    if p == \"picked\":\n        q = place_in(destination_for(\"pencil sharpener\"))\n        print(q)\n        if q == \"placed\":\n            print(verify_in(\"red cup\", \"pencil sharpener\"))\n        done = True\n        break\n    if p.startswith(\"already\"):\n        break\nprint(done)\n```",
+      "type": "text"
+    }
+  ]
+}

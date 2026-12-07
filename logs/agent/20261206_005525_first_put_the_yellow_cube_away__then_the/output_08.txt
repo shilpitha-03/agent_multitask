@@ -1,0 +1,2 @@
+err verify_red_cup no safe path to the verify_red_cup pose: no safe path: joint jump 36 deg between waypoints; tilting rise: IK error 5.0 mm; direct move passes -10 mm over the brown cup rim (< 20)
+err home_look no safe path to the home_look pose: no safe path: joint jump 36 deg between waypoints; tilting rise: IK error 5.0 mm; direct move passes -10 mm over the brown cup rim (< 20)

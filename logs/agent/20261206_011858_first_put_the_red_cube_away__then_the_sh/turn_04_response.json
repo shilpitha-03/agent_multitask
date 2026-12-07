@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.89,
+    "input_tokens": 4,
+    "output_tokens": 203,
+    "cache_read_tokens": 5080,
+    "cache_write_tokens": 355,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nr = search(\"pencil sharpener\", poses=[\"scene\", \"search_left\", \"search_right\"])\nprint(r.get(\"found\"), r.get(\"pose\"), r.get(\"xyz_mm\"), r.get(\"yaw_deg\"), r.get(\"check\"))\nif r.get(\"found\") and r[\"check\"][\"ok\"]:\n    p = pick(\"pencil sharpener\")\n    print(p)\n    if p == \"picked\":\n        q = place_in(destination_for(\"pencil sharpener\"))\n        print(q)\n        if q == \"placed\":\n            print(verify_in(\"red cup\", \"pencil sharpener\"))\n```",
+      "type": "text"
+    }
+  ]
+}

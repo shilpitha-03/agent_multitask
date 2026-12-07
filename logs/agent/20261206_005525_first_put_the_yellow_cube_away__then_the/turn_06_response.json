@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.53,
+    "input_tokens": 4,
+    "output_tokens": 94,
+    "cache_read_tokens": 5427,
+    "cache_write_tokens": 368,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Try a different pose, such as the scene pose.\n\nREGENERATE\n```python\ntry:\n    print(look(\"scene\"))\nexcept Exception as e:\n    print(\"err\", e)\n    try:\n        print(look(\"search_centre\"))\n    except Exception as e2:\n        print(\"err2\", e2)\n```",
+      "type": "text"
+    }
+  ]
+}

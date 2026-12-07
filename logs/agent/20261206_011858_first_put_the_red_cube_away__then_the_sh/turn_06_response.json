@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 1.31,
+    "input_tokens": 4,
+    "output_tokens": 61,
+    "cache_read_tokens": 5894,
+    "cache_write_tokens": 1749,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSrAYKEAgUGAI4AUIIdGhpbmtpbmcSDEQDdQekNzoAscO9JxoMsff9qu7uJyys0A9mIjBjZ81MK5s1DRDVnf2BbZK4fwYraafPk+ZZJLVsHUCjNajKc6puajMrEaVbOlTQgBkqyQXOiF3ZyGanEWZ7lySlVs1SVHBL0zPQKPuzIJzhfc3zKbXfsCRraAg3D5tRrEquRfTZEtnXTh41Pc8N/rxUg2y5O8cLIYgmjkSIkzK8HBWikG4YG031GI/hl3eHoBvUNk72aePEClJu/UVt7USc75F0eXTTvKYoruLznRzmDaezImYB9yCbgOOfdxR6O1MbWRiHlLCa6wONfJdAeA8QEcJAsMNvm/cw7xHZesrbbt/u+90r8gIo2c/9gMkfO8AimZYKRQ4RLT318tu3xYhitkPjd1X49hcdtBzlJ42lKf4adSdi4zCNmvU2tXmwcOJqfgF8doAc6v0TaQwo2d+oj/LgW8HrFBp79h8mQLCIvD4r5E/QtwTu8rAQcOzh4gqDvbe9CHDplnlXHYm9ZxwcIiieebg9oWPtWojIRIz/QcyOJW1ogSWSuporJk3PpuyaZGkvgjlHb92U7gFZCd31UBeuBlInQkfIHjHAidjB+Gu5QmT67CDrSlQt0Ag86ocdIT4Oi9aDBrZLjhE4c8faT3VyT2gnQqtgSPAvCTt4/rtWnXeI1b/D3WiHQbosrdGGroz+D3sN/ZTbHn74Z2CUQtW3GKfN2vGtZxdebANRy2HItIEl8f408aH1xNUXy8TSGznJwM25BBvpBpK2Y9nyl5Xhif+3ontPH7p4cFU9tbF41eRdUaIxtyIXBmdGcjwpA+oGDNeVx0hNMwM2AEe5zFiKWldZYSEX3MSvpczHjQVeG2cGtW2mWYnhXJNVGKunA5Pr6KW5uqJqvYZeP7FIf1Iy4q1WQgMeKOOdcBte7UOQFQGcyJwUpq/zk4qI5lKlb31mnL6aCKx09HLBAbfZVX6ai7FlzTOT329Oo4wQOxtX5bl/8AlSBFPXP5prCjZypLt2ldIdyK7WZqpWU2E5nXAmwiZYZ2F0ZYJ/yVSvzBet0Qg7pBGGdbCuehgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nr = scene_report(move=True)\nprint(r[\"objects\"], r[\"notes\"])\n```",
+      "type": "text"
+    }
+  ]
+}

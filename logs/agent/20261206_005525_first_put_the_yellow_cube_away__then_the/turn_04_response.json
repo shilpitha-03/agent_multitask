@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.77,
+    "input_tokens": 4,
+    "output_tokens": 139,
+    "cache_read_tokens": 4464,
+    "cache_write_tokens": 420,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The cube missed the cup. I'll search for it again and retry.\n\nREGENERATE\n```python\nr = search(\"yellow cube\")\nprint(r)\nif r[\"found\"] and r[\"check\"][\"ok\"]:\n    p = pick(\"yellow cube\")\n    print(p)\n    if p == \"picked\":\n        print(place_in(destination_for(\"yellow cube\")))\n        print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

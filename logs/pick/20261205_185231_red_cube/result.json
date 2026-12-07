@@ -1,0 +1,22 @@
+[
+  {
+    "time": "2026-12-05T18:52:31",
+    "run_dir": "/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/pick/20261205_185231_red_cube",
+    "mode": "pick",
+    "query": "red cube",
+    "model": "claude-sonnet-5-5",
+    "executed": false,
+    "table_z_mm": 0.0,
+    "confidence": 0.8,
+    "found": true,
+    "mask_dx_mm": 2.8,
+    "mask_dy_mm": -1.8,
+    "x_mm": 200.9,
+    "y_mm": 47.4,
+    "yaw_deg": -1.4,
+    "plan_ok": true,
+    "plan_problem": "",
+    "tilt_deg": 0,
+    "outcome": "cancelled"
+  }
+]

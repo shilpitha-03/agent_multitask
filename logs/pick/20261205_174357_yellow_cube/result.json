@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-05T17:43:57",
+  "run_dir": "/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/pick/20261205_174357_yellow_cube",
+  "query": "yellow cube",
+  "model": "claude-sonnet-5-5",
+  "executed": true,
+  "found": true,
+  "confidence": 0.9,
+  "mask_dx_mm": -0.1,
+  "mask_dy_mm": -0.6,
+  "x_mm": 202.9,
+  "y_mm": 29.3,
+  "yaw_deg": 3.6,
+  "plan_ok": true,
+  "plan_problem": "",
+  "tilt_deg": 0,
+  "grip_after_close": 3.9,
+  "outcome": "missed"
+}

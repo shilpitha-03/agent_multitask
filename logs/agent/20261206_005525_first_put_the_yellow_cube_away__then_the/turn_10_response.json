@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.79,
+    "input_tokens": 4,
+    "output_tokens": 260,
+    "cache_read_tokens": 6664,
+    "cache_write_tokens": 396,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSjAkKEAgUGAI4AUIIdGhpbmtpbmcSDANJOyAs1SOYfOYFcBoMcW/97plJjgVvegvBIjDKxH43vareAOZWzbUXnN9VsPtxPzXaDn9VVe24aGJm/3UVdjXxnjX5LgMrfPfqLfcqqQiWr4I08JYs6DRI8Chbi/Wf1quwy9zp3MpuJx0SHRlx2l4njpqOCWw3eCoLo1eWxdcE/LtDJWB1El26kUu59080rHUs4h1MWjchs31HezJi8TYqRo2ykDtN1MZJv35OM7zINXLXl+lspM71EBO18V1x5yFMzwj2WqbfYLlKZWHheuypA/tsGLZ/HRIgb9dUugcp8ob4yLF3neEVrwJCQ4YlpfwSSgunJA9Z70SXl4O5CIjqp72/3r3EMCQagAg8HlClOAW/8rbGNS7kH28rSqhoeX42WkQxCkTwxPdYPpbW6VMAZRacV/7LNTsZvea/cvBydgxI0WoPgSlfuYgZsIgiU4K1Moze0AuMvmbGVIu0GIVjae3sMSEDhCojFbcbGodDodRKOkAJC3oXvcPkk3mTm9rcre0YyKjXVtK6DtQWCrr2zVQyOsIg99CuUKFcVBRb6CRqv47y1yMuJDTG89LHH02DLwM5gA3/+R0FnpPo558F3HFLHNSJAWiRN4R1ltM8UcGLRt4YIuI3ChwdB4G5FKJkJCEwjaqqnhKjoJWKTVgMh+E8OpqlB2Ct6yV83E7iveHnZy7Ro2bU84/I+iacB4WgUiOyX8MnOWlmUBukuJEj1FzIsuvvkuvuNfclS2+oILOc8IoKPMWYkZ5OByCYUVagL9g9IhWf8HA0/JioBURhoanR/wCydnUvsknFfANdrxPC27KcMv8l6/P9MWDBIAOTzTL1JAXRisN7VbyTor2d+vt7wCQhNpzkJxV3qJHo2EHh4dBreLW4uc+ZHzbAHMtimJ6nWyW49kx4qZ/EaMMIkLJpB8P9NFyUd+au/rbK0VSg5fInrs80r2fhL7HGdAkAGePuapucEbK7LGc0/yiUvc8rd0dIoFoE/l/Ky8p0gKsxED24o1VoeskZcYrVy+JRca+YPC0oRWPWSrcKi7M3KCb1SHDGcj1JX6+/tFNN/um+qk8nu/L4sSxrVyr4whO8m9cxIND32OrBFp4B8OOCAR9876X9WbgTc4Slmo9mdtOqEdzIBXfRiOLzjvjhqKUFWrqMkjHHALrX1ZxSfUWtwI17UoYFc7YdHqBEwyK3+V28t5V6tCxUa6sYrS5EJ9+efPz/t8U0b/fEcVuNJSBiD/f6G0Xz9CEZYTwb4yS2i8f5oEnGpVHLtEYzeGetd9h2rbDlaM/OAc06BnkevclX3zPuv2P+pkS7pquaSf7m+AbT4fRnxWV/L/cMoZLRsUSaMiOpRHVfKcVSQL1DuqqWNIm0Ql5IQcVtiyIq1dhdlSzlMXIcIuiQ3kuLMmH8YTnFlzrHNThqCHj05aasw84hakYVa9QpyiYZBEfCohtGg2H8SV67gJ5Lq6zq1ar4AtlggvrnNcf7lUDMEIhgVRLksrvRphUEgfeo9vVFytm2dZlBhn/H8p4YAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "FINISH: The yellow cube was not put away. It was released over the brown cup but landed on the table beside it, and verify_in confirmed it was outside the cup. The arm is now stuck at the verify_brown_cup pose, and every motion, including pick, look and go_rest, is refused as having no safe path. The red cube was not attempted, and the arm is not at its rest pose.",
+      "type": "text"
+    }
+  ]
+}
