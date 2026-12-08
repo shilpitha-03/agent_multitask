@@ -1,0 +1,25 @@
+16:42:03    0.2s Find objects: started
+16:42:10    7.3s fast sweep: 4.2 s, 104 frames, cube seen, tray seen
+16:42:10    7.5s sweep did not see both: falling back to stop-and-go views
+16:42:10    7.5s tray only seen at the image edge: centring on the tray
+16:42:12    9.6s centring on the tray: move 1.8 s, settle 0.22 s
+16:42:13   10.1s lock at centring on the tray: locked
+16:42:13   10.1s Find objects: DONE - cube (253, 53) mm, tray (197, 248) mm
+16:42:13   10.1s Plan: started
+16:42:13   10.3s Plan: DONE - 9 moves, 31 waypoints
+16:42:13   10.3s starting automatically (--go)
+16:42:13   10.3s Approach cube: started
+16:42:17   14.5s Approach cube: DONE - gripper beside the cube
+16:42:17   14.5s Grasp cube: started
+16:42:19   16.0s Grasp cube: DONE - cube gripped
+16:42:19   16.0s Lift cube: started
+16:42:20   17.1s Lift cube: DONE - CUBE PICKED
+16:42:20   17.1s Move to tray: started
+16:42:22   19.3s Move to tray: DONE - cube above the tray
+16:42:22   19.3s Place on tray: started
+16:42:26   23.4s Place on tray: DONE - CUBE PLACED ON TRAY
+16:42:26   23.4s Verify: started (is the cube on the tray? looking from the retreat pose)
+16:42:27   23.9s Verify: FAILED - cube is NOT on the tray (0/8 frames inside, 8 mm from the tray centre)
+16:42:27   23.9s Return home: started
+16:42:33   30.0s Return home: DONE - arm back home
+16:43:07   64.0s RESULT: FAILED at 'Verify' - cube is NOT on the tray (0/8 frames inside, 8 mm from the tray centre)

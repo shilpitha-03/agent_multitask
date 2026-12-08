@@ -1,0 +1,170 @@
+12:18:18    0.2s Find objects: started
+12:18:29   12.1s fast sweep: 2.8 s, 64 frames, cube seen, tray seen -> stopped early
+12:18:30   12.4s no single view frames both yet (30 cm apart): continuing the scan
+12:18:31   13.7s scan view 1/4: move 1.1 s, settle 0.22 s
+12:18:31   14.0s both objects located: moving to a view that frames both
+12:18:32   14.9s framing both: move 0.7 s, settle 0.22 s
+12:18:32   15.2s both objects located: moving to a view that frames both
+12:18:33   15.8s framing both: move 0.4 s, settle 0.22 s
+12:18:33   16.0s both objects located: moving to a view that frames both
+12:18:34   16.4s framing both: move 0.2 s, settle 0.18 s
+12:18:34   16.6s both objects located: moving to a view that frames both
+12:18:35   17.2s framing both: move 0.4 s, settle 0.22 s
+12:18:35   17.5s both objects located: moving to a view that frames both
+12:18:36   18.4s framing both: move 0.7 s, settle 0.22 s
+12:18:36   18.6s both objects located: moving to a view that frames both
+12:18:37   19.7s framing both: move 0.9 s, settle 0.22 s
+12:18:37   20.0s both objects located: moving to a view that frames both
+12:18:38   20.9s framing both: move 0.7 s, settle 0.22 s
+12:18:38   21.2s both objects located: moving to a view that frames both
+12:18:39   21.4s framing both: move 0.1 s, settle 0.18 s
+12:18:39   21.7s no single view frames both yet (9 cm apart): continuing the scan
+12:18:40   22.5s scan view 2/4: move 0.6 s, settle 0.22 s
+12:18:40   22.8s no single view frames both yet (9 cm apart): continuing the scan
+12:18:41   24.2s scan view 3/4: move 1.2 s, settle 0.22 s
+12:18:42   24.4s both objects located: moving to a view that frames both
+12:18:42   24.8s framing both: move 0.2 s, settle 0.26 s
+12:18:42   25.0s both objects located: moving to a view that frames both
+12:18:43   25.5s framing both: move 0.3 s, settle 0.22 s
+12:18:43   25.6s both objects located: moving to a view that frames both
+12:18:43   25.9s framing both: move 0.1 s, settle 0.13 s
+12:18:43   26.1s both objects located: moving to a view that frames both
+12:18:44   26.5s framing both: move 0.3 s, settle 0.18 s
+12:18:44   26.7s both objects located: moving to a view that frames both
+12:18:44   26.9s framing both: move 0.1 s, settle 0.13 s
+12:18:44   27.1s both objects located: moving to a view that frames both
+12:18:45   27.4s framing both: move 0.1 s, settle 0.22 s
+12:18:45   27.6s both objects located: moving to a view that frames both
+12:18:46   28.2s framing both: move 0.4 s, settle 0.22 s
+12:18:46   28.4s both objects located: moving to a view that frames both
+12:18:46   28.7s framing both: move 0.1 s, settle 0.17 s
+12:18:46   28.9s both objects located: moving to a view that frames both
+12:18:47   29.4s framing both: move 0.3 s, settle 0.22 s
+12:18:47   29.6s both objects located: moving to a view that frames both
+12:18:47   30.0s framing both: move 0.2 s, settle 0.18 s
+12:18:48   30.2s both objects located: moving to a view that frames both
+12:18:48   30.6s framing both: move 0.2 s, settle 0.22 s
+12:18:48   30.8s both objects located: moving to a view that frames both
+12:18:48   31.2s framing both: move 0.1 s, settle 0.26 s
+12:18:49   31.3s both objects located: moving to a view that frames both
+12:18:49   31.8s framing both: move 0.2 s, settle 0.22 s
+12:18:49   32.0s both objects located: moving to a view that frames both
+12:18:50   32.6s framing both: move 0.5 s, settle 0.18 s
+12:18:50   32.8s both objects located: moving to a view that frames both
+12:18:51   33.5s framing both: move 0.5 s, settle 0.22 s
+12:18:51   33.7s both objects located: moving to a view that frames both
+12:18:51   34.0s framing both: move 0.1 s, settle 0.22 s
+12:18:52   34.2s both objects located: moving to a view that frames both
+12:18:52   34.7s framing both: move 0.3 s, settle 0.22 s
+12:18:52   34.9s both objects located: moving to a view that frames both
+12:18:53   35.5s framing both: move 0.4 s, settle 0.22 s
+12:18:53   35.7s both objects located: moving to a view that frames both
+12:18:53   36.0s framing both: move 0.1 s, settle 0.18 s
+12:18:54   36.2s both objects located: moving to a view that frames both
+12:18:54   37.1s framing both: move 0.6 s, settle 0.26 s
+12:18:55   37.2s both objects located: moving to a view that frames both
+12:18:55   37.5s framing both: move 0.1 s, settle 0.18 s
+12:18:55   37.7s both objects located: moving to a view that frames both
+12:18:55   38.0s framing both: move 0.1 s, settle 0.18 s
+12:18:55   38.2s both objects located: moving to a view that frames both
+12:18:56   38.8s framing both: move 0.4 s, settle 0.26 s
+12:18:56   39.0s both objects located: moving to a view that frames both
+12:18:57   39.5s framing both: move 0.2 s, settle 0.22 s
+12:18:57   39.7s both objects located: moving to a view that frames both
+12:18:57   40.1s framing both: move 0.2 s, settle 0.22 s
+12:18:58   40.3s both objects located: moving to a view that frames both
+12:18:58   40.7s framing both: move 0.2 s, settle 0.22 s
+12:18:58   40.8s both objects located: moving to a view that frames both
+12:18:59   41.2s framing both: move 0.2 s, settle 0.22 s
+12:18:59   41.4s both objects located: moving to a view that frames both
+12:18:59   41.8s framing both: move 0.2 s, settle 0.18 s
+12:18:59   41.9s both objects located: moving to a view that frames both
+12:19:00   42.3s framing both: move 0.2 s, settle 0.18 s
+12:19:00   42.5s both objects located: moving to a view that frames both
+12:19:00   43.0s framing both: move 0.3 s, settle 0.22 s
+12:19:00   43.2s both objects located: moving to a view that frames both
+12:19:01   43.6s framing both: move 0.3 s, settle 0.22 s
+12:19:01   43.8s both objects located: moving to a view that frames both
+12:19:02   44.4s framing both: move 0.4 s, settle 0.22 s
+12:19:02   44.6s both objects located: moving to a view that frames both
+12:19:03   45.3s framing both: move 0.4 s, settle 0.22 s
+12:19:03   45.5s both objects located: moving to a view that frames both
+12:19:03   46.0s framing both: move 0.3 s, settle 0.18 s
+12:19:03   46.2s both objects located: moving to a view that frames both
+12:19:04   46.9s framing both: move 0.5 s, settle 0.22 s
+12:19:04   47.1s both objects located: moving to a view that frames both
+12:19:05   47.3s framing both: move 0.1 s, settle 0.13 s
+12:19:05   47.5s both objects located: moving to a view that frames both
+12:19:05   48.0s framing both: move 0.3 s, settle 0.22 s
+12:19:05   48.2s both objects located: moving to a view that frames both
+12:19:06   48.6s framing both: move 0.2 s, settle 0.22 s
+12:19:06   48.8s both objects located: moving to a view that frames both
+12:19:07   49.4s framing both: move 0.4 s, settle 0.22 s
+12:19:07   49.6s both objects located: moving to a view that frames both
+12:19:07   50.0s framing both: move 0.2 s, settle 0.22 s
+12:19:08   50.2s both objects located: moving to a view that frames both
+12:19:08   50.9s framing both: move 0.5 s, settle 0.22 s
+12:19:08   51.1s both objects located: moving to a view that frames both
+12:19:09   51.5s framing both: move 0.2 s, settle 0.18 s
+12:19:09   51.7s both objects located: moving to a view that frames both
+12:19:09   52.1s framing both: move 0.2 s, settle 0.22 s
+12:19:10   52.3s both objects located: moving to a view that frames both
+12:19:10   52.6s framing both: move 0.1 s, settle 0.18 s
+12:19:10   52.7s both objects located: moving to a view that frames both
+12:19:11   53.2s framing both: move 0.2 s, settle 0.22 s
+12:19:11   53.4s both objects located: moving to a view that frames both
+12:19:11   53.7s framing both: move 0.1 s, settle 0.18 s
+12:19:11   53.9s both objects located: moving to a view that frames both
+12:19:12   54.7s framing both: move 0.6 s, settle 0.22 s
+12:19:12   54.9s both objects located: moving to a view that frames both
+12:19:13   55.2s framing both: move 0.1 s, settle 0.22 s
+12:19:13   55.4s both objects located: moving to a view that frames both
+12:19:14   56.4s framing both: move 0.8 s, settle 0.18 s
+12:19:14   56.7s both objects located: moving to a view that frames both
+12:19:15   57.5s framing both: move 0.6 s, settle 0.22 s
+12:19:15   57.7s both objects located: moving to a view that frames both
+12:19:15   58.1s framing both: move 0.1 s, settle 0.22 s
+12:19:16   58.2s both objects located: moving to a view that frames both
+12:19:16   58.6s framing both: move 0.2 s, settle 0.22 s
+12:19:16   58.8s both objects located: moving to a view that frames both
+12:19:16   59.1s framing both: move 0.1 s, settle 0.13 s
+12:19:17   59.2s both objects located: moving to a view that frames both
+12:19:17   59.5s framing both: move 0.1 s, settle 0.18 s
+12:19:17   59.7s both objects located: moving to a view that frames both
+12:19:18   60.3s framing both: move 0.3 s, settle 0.22 s
+12:19:18   60.4s both objects located: moving to a view that frames both
+12:19:18   60.9s framing both: move 0.2 s, settle 0.22 s
+12:19:18   61.1s both objects located: moving to a view that frames both
+12:19:19   61.5s framing both: move 0.2 s, settle 0.22 s
+12:19:19   61.7s both objects located: moving to a view that frames both
+12:19:20   62.3s framing both: move 0.4 s, settle 0.22 s
+12:19:20   62.5s both objects located: moving to a view that frames both
+12:19:20   62.8s framing both: move 0.1 s, settle 0.18 s
+12:19:20   63.0s both objects located: moving to a view that frames both
+12:19:21   63.4s framing both: move 0.1 s, settle 0.22 s
+12:19:21   63.6s both objects located: moving to a view that frames both
+12:19:21   63.9s framing both: move 0.2 s, settle 0.18 s
+12:19:21   64.1s both objects located: moving to a view that frames both
+12:19:22   64.5s framing both: move 0.2 s, settle 0.18 s
+12:19:22   64.6s both objects located: moving to a view that frames both
+12:19:22   65.1s framing both: move 0.2 s, settle 0.26 s
+12:19:23   65.3s both objects located: moving to a view that frames both
+12:19:23   65.8s framing both: move 0.3 s, settle 0.22 s
+12:19:23   66.0s both objects located: moving to a view that frames both
+12:19:24   66.5s framing both: move 0.3 s, settle 0.22 s
+12:19:24   66.7s both objects located: moving to a view that frames both
+12:19:24   67.0s framing both: move 0.1 s, settle 0.18 s
+12:19:25   67.5s lock at framing both: locked
+12:19:25   67.5s Find objects: DONE - cube (280, -89) mm, tray (205, -142) mm
+12:19:25   67.5s Plan: started
+12:19:25   67.6s Plan: DONE - 9 moves, 31 waypoints
+12:19:25   67.6s starting automatically (--go)
+12:19:25   67.6s Approach cube: started
+12:19:29   71.7s Approach cube: DONE - gripper beside the cube
+12:19:29   71.7s Grasp cube: started
+12:19:30   73.2s Grasp cube: DONE - cube gripped
+12:19:30   73.2s Lift cube: started
+12:19:32   74.3s Lift cube: FAILED - gripper closed to 2.7 during the lift: the cube slipped out
+12:19:40   82.8s Return home: started (after failure)
+12:19:46   88.8s Return home: DONE - arm back home (task not completed)
+12:20:07  109.9s RESULT: FAILED at 'Lift cube' - gripper closed to 2.7 during the lift: the cube slipped out

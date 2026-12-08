@@ -46,8 +46,9 @@ It is in the style of CaP-X.
 
 ## 2. Hardware and the folders this repo depends on (not in the repo)
 
-The repo **imports and wraps** existing code. It does not copy or modify it. On a new machine, fix these paths and
-ids in `config.yaml`:
+The repo **imports and wraps** existing code; it never modifies it. Unmodified copies of the two code folders are in
+`external/` (see `external/README.md`). On a new machine, set `calibration.kinematics_dir: external` and
+`calibration.classical_dir: external/so101_handeye_scripts`. Also fix these ids and ports in `config.yaml`:
 
 | What | Where (on the original machine) | config.yaml key |
 |---|---|---|

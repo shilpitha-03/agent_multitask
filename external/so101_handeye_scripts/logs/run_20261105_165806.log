@@ -1,0 +1,16 @@
+16:58:06    0.2s Find objects: started
+16:58:16   10.8s fast sweep: 1.7 s, 31 frames, cube seen, tray seen -> stopped early
+16:58:17   11.0s both objects located: moving to a view that frames both
+16:58:17   11.5s framing both: move 0.1 s, settle 0.22 s
+16:58:18   12.0s lock at framing both: locked
+16:58:18   12.0s Find objects: DONE - cube (317, 96) mm, tray (241, 205) mm
+16:58:18   12.0s Plan: started
+16:58:18   12.3s Plan: DONE - 9 moves, 31 waypoints
+16:58:18   12.3s starting automatically (--go)
+16:58:18   12.3s Approach cube: started
+16:58:24   18.7s Approach cube: DONE - gripper beside the cube
+16:58:24   18.7s Grasp cube: started
+16:58:26   20.1s Grasp cube: FAILED - gripper closed fully (2.6): the cube was missed
+16:58:32   25.9s Return home: started (after failure)
+16:58:39   33.7s Return home: DONE - arm back home (task not completed)
+16:58:53   47.0s RESULT: FAILED at 'Grasp cube' - gripper closed fully (2.6): the cube was missed

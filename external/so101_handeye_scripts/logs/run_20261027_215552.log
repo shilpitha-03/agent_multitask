@@ -1,0 +1,47 @@
+21:55:52    0.2s Find objects: started
+21:56:09   17.0s fast sweep: 2.8 s, 64 frames, cube seen, tray seen -> stopped early
+21:56:09   17.3s both objects located: moving to a view that frames both
+21:56:10   17.5s framing both: move 0.1 s, settle 0.13 s
+21:56:10   17.7s both objects located: moving to a view that frames both
+21:56:10   18.2s framing both: move 0.2 s, settle 0.26 s
+21:56:10   18.4s both objects located: moving to a view that frames both
+21:56:11   18.7s framing both: move 0.1 s, settle 0.22 s
+21:56:11   18.9s both objects located: moving to a view that frames both
+21:56:12   19.9s framing both: move 0.7 s, settle 0.18 s
+21:56:12   20.1s both objects located: moving to a view that frames both
+21:56:12   20.4s framing both: move 0.1 s, settle 0.13 s
+21:56:13   20.6s both objects located: moving to a view that frames both
+21:56:13   21.0s framing both: move 0.2 s, settle 0.18 s
+21:56:13   21.3s both objects located: moving to a view that frames both
+21:56:14   21.6s framing both: move 0.1 s, settle 0.18 s
+21:56:14   21.8s both objects located: moving to a view that frames both
+21:56:14   22.1s framing both: move 0.1 s, settle 0.13 s
+21:56:14   22.3s both objects located: moving to a view that frames both
+21:56:15   22.8s framing both: move 0.2 s, settle 0.18 s
+21:56:15   23.0s both objects located: moving to a view that frames both
+21:56:15   23.4s framing both: move 0.1 s, settle 0.22 s
+21:56:16   23.6s both objects located: moving to a view that frames both
+21:56:16   24.2s framing both: move 0.3 s, settle 0.22 s
+21:56:16   24.4s both objects located: moving to a view that frames both
+21:56:17   24.7s framing both: move 0.1 s, settle 0.22 s
+21:56:17   25.0s both objects located: moving to a view that frames both
+21:56:17   25.4s framing both: move 0.2 s, settle 0.22 s
+21:56:18   25.6s no single view frames both yet (10 cm apart): continuing the scan
+21:56:19   26.8s scan view 1/4: move 1.0 s, settle 0.18 s
+21:56:19   27.1s no single view frames both yet (23 cm apart): continuing the scan
+21:56:20   28.0s scan view 2/4: move 0.6 s, settle 0.26 s
+21:56:20   28.2s no single view frames both yet (23 cm apart): continuing the scan
+21:56:22   29.7s scan view 3/4: move 1.2 s, settle 0.22 s
+21:56:22   29.9s no single view frames both yet (9 cm apart): continuing the scan
+21:56:23   31.3s scan view 4/4: move 1.2 s, settle 0.18 s
+21:56:24   31.6s both objects located: moving to a view that frames both
+21:56:24   32.2s framing both: move 0.4 s, settle 0.22 s
+21:56:25   32.5s both objects located: moving to a view that frames both
+21:56:25   32.8s framing both: move 0.1 s, settle 0.22 s
+21:56:25   33.1s both objects located: moving to a view that frames both
+21:56:26   33.8s framing both: move 0.5 s, settle 0.22 s
+21:56:26   34.0s both objects located: moving to a view that frames both
+21:56:27   34.5s framing both: move 0.2 s, settle 0.22 s
+21:56:27   34.8s no single view frames both yet (7 cm apart): continuing the scan
+21:56:27   34.8s Find objects: FAILED - both found but never in one frame (7 cm apart); move them closer or use --allow-separate-views
+21:56:53   60.8s RESULT: FAILED at 'Find objects' - both found but never in one frame (7 cm apart); move them closer or use --allow-separate-views

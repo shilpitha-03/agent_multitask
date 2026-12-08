@@ -1,0 +1,3 @@
+20:37:32    0.2s Find objects: started
+20:37:33    1.0s Find objects: FAILED - stopped: arm is not following (lag 16 deg): possible collision
+20:37:58   26.4s RESULT: FAILED at 'Find objects' - stopped: arm is not following (lag 16 deg): possible collision

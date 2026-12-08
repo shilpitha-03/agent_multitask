@@ -1,0 +1,22 @@
+21:54:58    0.2s Find objects: started
+21:55:05    6.9s fast sweep: 2.2 s, 46 frames, cube seen, tray seen -> stopped early
+21:55:05    7.2s both objects located: moving to a view that frames both
+21:55:06    7.6s framing both: move 0.2 s, settle 0.22 s
+21:55:06    8.1s lock at framing both: locked
+21:55:06    8.1s Find objects: DONE - cube (283, 108) mm, tray (269, -7) mm
+21:55:06    8.1s Plan: started
+21:55:06    8.4s Plan: DONE - 9 moves, 31 waypoints
+21:55:06    8.4s starting automatically (--go)
+21:55:06    8.4s Approach cube: started
+21:55:12   13.6s Approach cube: DONE - gripper beside the cube
+21:55:12   13.6s Grasp cube: started
+21:55:13   15.0s Grasp cube: DONE - cube gripped
+21:55:13   15.0s Lift cube: started
+21:55:14   16.2s Lift cube: DONE - CUBE PICKED
+21:55:14   16.2s Move to tray: started
+21:55:16   17.7s Move to tray: DONE - cube above the tray
+21:55:16   17.7s Place on tray: started
+21:55:20   21.6s Place on tray: DONE - CUBE PLACED ON TRAY
+21:55:20   21.6s Return home: started
+21:55:25   27.4s Return home: DONE - arm back home
+21:55:45   47.4s RESULT: SUCCESS - cube is on the tray, arm is home

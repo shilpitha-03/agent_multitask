@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "frame_id": 3257,
+  "capture_time_s": null,
+  "processed_time_s": 1793308508.658741,
+  "coordinate_frame": "opencv_camera",
+  "units": "metres",
+  "calibration": {
+    "matrix_path": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/camera_matrix.npy",
+    "distortion_path": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/dist_coeffs.npy",
+    "matrix_sha256": "586f5b14692f1bb5c40decbc45e6399ee4ebc8e9e598a3187a10685de040bdee",
+    "distortion_sha256": "24463ba25b8e97704b23e8b941c779e4cc9895160435308e0d2cef0bd7fc3689",
+    "image_size": [
+      640,
+      480
+    ]
+  },
+  "plate_target_mode": "auto",
+  "workspace_roi": null,
+  "board": {
+    "valid": false,
+    "status": "Need >=12 ChArUco corners",
+    "corners": 0,
+    "rmse_px": null,
+    "center_camera_m": null,
+    "center_uv": null,
+    "T_camera_board": null
+  },
+  "objects": {
+    "cube": {
+      "valid": false,
+      "status": "Need >=12 ChArUco corners",
+      "detection_status": "OK",
+      "source": "color_centroid",
+      "pixel_uv": [
+        108.97707801975017,
+        156.09672356288013
+      ],
+      "camera_m": null,
+      "board_m": null,
+      "range_m": null,
+      "depth_m": null,
+      "feature_height_cm": 0.8,
+      "fallback_reason": null,
+      "contour": [
+        [
+          123,
+          114
+        ],
+        [
+          122,
+          115
+        ],
+        [
+          121,
+          115
+        ],
+        [
+          120,
+          116
+        ],
+        [
+          118,
+          116
+        ],
+        [
+          117,
+          117
+        ],
+        [
+          115,
+          117
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          107,
+          118
+        ],
+        [
+          106,
+          119
+        ],
+        [
+          104,
+          119
+        ],
+        [
+          103,
+          120
+        ],
+        [
+          102,
+          119
+        ],
+        [
+          98,
+          119
+        ],
+        [
+          97,
+          120
+        ],
+        [
+          96,
+          120
+        ],
+        [
+          95,
+          121
+        ],
+        [
+          87,
+          121
+        ],
+        [
+          86,
+          122
+        ],
+        [
+          84,
+          122
+        ],
+        [
+          83,
+          123
+        ],
+        [
+          81,
+          123
+        ],
+        [
+          80,
+          124
+        ],
+        [
+          75,
+          124
+        ],
+        [
+          74,
+          125
+        ],
+        [
+          70,
+          125
+        ],
+        [
+          69,
+          126
+        ],
+        [
+          73,
+          130
+        ],
+        [
+          73,
+          137
+        ],
+        [
+          74,
+          138
+        ],
+        [
+          74,
+          151
+        ],
+        [
+          75,
+          152
+        ],
+        [
+          75,
+          164
+        ],
+        [
+          76,
+          165
+        ],
+        [
+          76,
+          172
+        ],
+        [
+          77,
+          173
+        ],
+        [
+          77,
+          181
+        ],
+        [
+          78,
+          182
+        ],
+        [
+          78,
+          190
+        ],
+        [
+          79,
+          191
+        ],
+        [
+          79,
+          198
+        ],
+        [
+          80,
+          199
+        ],
+        [
+          89,
+          199
+        ],
+        [
+          90,
+          198
+        ],
+        [
+          91,
+          198
+        ],
+        [
+          92,
+          197
+        ],
+        [
+          100,
+          197
+        ],
+        [
+          101,
+          196
+        ],
+        [
+          102,
+          196
+        ],
+        [
+          103,
+          195
+        ],
+        [
+          108,
+          195
+        ],
+        [
+          109,
+          194
+        ],
+        [
+          110,
+          194
+        ],
+        [
+          111,
+          193
+        ],
+        [
+          118,
+          193
+        ],
+        [
+          119,
+          192
+        ],
+        [
+          120,
+          192
+        ],
+        [
+          121,
+          191
+        ],
+        [
+          125,
+          191
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          127,
+          190
+        ],
+        [
+          128,
+          189
+        ],
+        [
+          135,
+          189
+        ],
+        [
+          136,
+          188
+        ],
+        [
+          137,
+          188
+        ],
+        [
+          138,
+          187
+        ],
+        [
+          143,
+          187
+        ],
+        [
+          145,
+          185
+        ],
+        [
+          145,
+          182
+        ],
+        [
+          146,
+          181
+        ],
+        [
+          146,
+          178
+        ],
+        [
+          145,
+          177
+        ],
+        [
+          145,
+          160
+        ],
+        [
+          144,
+          159
+        ],
+        [
+          144,
+          152
+        ],
+        [
+          143,
+          151
+        ],
+        [
+          143,
+          136
+        ],
+        [
+          142,
+          135
+        ],
+        [
+          142,
+          128
+        ],
+        [
+          141,
+          127
+        ],
+        [
+          141,
+          121
+        ],
+        [
+          138,
+          118
+        ],
+        [
+          135,
+          118
+        ],
+        [
+          134,
+          117
+        ],
+        [
+          133,
+          117
+        ],
+        [
+          132,
+          116
+        ],
+        [
+          126,
+          116
+        ],
+        [
+          125,
+          115
+        ],
+        [
+          124,
+          115
+        ]
+      ]
+    },
+    "plate": {
+      "valid": false,
+      "status": "No matching region",
+      "detection_status": "No matching region",
+      "source": "white_mark_centroid",
+      "pixel_uv": null,
+      "camera_m": null,
+      "board_m": null,
+      "range_m": null,
+      "depth_m": null,
+      "feature_height_cm": 1.6,
+      "fallback_reason": null,
+      "contour": null
+    }
+  },
+  "cube_to_plate_m": null,
+  "cube_to_plate_xy_m": null,
+  "preview_frozen": false
+}

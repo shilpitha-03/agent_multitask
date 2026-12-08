@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "frame_id": 588,
+  "capture_time_s": null,
+  "processed_time_s": 1793152249.6964462,
+  "coordinate_frame": "opencv_camera",
+  "units": "metres",
+  "calibration": {
+    "matrix_path": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/camera_matrix.npy",
+    "distortion_path": "/home/shilpitha/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts/dist_coeffs.npy",
+    "matrix_sha256": "586f5b14692f1bb5c40decbc45e6399ee4ebc8e9e598a3187a10685de040bdee",
+    "distortion_sha256": "24463ba25b8e97704b23e8b941c779e4cc9895160435308e0d2cef0bd7fc3689",
+    "image_size": [
+      640,
+      480
+    ]
+  },
+  "plate_target_mode": "auto",
+  "workspace_roi": null,
+  "board": {
+    "valid": false,
+    "status": "Need >=12 ChArUco corners",
+    "corners": 0,
+    "rmse_px": null,
+    "center_camera_m": null,
+    "center_uv": null,
+    "T_camera_board": null
+  },
+  "objects": {
+    "cube": {
+      "valid": false,
+      "status": "Need >=12 ChArUco corners",
+      "detection_status": "OK",
+      "source": "color_centroid",
+      "pixel_uv": [
+        276.12760966455545,
+        60.96528266479005
+      ],
+      "camera_m": null,
+      "board_m": null,
+      "range_m": null,
+      "depth_m": null,
+      "feature_height_cm": 0.8,
+      "fallback_reason": null,
+      "contour": [
+        [
+          289,
+          22
+        ],
+        [
+          288,
+          23
+        ],
+        [
+          287,
+          23
+        ],
+        [
+          286,
+          24
+        ],
+        [
+          284,
+          24
+        ],
+        [
+          283,
+          25
+        ],
+        [
+          282,
+          25
+        ],
+        [
+          281,
+          26
+        ],
+        [
+          264,
+          26
+        ],
+        [
+          261,
+          29
+        ],
+        [
+          260,
+          29
+        ],
+        [
+          259,
+          30
+        ],
+        [
+          255,
+          30
+        ],
+        [
+          253,
+          32
+        ],
+        [
+          252,
+          32
+        ],
+        [
+          251,
+          33
+        ],
+        [
+          250,
+          33
+        ],
+        [
+          249,
+          34
+        ],
+        [
+          248,
+          34
+        ],
+        [
+          247,
+          35
+        ],
+        [
+          246,
+          35
+        ],
+        [
+          245,
+          36
+        ],
+        [
+          243,
+          36
+        ],
+        [
+          242,
+          37
+        ],
+        [
+          245,
+          40
+        ],
+        [
+          245,
+          41
+        ],
+        [
+          246,
+          42
+        ],
+        [
+          246,
+          45
+        ],
+        [
+          247,
+          46
+        ],
+        [
+          247,
+          49
+        ],
+        [
+          248,
+          50
+        ],
+        [
+          248,
+          53
+        ],
+        [
+          249,
+          54
+        ],
+        [
+          249,
+          55
+        ],
+        [
+          250,
+          56
+        ],
+        [
+          250,
+          60
+        ],
+        [
+          251,
+          61
+        ],
+        [
+          251,
+          64
+        ],
+        [
+          252,
+          65
+        ],
+        [
+          252,
+          70
+        ],
+        [
+          254,
+          72
+        ],
+        [
+          254,
+          81
+        ],
+        [
+          255,
+          82
+        ],
+        [
+          255,
+          84
+        ],
+        [
+          256,
+          85
+        ],
+        [
+          256,
+          89
+        ],
+        [
+          257,
+          90
+        ],
+        [
+          257,
+          92
+        ],
+        [
+          258,
+          93
+        ],
+        [
+          258,
+          95
+        ],
+        [
+          259,
+          96
+        ],
+        [
+          260,
+          96
+        ],
+        [
+          261,
+          97
+        ],
+        [
+          261,
+          101
+        ],
+        [
+          262,
+          102
+        ],
+        [
+          263,
+          102
+        ],
+        [
+          265,
+          104
+        ],
+        [
+          266,
+          104
+        ],
+        [
+          267,
+          103
+        ],
+        [
+          269,
+          103
+        ],
+        [
+          271,
+          101
+        ],
+        [
+          272,
+          101
+        ],
+        [
+          273,
+          100
+        ],
+        [
+          274,
+          100
+        ],
+        [
+          275,
+          99
+        ],
+        [
+          278,
+          99
+        ],
+        [
+          279,
+          98
+        ],
+        [
+          280,
+          98
+        ],
+        [
+          281,
+          97
+        ],
+        [
+          283,
+          97
+        ],
+        [
+          285,
+          95
+        ],
+        [
+          286,
+          95
+        ],
+        [
+          287,
+          94
+        ],
+        [
+          288,
+          94
+        ],
+        [
+          289,
+          93
+        ],
+        [
+          292,
+          93
+        ],
+        [
+          293,
+          92
+        ],
+        [
+          294,
+          92
+        ],
+        [
+          295,
+          91
+        ],
+        [
+          297,
+          91
+        ],
+        [
+          298,
+          90
+        ],
+        [
+          299,
+          90
+        ],
+        [
+          300,
+          89
+        ],
+        [
+          301,
+          89
+        ],
+        [
+          303,
+          87
+        ],
+        [
+          303,
+          84
+        ],
+        [
+          304,
+          83
+        ],
+        [
+          304,
+          81
+        ],
+        [
+          306,
+          79
+        ],
+        [
+          304,
+          77
+        ],
+        [
+          304,
+          73
+        ],
+        [
+          305,
+          72
+        ],
+        [
+          304,
+          71
+        ],
+        [
+          304,
+          67
+        ],
+        [
+          303,
+          66
+        ],
+        [
+          303,
+          57
+        ],
+        [
+          302,
+          56
+        ],
+        [
+          302,
+          51
+        ],
+        [
+          301,
+          50
+        ],
+        [
+          301,
+          41
+        ],
+        [
+          297,
+          37
+        ],
+        [
+          297,
+          29
+        ],
+        [
+          296,
+          28
+        ],
+        [
+          296,
+          26
+        ],
+        [
+          294,
+          24
+        ],
+        [
+          294,
+          23
+        ],
+        [
+          293,
+          22
+        ]
+      ]
+    },
+    "plate": {
+      "valid": false,
+      "status": "No matching region",
+      "detection_status": "No matching region",
+      "source": "white_mark_centroid",
+      "pixel_uv": null,
+      "camera_m": null,
+      "board_m": null,
+      "range_m": null,
+      "depth_m": null,
+      "feature_height_cm": 1.6,
+      "fallback_reason": null,
+      "contour": null
+    }
+  },
+  "cube_to_plate_m": null,
+  "cube_to_plate_xy_m": null,
+  "preview_frozen": false
+}

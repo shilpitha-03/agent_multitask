@@ -1,0 +1,8 @@
+17:31:08    0.2s Find objects: started
+17:31:17    9.3s cube only seen at the image edge: centring on the cube
+17:31:19   11.3s lock at centring on the cube: locked
+17:31:19   11.3s Find objects: DONE - cube (193, 193) mm, tray (248, 142) mm
+17:31:19   11.3s Plan: started
+17:31:19   11.6s Plan: DONE - 9 moves, 31 waypoints
+17:31:19   11.6s --dry-run: no autonomous motion
+17:31:32   24.7s RESULT: DRY RUN OK - objects found and plan valid, nothing executed

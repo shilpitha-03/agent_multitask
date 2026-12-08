@@ -1,0 +1,26 @@
+16:59:51    0.2s Find objects: started
+16:59:55    4.3s fast sweep: 2.3 s, 52 frames, cube seen, tray seen -> stopped early
+16:59:55    4.7s no single view frames both (31 cm apart): locking each from its own view
+16:59:56    5.4s locking tray alone: move 0.3 s, settle 0.22 s
+16:59:56    5.9s tray locked from its own view at (298, -59) mm
+16:59:58    7.1s locking cube alone: move 0.9 s, settle 0.18 s
+16:59:58    7.5s cube locked from its own view at (198, 254) mm
+16:59:58    7.5s Find objects: DONE - cube (198, 254) mm, tray (298, -59) mm
+16:59:58    7.5s Plan: started
+16:59:58    7.9s Plan: DONE - 9 moves, 31 waypoints
+16:59:58    7.9s starting automatically (--go)
+16:59:58    7.9s Approach cube: started
+17:00:05   14.1s Approach cube: DONE - gripper beside the cube
+17:00:05   14.1s Grasp cube: started
+17:00:06   15.6s Grasp cube: DONE - cube gripped
+17:00:06   15.6s Lift cube: started
+17:00:07   16.6s Lift cube: DONE - CUBE PICKED
+17:00:07   16.6s Move to tray: started
+17:00:10   19.8s Move to tray: DONE - cube above the tray
+17:00:10   19.8s Place on tray: started
+17:00:15   24.0s Place on tray: DONE - CUBE PLACED ON TRAY
+17:00:15   24.0s Verify: started (is the cube on the tray? looking from the retreat pose)
+17:00:15   24.5s Verify: DONE - cube is on the tray (8/8 frames, 9 mm from the tray centre)
+17:00:15   24.5s Return home: started
+17:00:23   32.2s Return home: DONE - arm back home
+17:00:26   35.8s RESULT: SUCCESS - cube is on the tray (confirmed by the camera), arm is home

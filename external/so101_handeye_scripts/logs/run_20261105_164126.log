@@ -1,0 +1,16 @@
+16:41:26    0.2s Find objects: started
+16:41:32    6.8s fast sweep: 4.1 s, 104 frames, cube seen, tray seen
+16:41:33    7.0s sweep did not see both: falling back to stop-and-go views
+16:41:33    7.0s tray only seen at the image edge: centring on the tray
+16:41:33    7.7s centring on the tray: move 0.3 s, settle 0.22 s
+16:41:34    8.0s no single view frames both (43 cm apart): locking each from its own view
+16:41:34    8.5s locking tray alone: move 0.1 s, settle 0.18 s
+16:41:35    8.9s tray: lock failed at this view (position jitter 20.3 mm > 8 mm)
+16:41:35    9.4s locking tray alone (2nd view): move 0.1 s, settle 0.18 s
+16:41:35    9.8s tray locked from its own view at (14, -317) mm
+16:41:37   11.7s locking cube alone: move 1.6 s, settle 0.22 s
+16:41:38   12.1s cube locked from its own view at (259, 51) mm
+16:41:38   12.1s Find objects: DONE - cube (259, 51) mm, tray (14, -317) mm
+16:41:38   12.1s Plan: started
+16:41:38   12.2s Plan: FAILED - place: jaw tips 14.0 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)
+16:41:52   26.2s RESULT: FAILED at 'Plan' - place: jaw tips 14.0 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)

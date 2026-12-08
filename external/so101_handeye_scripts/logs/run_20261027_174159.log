@@ -1,0 +1,3 @@
+17:42:00    0.2s Find objects: started
+17:42:17   17.9s Find objects: FAILED - scan finished without a frame containing both (cube ?, tray seen); check colors (--teach), lighting, reach
+17:43:07   68.0s RESULT: FAILED at 'Find objects' - scan finished without a frame containing both (cube ?, tray seen); check colors (--teach), lighting, reach

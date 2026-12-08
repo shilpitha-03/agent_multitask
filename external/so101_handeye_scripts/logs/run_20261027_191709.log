@@ -1,0 +1,5 @@
+19:17:09    0.3s Find objects: started
+19:17:24   14.7s Find objects: DONE - cube (184, 202) mm, tray (265, 276) mm
+19:17:24   14.7s Plan: started
+19:17:24   15.1s Plan: FAILED - place: IK error 209.1 mm
+19:19:05  115.8s RESULT: FAILED at 'Plan' - place: IK error 209.1 mm

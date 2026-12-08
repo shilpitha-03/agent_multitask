@@ -1,0 +1,5 @@
+20:49:21    0.2s Find objects: started
+20:49:27    6.4s Find objects: DONE - cube (287, 225) mm, tray (302, 122) mm
+20:49:27    6.4s Plan: started
+20:49:27    6.5s Plan: FAILED - pick: jaw tips 13.4 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)
+20:49:41   20.0s RESULT: FAILED at 'Plan' - pick: jaw tips 13.4 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)

@@ -1,0 +1,11 @@
+17:21:05    0.2s Find objects: started
+17:21:10    5.3s fast sweep: 3.2 s, 78 frames, cube seen, tray seen -> stopped early
+17:21:10    5.6s no single view frames both (20 cm apart): locking each from its own view
+17:21:11    6.4s locking tray alone: move 0.4 s, settle 0.22 s
+17:21:11    6.8s tray locked from its own view at (301, -63) mm
+17:21:13    8.0s locking cube alone: move 0.9 s, settle 0.22 s
+17:21:13    8.5s cube: lock failed at this view (detected in only 0/12 frames {'No matching region': 12})
+17:21:14    9.1s locking cube alone (2nd view): move 0.3 s, settle 0.22 s
+17:21:14    9.5s cube: lock failed at this view (detected in only 0/12 frames {'No matching region': 12})
+17:21:14    9.5s Find objects: FAILED - could not lock the cube reliably from its own view
+17:21:32   27.3s RESULT: FAILED at 'Find objects' - could not lock the cube reliably from its own view

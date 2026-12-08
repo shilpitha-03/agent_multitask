@@ -1,0 +1,18 @@
+18:47:47    0.2s Find objects: started
+18:48:19   32.3s Find objects: DONE - cube (314, 32) mm, tray (243, -18) mm
+18:48:19   32.3s Plan: started
+18:48:19   32.6s Plan: DONE - 9 moves, 31 waypoints
+18:48:19   32.6s ready - press Enter in the terminal to start
+18:48:35   48.4s Approach cube: started
+18:48:39   52.4s Approach cube: DONE - gripper beside the cube
+18:48:39   52.4s Grasp cube: started
+18:48:41   53.9s Grasp cube: DONE - cube gripped
+18:48:41   53.9s Lift cube: started
+18:48:42   55.7s Lift cube: DONE - CUBE PICKED
+18:48:42   55.7s Move to tray: started
+18:48:44   57.0s Move to tray: DONE - cube above the tray
+18:48:44   57.0s Place on tray: started
+18:48:48   61.7s Place on tray: DONE - CUBE PLACED ON TRAY
+18:48:48   61.7s Return home: started
+18:48:53   66.2s Return home: DONE - arm back home
+18:48:58   71.2s RESULT: SUCCESS - cube is on the tray, arm is home

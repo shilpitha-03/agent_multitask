@@ -1,0 +1,22 @@
+12:13:56    0.2s Find objects: started
+12:14:03    6.8s fast sweep: 2.2 s, 46 frames, cube seen, tray seen -> stopped early
+12:14:03    7.1s no single view frames both yet (15 cm apart): continuing the scan
+12:14:04    7.9s scan view 1/4: move 0.6 s, settle 0.22 s
+12:14:05    8.4s lock at scan view 1/4: tray not detected reliably
+12:14:05    8.5s both objects located: moving to a view that frames both
+12:14:06   10.2s framing both: move 1.4 s, settle 0.22 s
+12:14:07   10.4s both objects located: moving to a view that frames both
+12:14:07   11.2s framing both: move 0.6 s, settle 0.22 s
+12:14:08   11.5s both objects located: moving to a view that frames both
+12:14:08   11.9s framing both: move 0.1 s, settle 0.22 s
+12:14:08   12.2s both objects located: moving to a view that frames both
+12:14:09   12.4s framing both: move 0.1 s, settle 0.13 s
+12:14:09   12.6s no single view frames both yet (8 cm apart): continuing the scan
+12:14:10   13.8s scan view 2/4: move 1.0 s, settle 0.22 s
+12:14:10   14.1s no single view frames both yet (8 cm apart): continuing the scan
+12:14:12   15.5s scan view 3/4: move 1.2 s, settle 0.22 s
+12:14:12   15.8s no single view frames both yet (17 cm apart): continuing the scan
+12:14:13   17.2s scan view 4/4: move 1.2 s, settle 0.22 s
+12:14:14   17.4s no single view frames both yet (27 cm apart): continuing the scan
+12:14:14   17.4s Find objects: FAILED - both found but never in one frame (27 cm apart); move them closer or use --allow-separate-views
+12:14:33   37.1s RESULT: FAILED at 'Find objects' - both found but never in one frame (27 cm apart); move them closer or use --allow-separate-views

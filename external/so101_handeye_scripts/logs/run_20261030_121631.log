@@ -1,0 +1,39 @@
+12:16:31    0.2s Find objects: started
+12:16:36    4.9s fast sweep: 2.5 s, 55 frames, cube seen, tray seen -> stopped early
+12:16:37    5.3s no single view frames both yet (27 cm apart): continuing the scan
+12:16:38    6.2s scan view 1/4: move 0.8 s, settle 0.18 s
+12:16:38    6.4s both objects located: moving to a view that frames both
+12:16:40    8.4s framing both: move 1.7 s, settle 0.22 s
+12:16:40    8.6s both objects located: moving to a view that frames both
+12:16:40    9.1s framing both: move 0.3 s, settle 0.22 s
+12:16:41    9.4s both objects located: moving to a view that frames both
+12:16:42   10.7s framing both: move 1.1 s, settle 0.22 s
+12:16:42   11.0s both objects located: moving to a view that frames both
+12:16:43   11.5s framing both: move 0.3 s, settle 0.22 s
+12:16:43   11.8s both objects located: moving to a view that frames both
+12:16:44   12.7s framing both: move 0.7 s, settle 0.22 s
+12:16:44   12.9s both objects located: moving to a view that frames both
+12:16:45   13.3s framing both: move 0.1 s, settle 0.22 s
+12:16:45   13.5s both objects located: moving to a view that frames both
+12:16:45   13.8s framing both: move 0.1 s, settle 0.13 s
+12:16:45   14.0s both objects located: moving to a view that frames both
+12:16:46   14.3s framing both: move 0.1 s, settle 0.18 s
+12:16:46   14.6s both objects located: moving to a view that frames both
+12:16:47   15.8s framing both: move 0.9 s, settle 0.22 s
+12:16:47   16.0s both objects located: moving to a view that frames both
+12:16:48   16.9s framing both: move 0.7 s, settle 0.22 s
+12:16:48   17.2s both objects located: moving to a view that frames both
+12:16:49   17.5s framing both: move 0.2 s, settle 0.18 s
+12:16:49   17.8s both objects located: moving to a view that frames both
+12:16:49   18.1s framing both: move 0.2 s, settle 0.18 s
+12:16:50   18.4s both objects located: moving to a view that frames both
+12:16:50   19.2s framing both: move 0.6 s, settle 0.22 s
+12:16:51   19.5s no single view frames both yet (11 cm apart): continuing the scan
+12:16:51   20.0s scan view 2/4: move 0.2 s, settle 0.22 s
+12:16:51   20.2s both objects located: moving to a view that frames both
+12:16:52   20.7s framing both: move 0.3 s, settle 0.22 s
+12:16:53   21.2s lock at framing both: locked
+12:16:53   21.2s Find objects: DONE - cube (604, -91) mm, tray (207, 149) mm
+12:16:53   21.2s Plan: started
+12:16:53   21.4s Plan: FAILED - pick: jaw tips 15.6 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)
+12:17:15   43.8s RESULT: FAILED at 'Plan' - pick: jaw tips 15.6 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)

@@ -1,0 +1,17 @@
+21:57:08    0.2s Find objects: started
+21:57:12    4.7s fast sweep: 2.7 s, 64 frames, cube seen, tray seen -> stopped early
+21:57:12    5.0s both objects located: moving to a view that frames both
+21:57:13    5.2s framing both: move 0.1 s, settle 0.13 s
+21:57:13    5.5s no single view frames both yet (11 cm apart): continuing the scan
+21:57:14    6.7s scan view 1/4: move 1.0 s, settle 0.18 s
+21:57:14    6.9s no single view frames both yet (24 cm apart): continuing the scan
+21:57:15    7.7s scan view 2/4: move 0.6 s, settle 0.13 s
+21:57:15    7.9s no single view frames both yet (24 cm apart): continuing the scan
+21:57:17    9.4s scan view 3/4: move 1.2 s, settle 0.22 s
+21:57:17    9.6s no single view frames both yet (10 cm apart): continuing the scan
+21:57:18   11.0s scan view 4/4: move 1.2 s, settle 0.22 s
+21:57:19   11.3s no single view frames both yet (7 cm apart): continuing the scan
+21:57:19   11.3s no single view frames both (7 cm apart): locking from separate views
+21:57:19   11.9s locking cube alone: move 0.4 s, settle 0.22 s
+21:57:20   12.3s Find objects: FAILED - could not lock the cube reliably
+21:58:10   62.1s RESULT: FAILED at 'Find objects' - could not lock the cube reliably

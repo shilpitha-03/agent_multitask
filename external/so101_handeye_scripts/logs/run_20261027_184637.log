@@ -1,0 +1,12 @@
+18:46:38    0.2s Find objects: started
+18:46:54   16.7s Find objects: DONE - cube (339, 36) mm, tray (273, -51) mm
+18:46:54   16.7s Plan: started
+18:46:55   17.1s Plan: DONE - 9 moves, 31 waypoints
+18:46:55   17.1s ready - press Enter in the terminal to start
+18:47:00   22.2s Approach cube: started
+18:47:03   25.6s Approach cube: DONE - gripper beside the cube
+18:47:03   25.6s Grasp cube: started
+18:47:05   27.1s Grasp cube: FAILED - gripper closed fully (2.7): the cube was missed
+18:47:30   52.9s Return home: started (after failure)
+18:47:37   59.6s Return home: DONE - arm back home (task not completed)
+18:47:39   61.2s RESULT: FAILED at 'Grasp cube' - gripper closed fully (2.7): the cube was missed

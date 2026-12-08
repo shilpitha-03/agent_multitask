@@ -1,0 +1,10 @@
+19:26:04    0.2s Find objects: started
+19:26:42   39.1s Find objects: DONE - cube (181, 193) mm, tray (223, 98) mm
+19:26:42   39.1s Plan: started
+19:26:43   39.3s Plan: DONE - 9 moves, 31 waypoints
+19:26:43   39.3s ready - press Enter in the terminal to start
+19:26:50   46.3s Approach cube: started
+19:26:52   48.7s Approach cube: FAILED - stopped: key pressed in the status window
+19:27:04   60.3s Return home: started (after stop)
+19:27:09   66.0s Return home: DONE - arm back home (task not completed)
+19:27:19   75.2s RESULT: FAILED at 'Approach cube' - stopped: key pressed in the status window

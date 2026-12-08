@@ -1,0 +1,14 @@
+12:50:46    0.2s Find objects: started
+12:50:59   12.6s fast sweep: 4.0 s, 100 frames, cube seen, tray seen
+12:50:59   12.8s sweep did not see both: falling back to stop-and-go views
+12:50:59   12.8s tray only seen at the image edge: centring on the tray
+12:51:00   13.7s centring on the tray: move 0.6 s, settle 0.18 s
+12:51:00   14.0s no single view frames both (24 cm apart): locking each from its own view
+12:51:01   14.7s locking tray alone: move 0.3 s, settle 0.22 s
+12:51:01   15.2s tray locked from its own view at (-87, -125) mm
+12:51:02   16.2s locking cube alone: move 0.8 s, settle 0.18 s
+12:51:03   16.7s cube locked from its own view at (179, -186) mm
+12:51:03   16.7s Find objects: DONE - cube (179, -186) mm, tray (-87, -125) mm
+12:51:03   16.7s Plan: started
+12:51:03   16.8s Plan: FAILED - place: IK error 70.4 mm
+12:51:21   35.0s RESULT: FAILED at 'Plan' - place: IK error 70.4 mm

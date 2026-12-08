@@ -1,0 +1,155 @@
+17:07:22    0.3s Find objects: started
+17:07:32   11.3s fast sweep: 3.1 s, 72 frames, cube seen, tray seen -> stopped early
+17:07:33   11.6s no single view frames both yet (38 cm apart): continuing the scan
+17:07:34   13.1s scan view 1/4: move 1.3 s, settle 0.22 s
+17:07:35   13.3s both objects located: moving to a view that frames both
+17:07:35   13.6s framing both: move 0.1 s, settle 0.22 s
+17:07:35   13.8s both objects located: moving to a view that frames both
+17:07:35   14.2s framing both: move 0.1 s, settle 0.22 s
+17:07:36   14.4s both objects located: moving to a view that frames both
+17:07:36   14.7s framing both: move 0.1 s, settle 0.22 s
+17:07:36   14.9s both objects located: moving to a view that frames both
+17:07:36   15.1s framing both: move 0.1 s, settle 0.13 s
+17:07:37   15.3s both objects located: moving to a view that frames both
+17:07:37   15.6s framing both: move 0.1 s, settle 0.18 s
+17:07:37   15.8s both objects located: moving to a view that frames both
+17:07:37   16.1s framing both: move 0.1 s, settle 0.13 s
+17:07:37   16.2s both objects located: moving to a view that frames both
+17:07:38   16.5s framing both: move 0.1 s, settle 0.18 s
+17:07:38   16.7s both objects located: moving to a view that frames both
+17:07:38   17.0s framing both: move 0.1 s, settle 0.22 s
+17:07:38   17.2s both objects located: moving to a view that frames both
+17:07:39   17.4s framing both: move 0.1 s, settle 0.13 s
+17:07:39   17.6s both objects located: moving to a view that frames both
+17:07:39   18.0s framing both: move 0.1 s, settle 0.22 s
+17:07:39   18.2s both objects located: moving to a view that frames both
+17:07:40   18.4s framing both: move 0.1 s, settle 0.13 s
+17:07:40   18.6s both objects located: moving to a view that frames both
+17:07:40   19.0s framing both: move 0.2 s, settle 0.18 s
+17:07:40   19.2s both objects located: moving to a view that frames both
+17:07:41   19.5s framing both: move 0.2 s, settle 0.18 s
+17:07:41   19.7s both objects located: moving to a view that frames both
+17:07:41   20.1s framing both: move 0.2 s, settle 0.22 s
+17:07:42   20.3s both objects located: moving to a view that frames both
+17:07:42   20.7s framing both: move 0.2 s, settle 0.22 s
+17:07:42   20.9s both objects located: moving to a view that frames both
+17:07:42   21.2s framing both: move 0.1 s, settle 0.18 s
+17:07:43   21.4s both objects located: moving to a view that frames both
+17:07:43   21.7s framing both: move 0.1 s, settle 0.18 s
+17:07:43   21.9s both objects located: moving to a view that frames both
+17:07:43   22.2s framing both: move 0.1 s, settle 0.18 s
+17:07:44   22.4s both objects located: moving to a view that frames both
+17:07:44   22.6s framing both: move 0.1 s, settle 0.13 s
+17:07:44   22.8s both objects located: moving to a view that frames both
+17:07:44   23.1s framing both: move 0.1 s, settle 0.18 s
+17:07:45   23.3s both objects located: moving to a view that frames both
+17:07:45   23.6s framing both: move 0.1 s, settle 0.18 s
+17:07:45   23.8s both objects located: moving to a view that frames both
+17:07:45   24.0s framing both: move 0.1 s, settle 0.18 s
+17:07:45   24.2s both objects located: moving to a view that frames both
+17:07:46   24.5s framing both: move 0.1 s, settle 0.18 s
+17:07:46   24.7s both objects located: moving to a view that frames both
+17:07:46   25.1s framing both: move 0.1 s, settle 0.22 s
+17:07:46   25.2s both objects located: moving to a view that frames both
+17:07:47   25.7s framing both: move 0.2 s, settle 0.22 s
+17:07:47   25.9s both objects located: moving to a view that frames both
+17:07:48   26.4s framing both: move 0.2 s, settle 0.26 s
+17:07:48   26.5s both objects located: moving to a view that frames both
+17:07:48   26.8s framing both: move 0.1 s, settle 0.17 s
+17:07:48   27.0s both objects located: moving to a view that frames both
+17:07:49   27.3s framing both: move 0.1 s, settle 0.18 s
+17:07:49   27.5s both objects located: moving to a view that frames both
+17:07:49   27.8s framing both: move 0.1 s, settle 0.18 s
+17:07:49   28.0s both objects located: moving to a view that frames both
+17:07:50   28.3s framing both: move 0.1 s, settle 0.22 s
+17:07:50   28.5s both objects located: moving to a view that frames both
+17:07:50   28.8s framing both: move 0.1 s, settle 0.22 s
+17:07:50   29.0s both objects located: moving to a view that frames both
+17:07:51   29.7s framing both: move 0.5 s, settle 0.22 s
+17:07:51   29.9s both objects located: moving to a view that frames both
+17:07:51   30.2s framing both: move 0.1 s, settle 0.22 s
+17:07:52   30.4s both objects located: moving to a view that frames both
+17:07:52   30.8s framing both: move 0.1 s, settle 0.26 s
+17:07:52   31.0s both objects located: moving to a view that frames both
+17:07:52   31.2s framing both: move 0.1 s, settle 0.13 s
+17:07:53   31.4s both objects located: moving to a view that frames both
+17:07:53   31.6s framing both: move 0.1 s, settle 0.13 s
+17:07:53   31.8s both objects located: moving to a view that frames both
+17:07:53   32.0s framing both: move 0.1 s, settle 0.13 s
+17:07:53   32.2s both objects located: moving to a view that frames both
+17:07:54   32.4s framing both: move 0.1 s, settle 0.13 s
+17:07:54   32.6s both objects located: moving to a view that frames both
+17:07:54   32.9s framing both: move 0.1 s, settle 0.18 s
+17:07:54   33.1s both objects located: moving to a view that frames both
+17:07:55   33.5s framing both: move 0.2 s, settle 0.18 s
+17:07:55   33.6s both objects located: moving to a view that frames both
+17:07:55   34.1s framing both: move 0.2 s, settle 0.22 s
+17:07:56   34.3s both objects located: moving to a view that frames both
+17:07:56   34.6s framing both: move 0.1 s, settle 0.18 s
+17:07:56   34.8s both objects located: moving to a view that frames both
+17:07:57   35.3s framing both: move 0.3 s, settle 0.22 s
+17:07:57   35.5s both objects located: moving to a view that frames both
+17:07:57   35.8s framing both: move 0.1 s, settle 0.22 s
+17:07:57   36.0s both objects located: moving to a view that frames both
+17:07:58   36.3s framing both: move 0.1 s, settle 0.22 s
+17:07:58   36.5s both objects located: moving to a view that frames both
+17:07:58   36.7s framing both: move 0.1 s, settle 0.13 s
+17:07:58   36.9s both objects located: moving to a view that frames both
+17:07:58   37.1s framing both: move 0.1 s, settle 0.13 s
+17:07:59   37.3s both objects located: moving to a view that frames both
+17:07:59   37.6s framing both: move 0.1 s, settle 0.18 s
+17:07:59   37.8s both objects located: moving to a view that frames both
+17:07:59   38.2s framing both: move 0.2 s, settle 0.22 s
+17:08:00   38.4s both objects located: moving to a view that frames both
+17:08:00   38.9s framing both: move 0.2 s, settle 0.22 s
+17:08:00   39.0s both objects located: moving to a view that frames both
+17:08:01   39.3s framing both: move 0.1 s, settle 0.13 s
+17:08:01   39.4s both objects located: moving to a view that frames both
+17:08:01   39.7s framing both: move 0.1 s, settle 0.13 s
+17:08:01   39.8s both objects located: moving to a view that frames both
+17:08:01   40.1s framing both: move 0.1 s, settle 0.13 s
+17:08:01   40.3s both objects located: moving to a view that frames both
+17:08:02   40.5s framing both: move 0.1 s, settle 0.13 s
+17:08:02   40.7s both objects located: moving to a view that frames both
+17:08:02   40.9s framing both: move 0.1 s, settle 0.13 s
+17:08:02   41.1s both objects located: moving to a view that frames both
+17:08:03   41.4s framing both: move 0.1 s, settle 0.18 s
+17:08:03   41.5s both objects located: moving to a view that frames both
+17:08:03   41.8s framing both: move 0.1 s, settle 0.13 s
+17:08:03   41.9s both objects located: moving to a view that frames both
+17:08:03   42.2s framing both: move 0.1 s, settle 0.13 s
+17:08:04   42.4s both objects located: moving to a view that frames both
+17:08:04   42.6s framing both: move 0.1 s, settle 0.13 s
+17:08:04   42.8s both objects located: moving to a view that frames both
+17:08:04   43.0s framing both: move 0.1 s, settle 0.13 s
+17:08:04   43.2s both objects located: moving to a view that frames both
+17:08:05   43.4s framing both: move 0.1 s, settle 0.13 s
+17:08:05   43.6s both objects located: moving to a view that frames both
+17:08:05   43.8s framing both: move 0.1 s, settle 0.13 s
+17:08:05   44.0s both objects located: moving to a view that frames both
+17:08:06   44.3s framing both: move 0.1 s, settle 0.18 s
+17:08:06   44.5s both objects located: moving to a view that frames both
+17:08:06   44.8s framing both: move 0.1 s, settle 0.22 s
+17:08:06   45.0s both objects located: moving to a view that frames both
+17:08:06   45.2s framing both: move 0.1 s, settle 0.13 s
+17:08:07   45.4s both objects located: moving to a view that frames both
+17:08:07   45.6s framing both: move 0.1 s, settle 0.13 s
+17:08:07   45.8s both objects located: moving to a view that frames both
+17:08:07   46.1s framing both: move 0.1 s, settle 0.13 s
+17:08:07   46.2s both objects located: moving to a view that frames both
+17:08:08   46.6s framing both: move 0.2 s, settle 0.18 s
+17:08:08   46.8s both objects located: moving to a view that frames both
+17:08:08   47.1s framing both: move 0.1 s, settle 0.18 s
+17:08:09   47.3s both objects located: moving to a view that frames both
+17:08:09   47.5s framing both: move 0.1 s, settle 0.13 s
+17:08:09   47.7s both objects located: moving to a view that frames both
+17:08:09   48.0s framing both: move 0.1 s, settle 0.13 s
+17:08:09   48.1s both objects located: moving to a view that frames both
+17:08:10   48.4s framing both: move 0.1 s, settle 0.13 s
+17:08:10   48.6s both objects located: moving to a view that frames both
+17:08:10   48.9s framing both: move 0.1 s, settle 0.22 s
+17:08:10   49.1s both objects located: moving to a view that frames both
+17:08:11   49.4s framing both: move 0.1 s, settle 0.22 s
+17:08:11   49.6s both objects located: moving to a view that frames both
+17:08:11   49.7s Find objects: FAILED - stopped: Ctrl+C
+17:08:19   57.6s RESULT: FAILED at 'Find objects' - stopped: Ctrl+C

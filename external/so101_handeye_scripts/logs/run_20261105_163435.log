@@ -1,0 +1,13 @@
+16:34:35    0.2s Find objects: started
+16:34:40    5.5s fast sweep: 1.6 s, 29 frames, cube seen, tray seen -> stopped early
+16:34:41    5.8s no single view frames both (14 cm apart): locking each from its own view
+16:34:42    6.6s locking cube alone: move 0.2 s, settle 0.26 s
+16:34:42    7.0s cube locked from its own view at (241, 226) mm
+16:34:43    7.8s locking tray alone: move 0.4 s, settle 0.22 s
+16:34:43    8.2s tray locked from its own view at (275, 92) mm
+16:34:43    8.2s Find objects: DONE - cube (241, 226) mm, tray (275, 92) mm
+16:34:43    8.2s Plan: started
+16:34:43    8.4s Plan: FAILED - pick: IK error 251.7 mm
+16:34:43    8.4s   also: pick: tilt 45.8 deg > 40
+16:34:43    8.4s   also: pick: reach 56 mm from the pan axis, outside (60.0, 345.0)
+16:34:58   22.6s RESULT: FAILED at 'Plan' - pick: IK error 251.7 mm

@@ -157,5 +157,7 @@ The files are copied by `tools/make_assets.py`. Their sha256 and mtimes are in `
 | `so101_new_calib.urdf` | `~/Documents/so101/SO-ARM100/Simulation/SO101/so101_new_calib.urdf` |
 | `so101_new_calib_kinematic.urdf` | derived from the above, with visual and collision meshes removed so placo loads it without STL files; FK identical (tested) |
 
-`so101_kinematics.py` (JOINT_OFFSETS_DEG) is imported from `~/Documents/so101/SO-ARM100`, not copied.
+`so101_kinematics.py` (JOINT_OFFSETS_DEG) is imported from `~/Documents/so101/SO-ARM100`, as set by
+`calibration.kinematics_dir`. Unmodified copies of it, and of the classical pipeline folder, are in `external/` for
+teammates (see `external/README.md`).
 The code refuses to run if its offsets differ from the ones recorded in the manifest at calibration time.

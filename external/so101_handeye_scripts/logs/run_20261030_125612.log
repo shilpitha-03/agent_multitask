@@ -1,0 +1,11 @@
+12:56:12    0.2s Find objects: started
+12:56:15    3.8s fast sweep: 1.9 s, 41 frames, cube seen, tray seen -> stopped early
+12:56:16    4.1s both objects located: moving to a view that frames both
+12:56:16    4.8s framing both: move 0.4 s, settle 0.26 s
+12:56:17    5.3s lock at framing both: locked
+12:56:17    5.3s Find objects: DONE - cube (263, 61) mm, tray (360, -41) mm
+12:56:17    5.3s Plan: started
+12:56:17    5.5s Plan: FAILED - place: IK error 311.6 mm
+12:56:17    5.5s   also: place: only -48.2 mm above table
+12:56:17    5.5s   also: place: reach 43 mm from the pan axis, outside (60.0, 345.0)
+12:56:32   19.9s RESULT: FAILED at 'Plan' - place: IK error 311.6 mm

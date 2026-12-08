@@ -1,0 +1,9 @@
+12:54:39    0.2s Find objects: started
+12:54:43    4.7s fast sweep: 1.9 s, 38 frames, cube seen, tray seen -> stopped early
+12:54:43    4.9s both objects located: moving to a view that frames both
+12:54:44    5.6s framing both: move 0.4 s, settle 0.27 s
+12:54:44    6.1s lock at framing both: locked
+12:54:44    6.1s Find objects: DONE - cube (232, 71) mm, tray (362, -41) mm
+12:54:44    6.1s Plan: started
+12:54:45    6.2s Plan: FAILED - place: jaw tips 13.4 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)
+12:55:22   44.1s RESULT: FAILED at 'Plan' - place: jaw tips 13.4 mm out of level at tilt 35 deg (> --max-jaw-level-mm 6.0)

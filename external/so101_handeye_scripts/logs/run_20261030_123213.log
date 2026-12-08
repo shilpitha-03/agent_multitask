@@ -1,0 +1,9 @@
+12:32:13    0.2s Find objects: started
+12:32:19    6.2s fast sweep: 2.6 s, 57 frames, cube seen, tray seen -> stopped early
+12:32:19    6.6s no single view frames both (26 cm apart): locking each from its own view
+12:32:20    7.3s locking tray alone: move 0.3 s, settle 0.22 s
+12:32:21    7.6s tray: lock failed at this view, trying another
+12:32:21    8.4s locking tray alone (2nd view): move 0.5 s, settle 0.22 s
+12:32:22    8.8s tray: lock failed at this view, trying another
+12:32:22    8.8s Find objects: FAILED - could not lock the tray reliably from its own view
+12:32:44   31.4s RESULT: FAILED at 'Find objects' - could not lock the tray reliably from its own view

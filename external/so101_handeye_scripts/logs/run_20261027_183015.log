@@ -1,0 +1,5 @@
+18:30:15    0.2s Find objects: started
+18:30:32   17.2s Find objects: DONE - cube (398, 69) mm, tray (361, -33) mm
+18:30:32   17.2s Plan: started
+18:30:32   17.3s Plan: FAILED - pick: reach 403 mm outside (90.0, 380.0)
+18:34:08  232.9s RESULT: FAILED at 'Plan' - pick: reach 403 mm outside (90.0, 380.0)

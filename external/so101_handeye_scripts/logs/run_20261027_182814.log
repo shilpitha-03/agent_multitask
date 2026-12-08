@@ -1,0 +1,7 @@
+18:28:14    0.2s Find objects: started
+18:28:22    8.0s Find objects: DONE - cube (416, 68) mm, tray (383, -41) mm
+18:28:22    8.0s Plan: started
+18:28:22    8.2s Plan: FAILED - pick: IK error 44.2 mm
+18:28:22    8.2s   also: pick: only 0.9 mm above table
+18:28:22    8.2s   also: pick: reach 402 mm outside (90.0, 380.0)
+18:29:06   52.5s RESULT: FAILED at 'Plan' - pick: IK error 44.2 mm

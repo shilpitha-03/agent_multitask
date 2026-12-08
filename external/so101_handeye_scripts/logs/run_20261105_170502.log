@@ -1,0 +1,24 @@
+17:05:03    0.2s Find objects: started
+17:05:27   25.1s fast sweep: 2.3 s, 50 frames, cube seen, tray seen -> stopped early
+17:05:28   25.4s both objects located: moving to a view that frames both
+17:05:28   25.8s framing both: move 0.1 s, settle 0.13 s
+17:05:29   26.2s lock at framing both: locked
+17:05:29   26.2s Find objects: DONE - cube (195, 126) mm, tray (292, -62) mm
+17:05:29   26.2s Plan: started
+17:05:29   26.3s Plan: DONE - 9 moves, 31 waypoints
+17:05:29   26.3s starting automatically (--go)
+17:05:29   26.3s Approach cube: started
+17:05:33   30.6s Approach cube: DONE - gripper beside the cube
+17:05:33   30.6s Grasp cube: started
+17:05:34   32.1s Grasp cube: DONE - cube gripped
+17:05:34   32.1s Lift cube: started
+17:05:36   33.3s Lift cube: DONE - CUBE PICKED
+17:05:36   33.3s Move to tray: started
+17:05:38   35.9s Move to tray: DONE - cube above the tray
+17:05:38   35.9s Place on tray: started
+17:05:42   39.9s Place on tray: DONE - CUBE PLACED ON TRAY
+17:05:42   39.9s Verify: started (is the cube on the tray? looking from the retreat pose)
+17:05:43   40.4s Verify: DONE - UNVERIFIED - cube not visible in 8/8 frames - could not verify
+17:05:43   40.4s Return home: started
+17:05:49   47.1s Return home: DONE - arm back home
+17:05:52   49.5s RESULT: COMPLETED - all moves done, but the camera could NOT confirm the cube on the tray
