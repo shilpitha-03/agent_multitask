@@ -1,0 +1,242 @@
+# PROJECT_CONTEXT.md: agent_multitask (SO-101 code-as-policy agent)
+
+This file gives a new teammate, or their Claude Code agent, the context behind this repo. It covers
+the task, the hardware setup, how the code is organised, the decisions made and why, the safety
+rules, and where the work stands. Read it before changing anything.
+`README.md` has the commands. `PLAN.md` has the original milestone plan.
+`docs/FAILURE_AUDIT_AND_PROPOSED_FIXES.md` has the failure analysis and the changes proposed next.
+
+---
+
+## 1. What this is
+
+A **code-as-policy agent** for a LeRobot **SO-101** arm (5 joints plus a gripper) with a wrist camera.
+It is in the style of CaP-X.
+
+- An operator types an instruction in English. For example: *"first put the red cube away, then the sharpener, then the yellow cube"*, or *"clear the table"*.
+- Claude (the agent model, default `claude-sonnet-5-5`) writes a short **Python** block that calls the robot's
+  skill functions (`skills/api.py`).
+- The block is safety-checked, shown to the operator (y/N), and run on the real arm.
+- What it printed, any error, and the robot state go back to Claude. Claude writes the next block or answers
+  `FINISH: <summary>`.
+
+**The task.** Small objects lie on a table in front of the robot. Each goes into its destination cup:
+
+| Object | Destination |
+|---|---|
+| red cube (25 mm) | brown cup |
+| yellow cube (25 mm) | brown cup |
+| pencil sharpener (black, 35 × 20 × 12 mm) | red cup |
+
+- The **brown cup** is a brown cardboard tape-roll holder. It has no bottom and sits flat on the table.
+- The **red cup** is a red paper cup with a white scalloped rim.
+- Both cups are taped down at fixed, recorded positions.
+- Ordered, multi-object instructions are supported, and Claude must do the objects in the order given.
+
+**Status (Dec 2026).**
+- Milestones M0 (a reliable pick), M1 (the skill library) and M2 (the orchestrator) are done.
+- M3 (tests and docs) is partly done: 86 offline tests pass.
+- On Dec 6 the first full real run of the ordered 3-object task succeeded. All three objects were verified in
+  their cups and the arm ended at rest.
+  - Log: `logs/agent/20261206_011858_first_put_the_red_cube_away__then_the_sh/`.
+- The known weak points are reaching far out (the cups are near the edge of reach) and getting into poses with no
+  way out. See the audit doc.
+
+---
+
+## 2. Hardware and the folders this repo depends on (not in the repo)
+
+The repo **imports and wraps** existing code. It does not copy or modify it. On a new machine, fix these paths and
+ids in `config.yaml`:
+
+| What | Where (on the original machine) | config.yaml key |
+|---|---|---|
+| Classical pipeline: `pick_place.py` (`Arm`, `Planner`, `Stopped`), from an earlier assignment | `~/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts` | `calibration.classical_dir` |
+| FK/IK: `so101_kinematics.py` (JOINT_OFFSETS_DEG, placo IK) | `~/Documents/so101/SO-ARM100` | `calibration.kinematics_dir` |
+| LeRobot servo calibration json | `~/.cache/huggingface/lerobot/calibration/robots/so_follower/<id>.json` | `robot.calibration_dir`, `robot.id` |
+| Follower serial port | `/dev/ttyACM0` | `robot.port` |
+| Leader arm (only for posing by hand) | `/dev/ttyACM1` | `robot.leader_port` |
+| Wrist camera (Innomaker, 640×480 raw) | `/dev/video4` | `camera.device` |
+
+The camera calibration copies in `assets/` are the intrinsics, the hand-eye transform (`T_gripper_camera.npy`) and the URDF.
+`README.md` → "Where the files in assets/ come from" records their sources, and `assets/calib_manifest.json` records
+their hashes.
+- The code **refuses to run** if the joint offsets in `so101_kinematics.py` no longer match the manifest, because
+  the hand-eye calibration would then be stale.
+- **The hand-eye and intrinsics belong to the original arm and camera.** A different arm or camera mount needs its
+  own calibration.
+
+**Software.**
+- Conda env `lerobot`. The only package added to it was `anthropic` (SDK 2.17).
+- Credentials: `ant auth login` or `ANTHROPIC_API_KEY`. The key is never written to any file or log.
+
+**Running the tests on this machine.** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests`. Without the
+env var, the ROS Jazzy plugins on PYTHONPATH crash pytest.
+
+---
+
+## 3. Code map
+
+```
+run_agent.py            entry point: the agent loop (MOVES THE ARM unless --dry-run)
+agent/
+  orchestrator.py       turn loop: Claude call (streaming, adaptive thinking, prompt caching) -> parse
+                        -> safety check -> operator y/N/a -> exec with a line tracer (Enter/Ctrl+C stops)
+                        -> feedback. Logs everything to logs/agent/<stamp>_<instruction>/ + results.csv
+  prompts.py            system prompt: world description, response rules, task rules, skill docs
+                        GENERATED from skills/api.py signatures + docstrings (they cannot drift)
+  safety.py             AST filter for generated code: only numpy/math imports, no os/sys/subprocess/
+                        open/eval/exec/getattr, no names with "__", no global/nonlocal
+skills/
+  api.py                THE SKILLS Claude calls: look, locate, search, pick, place_in, is_holding,
+                        verify_in, scene_report, go_rest, destination_for
+  motion.py             planning on top of pick_place.Planner: plan_pick, plan_rise/_rise_to,
+                        safe_joint_path (table + cup clearance), plan_place_cup, run_steps, tcp_report
+  perception.py         ClaudeDetector: prompts + JSON schemas for detection, verify, scene report
+  geometry.py           camera model, pixel -> undistort -> ray -> table-plane intersection, kinematics loader
+  session.py            Session (shared state: arm, camera, detector, console, budget, logs), DryArm
+  arm.py / hardware.py  attach to the follower (via pick_place.Arm), read-only joint reads, camera
+  console.py            one stdin reader thread + SIGINT flag (Enter / Ctrl+C = stop)
+  stream.py             live wrist-camera window (ffplay fed raw frames through a pipe)
+tools/
+  pose_arm.py           pose the arm by hand / leader; save named poses and cup positions to poses.yaml
+  skill.py              run skills one at a time from the command line (y/N before motion)
+  pick_cube.py          M0 standalone pick tool; locate_cube.py: M-1 vision-only check
+config.yaml             everything tunable (objects, cups, routing, motion, agent, vision)
+poses.yaml              recorded poses + cup positions (written by tools/pose_arm.py)
+tests/                  offline tests with fake arm / fake camera / fake Claude (no hardware, no API)
+logs/                   real run logs (agent runs, skill runs, locate runs) kept as experiment records
+```
+
+### How a pick → place works
+
+1. **`look(pose)`** moves to a saved camera pose.
+2. **`pick(name)`**:
+   1. Claude vision returns the object's top-face pixel, a box and an angle (strict JSON).
+   2. The pixel is mapped back to the raw frame and undistorted, turned into a ray, and intersected with the
+      plane z = table + object height. This gives xy in the base frame.
+   3. A cross-check runs: a colour mask for the cubes, two Claude calls that must agree for the black sharpener.
+   4. The arm moves to a close-up second look above the object and locates it again. This fixed a 2 cm
+      miss in M0.
+   5. `plan_pick` (pick_place.Planner, IK error ≤ 3 mm, tilt ≤ 35°) plans: rise, approach, descend, close, lift.
+   6. The jaw reading is checked after closing: below `miss_below` means "missed".
+   - If the object is not seen, `pick` searches the `search.poses` (scene, search_left, search_right).
+3. **`place_in(cup)`** uses `plan_place_cup`. It plans a transfer to above the cup (20 mm release clearance over
+   the rim, tilt up to 45°), then a lowering, the release and a retreat.
+   - After the transfer it measures the real TCP. If the arm has sagged by more than 3 mm, it re-plans the drop
+     with the error subtracted (the **sag correction**).
+4. **`verify_in(cup, obj)`** goes to the cup's verify pose and asks Claude a yes/no question with a confidence.
+5. **`scene_report(move=True)`** at the start and end of a task gives a whole-table view.
+
+---
+
+## 4. Safety rules (do not relax without the team agreeing)
+
+- **The arm is only moved by a human at the robot.** AI agents (Claude Code) must never run anything that moves
+  the arm, opens the camera, or calls the Claude API on their own. The offline tests use mocks and saved captures.
+  - Commands that move the arm: `run_agent.py` (except `--dry-run`), `tools/skill.py`, `tools/pose_arm.py`,
+    `tools/pick_cube.py`.
+- **Never import `so101_pose_provider`**: it disables torque on import and the arm falls.
+- **Ctrl+C or Enter during motion**: stop sending commands and **hold position with torque on**. Never disable
+  torque on a stop, because the arm would fall. `python tools/pose_arm.py --release` turns torque off, with
+  someone supporting the arm.
+- **The classical pipeline, the Assignment 1 folders and the LeRobot checkout are read-only.** Import and wrap
+  them; never edit them.
+  - Only small files (the URDF and calibration results) are copied into `assets/`, and each copy's source is
+    recorded.
+- **Generated code is filtered** (agent/safety.py) and runs in a restricted namespace: no os, subprocess, files or
+  imports beyond numpy and math.
+- **The API key comes only from the environment or the `ant` login**, and is never written anywhere.
+- **Any install** goes into the `lerobot` env only, and is listed in the README before it is run.
+
+---
+
+## 5. Decisions made and why
+
+**Vision and perception**
+
+| Decision | Why |
+|---|---|
+| Claude vision for detection, with the geometry done in our code (pixel → ray → plane) | Claude points at the object, and calibrated geometry turns that into millimetres. The geometry chain alone re-locates the hand-eye board to 4.4 mm mean error |
+| The image is rotated −90° **only** for Claude; geometry uses the raw frame | The calibration was done on the raw 640×480 frame. Every pixel Claude returns is mapped back exactly |
+| A close-up second look before grasping | The first look from home_look had about 2 cm of error at the edges of the view. The close-up corrects 11–13 mm on real runs |
+| Cubes cross-checked with a colour mask; the sharpener with two Claude calls (`double_call`, ≤ 8 mm apart) | A black object can't be colour-masked reliably |
+| Claude must **never pick a "best match"** | On Dec 6 a white eraser was picked as "the sharpener" at confidence 0.6. Now: the detector returns `reasoning` and `matches_description`, gets a list of the other objects, and a per-object `min_confidence` applies (sharpener 0.7). Below that the object counts as "not found" and `pick` keeps searching |
+| `pick` searches the search poses when the object is not in view | home_look does not cover the whole table. On Dec 6 the sharpener was only visible from search_left |
+
+**Motion**
+
+| Decision | Why |
+|---|---|
+| Always open the gripper fully (100) to pick | Operator rule: fewer jaw-tip collisions with the object |
+| Release over a cup with the gripper at 40, with the object bottom 20 mm above the rim | Clears the rim even with some position error |
+| Place allows tilt up to 45°, with the jaw-level check off | The cups are about 361 mm out, near the 345 mm planner limit measured from the pan axis. A vertical gripper can't get above them |
+| Sag correction in `place_in` | At about 360 mm reach the arm sags 12–16 mm (and 4–7 mm short and sideways). On Dec 6 a cube missed the cup because of this. After the correction, 3/3 drops landed |
+| Leaving the current pose is never blocked by clearance rules, and IK is seeded from the verify pose | On Dec 6 the arm got stuck at verify_brown_cup ("no safe path" from every motion), because the sagged pose sat below the clearance the planner demanded |
+| The cups are obstacles (80 mm diameter while their real diameters aren't measured) | So transfers don't sweep through a cup |
+| `table_z_mm = 0` | All classical runs used 0. The evidence for −3.4 / −5.3 mm is noted in config.yaml |
+
+**Agent loop and operator interface**
+
+| Decision | Why |
+|---|---|
+| Skills never ask the operator questions; Claude sees the outcomes as return values and printed lines | The agent must reason by itself. The operator only confirms code blocks (or uses `--no-confirm`) and can stop the arm |
+| `scene_report(move=True)` at the start and end, then `go_rest()` | So Claude knows the table state and the run ends at a safe pose. Asked for after the arm didn't return home |
+| A vision budget per instruction (25 calls), and a 12-turn cap | Cost and runaway limits |
+| A live camera **window** (ffplay), not a localhost web stream | Operator preference |
+
+**Poses and grasp settings**
+
+| Decision | Why |
+|---|---|
+| Poses are recorded by hand (`tools/pose_arm.py`, `s NAME`; `cup NAME` records the cup centre and rim height) | Reliable and quick. The rest pose ≈ home_look |
+| Sharpener grasp: across the narrow 20 mm side at half its height (raised to 8.8 mm by the code: the jaw tips are 6.3 mm below the TCP) | Measured dimensions plus the operator's choice |
+
+---
+
+## 6. Measured numbers worth knowing
+
+**Arm**
+- TCP = `gripper_frame_link`, on the fixed jaw's inner face. The jaw tips are 6.3 mm below it.
+- Pan axis at x ≈ 38.8 mm. The planner limits reach to 60–345 mm from the pan axis.
+- A wrist-flex limit of about 96° blocks rising straight up from low poses with a vertical gripper.
+
+**Gripper (0–100 scale)**
+- Fully open = 100. Open 40 ≈ 90 mm gap.
+- An empty close reads **2.5–2.8**.
+- Holding a cube reads **3.1–3.9**. Holding the sharpener read 3.1.
+- `miss_below` is 3.0 for the cubes and 2.9 for the sharpener (a guess). **The margins are thin.**
+
+**Accuracy**
+- Grasp-pose tracking error: 1–3 mm.
+- Sag over the cups: 14–16 mm down, about 5 mm short. At the verify poses: up to 19 mm.
+
+**Recorded cups (poses.yaml)**
+- brown (361.7, 54.7), rim 77.6 mm.
+- red (361.4, −21.6), rim 79.3 mm.
+- Centres 76 mm apart. Real diameters not yet measured.
+
+**Cost and time of the Dec 6 run:** 9 code blocks, 18 vision calls, 273 s.
+
+---
+
+## 7. Operator preferences to respect
+
+- Explain **why** for every command you ask the operator to run.
+- Don't keep asking for calibration or diagnostics runs. Use the logs first.
+- Picking must always open the gripper fully.
+- Never pick a distractor; it's fine to report "not found".
+- Instructions given in order are followed in that order.
+
+---
+
+## 8. Open items
+
+1. **Re-record the poses and cups after moving the cups closer** (to x ≈ 315 mm; see the audit doc):
+   - home_look;
+   - `cup brown cup` and `cup red cup`, with the gripper straight down over the cup centre;
+   - verify_brown_cup and verify_red_cup, at least 30 mm above the rim.
+2. **Measure the cups' inner and outer diameters**, and fill in `containers.*.inner/outer_diameter_mm`.
+3. **Measure the gripper reading while holding the sharpener**, and set its `miss_below`.
+4. **Decide on, and implement, the proposed fixes** in `docs/FAILURE_AUDIT_AND_PROPOSED_FIXES.md`.
+5. **Finish M3:** replay tests from the real logs, and a README troubleshooting table.
