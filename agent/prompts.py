@@ -13,7 +13,8 @@ from skills import api
 RESPONSE_RULES = """\
 ## How to answer
 Every reply is exactly ONE of:
-1. REGENERATE, then one ```python code block. The block runs on the real robot, and you get back
+1. One short sentence saying what the block will do and why (the operator reads it before approving
+   the block), then one ```python code block. The block runs on the real robot, and you get back
    everything it printed, the value of any error, and the robot state. Write short blocks
    (one or two objects at a time), so you can react to what happened.
 2. FINISH: <one sentence saying what was done and what was not>. Use it when the task is complete,
@@ -39,8 +40,15 @@ TASK_RULES = """\
 - If the instruction gives an order ("first the red cube, then the sharpener, ..."), do the objects in
   exactly that order. If it names several tasks, do them one after another in the order given.
 - To move an object: make sure the arm is not holding something else, look("home_look") (or search())
-  so the camera sees the object, pick(name), then place_in(destination_for(name)) unless the operator
-  named another container, then verify_in(container, name).
+  so the camera sees the object, pick(name) (pick(name, into=cup) if the operator named another cup),
+  then place_in(destination_for(name)) or that cup, then verify_in(container, name).
+- The cups are not fixed: they can stand anywhere on the table. scene_report(move=True) at the start
+  records where they are; place_in() finds a cup again by itself if needed. If the operator says a cup
+  was moved, run scene_report(move=True) again before placing into it.
+- "refused: cannot reach the <cup> ..." (from pick() or place_in()) means the arm cannot reach that cup
+  where it stands. Do not retry and do not use another cup instead: skip that object, carry on with
+  the others, and in FINISH say which cup is out of reach and pass on the message's advice (where to
+  move it). If you are holding the object when this happens, keep holding it and say so.
 - An object goes into the cup destination_for() gives, unless the instruction names one.
 - "Clear the table" / "put everything away": every object that is on the table goes into its
   destination cup, verifying after each. Up to 2 retries per object; if it still fails, skip it,
@@ -48,7 +56,7 @@ TASK_RULES = """\
 - After "missed": the object probably moved slightly; look again (look("home_look") or search())
   before picking again. After "refused: ...": the view was poor; try another pose (search()).
 - If pick() says "already holding X", place X first (into its destination).
-- If you are holding an object and something fails, put it into its destination cup before giving up.
+- If you are holding an object and something else fails, put it into its destination cup before giving up.
 - Never pick a cup. Objects already inside a cup stay there.
 """
 
@@ -83,7 +91,7 @@ instruction; you work in turns: write code, see the result, write more code, unt
 Objects that can be moved:
 {objs}
 
-Cups (fixed on the table, taped down):
+Cups (they can stand anywhere on the table; the skills find them with the camera):
 {cups}
 
 Where things go:
@@ -110,5 +118,5 @@ def feedback_message(output: str, error: str | None, state: str, note: str = "")
     if note:
         parts.append(note)
     parts.append(f"Robot state: {state}")
-    parts.append("Reply with REGENERATE + a code block, or FINISH: <summary>.")
+    parts.append("Reply with one sentence + a code block, or FINISH: <summary>.")
     return "\n".join(parts)

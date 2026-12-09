@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 1.42,
+    "input_tokens": 4,
+    "output_tokens": 128,
+    "cache_read_tokens": 8455,
+    "cache_write_tokens": 568,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS8AYKEAgUGAI4AUIIdGhpbmtpbmcSDMYglcL5W7ybcnhSGBoMgyzlplQEvzFQAoX7IjAdwNM96/V5N1nuwVWnyAn9W4cceEYzKn90FnFYiRkrs+fjVY1X43GTBsKjZ0/1wwUqjQaVjcaj3fcHUsM6QvLp0Iy06RaUWULVs9fSCEOEA8nl2X7RWwryuWmbWlUiGrRE3oijvUhw5FmuAYyij5T9qSxZ/U9bkLjCV6vjeHQnWzff8PMF6c17gpTwe+/bELHDWhGcLLeGNp8UnJ/tpTscrB7lUk0/WssFxYEuZWlPXUUjf6EVZS/Lhpp4r3t+TLOrZSLS1lLpk6pRef9eLdRuQfvPvosTo8iHpYppbkdVr9X/hyTdHEozsI1z0oRhQWnUBUdvTKF0Ujd0vD2KYwCZkg4L87kQ76dkD+h0SQrhKbLacgMa1HDZJJAzRh5IvjbgflkdLq2cROSH3Az/8/aK5FLyVAIjWD7A3RwARhf46appX4sA+YcLX6q2jyOChBSuoT7ZoiFCT5dONvRuTj3r0XA8VpRrY2R+cPZlE1NK5WsoDve98T/h7e4Db4003a/8Z2/41OTE41/81ZyjCjCFMmmJ6l3AzxU8EAmyDbZhCYWZl6SoKuXq+H/MNtFWLxznUe01awdeskd1FJmpWpM1XKRgpmD87yTPF/GgeTDFUN+mqu+O5FA9N5UAmXqZPHPnyiHv7TV3FSKAau6/yEeCB6K4MXoOXpNrhtfTowsYB2Xhw/IOk8cxV+gt+Art/+L5E8/MRV04O3EvSivh8B3zg4bTbragsqXQPUZzQ+tzXBIJI9TlPE8RXBcWPaKyOkO4icADKJntcDcTueIZ4SW03BqtXSHaa+hA2HEDDRCxV4IyOzZdatDkGWpOer8gAsDciZ0mWXG7PdUwo48+BJ+KohCzaPYwPW9x9S/dPqylVmtklG0CrlFVDk7IvbmJqb1I/Dh0tGqXMgrRqF88uFfi3Ye5LHkk3JULRACrN6CcOwu278MF1dxDRK64SWiC0Tavd2yPiYJSKwkfeUFJrwwST7Ws1gEvFEE1iENs7QDSt3rTCqTSJh5zYcmLes31IZA54uMr1fYG/mCNh1tz/e+vGQCB7/fN/GevL/TFQQ/fqGqdjBFU+BGOlzIj4TwViBxQyOivAbbHupsajhjFdyD3GAE=",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The sharpener can't be picked from any of the views I tried, so I'll stop retrying, take the final scene check and fold the arm to rest.\n\n```python\nr = scene_report(move=True)\nprint(r[\"objects\"], r[\"cups\"])\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

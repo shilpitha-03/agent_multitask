@@ -1,0 +1,4 @@
+[1/1] Move to the search_left pose
+[look] at search_left, gripper point [169.3, 95.2, 180.8] mm
+[locate] red cube at (252, 141) mm, yaw 22.8, check mask ok
+{'found': True, 'name': 'red cube', 'xyz_mm': [251.7, 140.8, 25.0], 'yaw_deg': 22.8, 'confidence': 0.8, 'check': {'method': 'mask', 'ok': True, 'diff_mm': 2.8}, 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_205936_picj_uo_red_cube_and_put_it_in_the_red_c/skills/046_locate_red_cube.png', 'reason': 'Cube is orange-red; the top face is the upper part of the silhouette.'}

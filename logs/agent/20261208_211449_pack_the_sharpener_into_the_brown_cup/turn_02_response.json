@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.22,
+    "input_tokens": 4,
+    "output_tokens": 77,
+    "cache_read_tokens": 3849,
+    "cache_write_tokens": 569,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The sharpener is on the table, so I'll pick it up with the brown cup as its destination and check the result before placing it.\n\n```python\nlook(\"home_look\")\nr = pick(\"pencil sharpener\", into=\"brown cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

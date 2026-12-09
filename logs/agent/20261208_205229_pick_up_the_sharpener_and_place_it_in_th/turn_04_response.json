@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.81,
+    "input_tokens": 4,
+    "output_tokens": 59,
+    "cache_read_tokens": 5219,
+    "cache_write_tokens": 788,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "I'll check with the camera that the sharpener is actually inside the brown cup.\n\n```python\nr = verify_in(\"brown cup\", \"pencil sharpener\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.31,
+    "input_tokens": 4,
+    "output_tokens": 80,
+    "cache_read_tokens": 4833,
+    "cache_write_tokens": 698,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The position is consistent (about 62 mm from the cup centre), so I'll retry the pick from this view in case the refusal clears with the new estimate.\n\n```python\nr = pick(\"pencil sharpener\", into=\"brown cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

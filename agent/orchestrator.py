@@ -7,6 +7,8 @@ the printed output, errors and robot state go back to Claude -> ... until FINISH
   (skills, numpy, math, a few builtins). Enter / Ctrl+C stops it: during a motion the arm holds
   (torque on, never released); during plain Python the code is interrupted.
 - After a stop or an exception the arm holds and you decide: c = tell Claude and continue, a = abort.
+- Optional hooks for a GUI (run_gui.py): events(kind, data) is called at each step of the loop, and
+  add_note(text) queues an operator message that goes to Claude with its next turn.
 """
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ import functools
 import io
 import json
 import math
+import queue
 import re
 import sys
 import time
@@ -147,8 +150,13 @@ def run_code(code: str, ns: dict, console) -> tuple[str, str | None, str | None]
 # ------------------------------------------------------------------ the loop
 class Orchestrator:
     def __init__(self, session, client, model="claude-sonnet-5-5", effort="medium", max_turns=12, confirm=True,
-                 send_image=False, log_root="logs/agent", trial_id="", max_tokens=16000, ask_success=True):
+                 send_image=False, log_root="logs/agent", trial_id="", max_tokens=16000, ask_success=True,
+                 events=None):
+        """events: optional callable(kind, data_dict), called from the thread that runs the loop (a GUI
+        hook; kinds: run_start, thinking, assistant, invalid, code, decision, output, notes_delivered,
+        finish, end). It must not raise; if it does, the error is printed and the loop carries on."""
         self.s, self.client, self.model, self.effort = session, client, model, effort
+        self.events, self._notes = events, queue.Queue()
         self.max_turns, self.confirm, self.send_image, self.trial_id = max_turns, confirm, send_image, trial_id
         self.max_tokens, self.ask_success = max_tokens, ask_success
         self.log_root = Path(log_root)
@@ -173,6 +181,35 @@ class Orchestrator:
         return w
 
     # ---------------------------------------------------------------- helpers
+    def _emit(self, event: str, /, **data):
+        if self.events is None:
+            return
+        try:
+            self.events(event, data)
+        except Exception as e:                       # noqa: BLE001 - a listener must never break the loop
+            print(f"(event listener failed on {event!r}: {e})")
+
+    def add_note(self, text: str):
+        """Queue a message from the operator; it is sent with Claude's next turn. Thread-safe."""
+        text = str(text).strip()
+        if text:
+            self._notes.put(text)
+
+    def _drain_notes(self) -> list[str]:
+        notes = []
+        while True:
+            try:
+                notes.append(self._notes.get_nowait())
+            except queue.Empty:
+                return notes
+
+    def _take_notes(self) -> str:
+        """Pending operator notes as text for Claude's next message ('' if none)."""
+        notes = self._drain_notes()
+        if notes:
+            self._emit("notes_delivered", notes=notes)
+        return "\n".join(f"Message from the operator: {n}" for n in notes)
+
     def state(self) -> str:
         s = self.s
         held = f"holding the {s.held['name']}" if s.held else "not holding anything"
@@ -226,10 +263,13 @@ class Orchestrator:
         messages = [{"role": "user", "content": prompts.first_message(instruction, self.state())}]
         t_start, turns, outcome, summary, reformat_left = time.time(), 0, "max_turns", "", 1
         print(f"\n=== Agent: {self.model} ({self.effort}) | {instruction!r} | log {log}")
+        self._emit("run_start", instruction=instruction, log=str(log), model=self.model, dry_run=s.dry_run,
+                   confirm=self.confirm, state=self.state())
         try:
             while True:
                 print(f"\n--- asking {self.model} ...")
                 s.status(f"agent: thinking ({self.model}) ...")
+                self._emit("thinking", turn=turns + 1, model=self.model)
                 try:
                     resp, rec = self.call_model(system, messages)
                 except Exception as e:               # noqa: BLE001
@@ -255,14 +295,19 @@ class Orchestrator:
                 said = CODE_RE.sub("", text).strip()
                 if said:
                     print(f"[{self.model}] {said}")
+                    shown = FINISH_RE.sub("", said).strip() if kind == "finish" else said   # FINISH: own event
+                    if shown:
+                        self._emit("assistant", text=shown)
                 if kind == "invalid":
+                    self._emit("invalid", why=val)
                     if reformat_left <= 0:
                         outcome, summary = "error", f"reply format: {val}"
                         break
                     reformat_left -= 1
+                    notes = self._take_notes()
                     messages.append({"role": "user", "content": f"Your reply did not follow the format ({val}). "
-                                                                "Reply with REGENERATE + one ```python block, or "
-                                                                "FINISH: <summary>."})
+                                                                "Reply with one sentence + one ```python block, or "
+                                                                "FINISH: <summary>." + (f"\n{notes}" if notes else "")})
                     continue
                 reformat_left = 1
                 if kind == "finish":
@@ -280,8 +325,10 @@ class Orchestrator:
                 for i, line in enumerate(code.splitlines(), 1):
                     print(f"{i:3d} | {line}")
                 problems = check_code(code)
+                self._emit("code", n=turns, code=code, problems=problems)
                 if problems:
                     print("!! REFUSED by the safety filter: " + "; ".join(problems))
+                    self._emit("decision", n=turns, decision="refused", reason="; ".join(problems))
                     out, err, ekind, note = "", "Refused before running (safety filter): " + "; ".join(problems), \
                         "refused", ""
                 else:
@@ -289,16 +336,21 @@ class Orchestrator:
                         ans = con.prompt("Run this code on the robot? y = run, n = reject, a = abort run: ",
                                          ["y", "n", "a", "x"])
                         if ans in ("a", "x"):
+                            self._emit("decision", n=turns, decision="aborted", reason="")
                             outcome, summary = "aborted", "operator aborted before running a block"
                             break
                         if ans == "n":
                             why = con.prompt("Why? (one line for Claude, Enter = no reason): ")
+                            self._emit("decision", n=turns, decision="rejected", reason=why)
                             messages.append({"role": "user", "content": prompts.feedback_message(
-                                "", f"The operator did not run this code. {why}".strip(), self.state())})
+                                "", f"The operator did not run this code. {why}".strip(), self.state(),
+                                self._take_notes())})
                             (log / f"output_{turns:02d}.txt").write_text(f"REJECTED by operator: {why}\n")
                             continue
+                    self._emit("decision", n=turns, decision="run", reason="" if self.confirm else "auto-run")
                     s.status(f"agent: running code block {turns}")
                     out, err, ekind = run_code(code, self.ns, con)
+                    self._emit("output", n=turns, out=out, err=err, kind=ekind, state=self.state())
                     note = ""
                     if ekind is not None:
                         self._hold()
@@ -311,6 +363,7 @@ class Orchestrator:
                         note = ("The operator stopped the arm; it is holding where it stopped. "
                                 "The operator chose to continue.") if ekind == "stopped" else ""
                 (log / f"output_{turns:02d}.txt").write_text(out + (f"\nERROR: {err}\n" if err else ""))
+                note = "\n".join(x for x in (note, self._take_notes()) if x)
                 content = prompts.feedback_message(truncate(out), err, self.state(), note)
                 imgs = self._image_blocks()
                 messages.append({"role": "user", "content": imgs + [{"type": "text", "text": content}] if imgs
@@ -319,6 +372,8 @@ class Orchestrator:
             self._hold()
             outcome, summary = "aborted", "KeyboardInterrupt"
         wall = time.time() - t_start
+        undelivered = self._drain_notes()
+        self._emit("finish", outcome=outcome, summary=summary, undelivered_notes=undelivered)
         success = ""
         if self.ask_success:
             success = con.prompt("\nDid the robot do what you asked? y / n (Enter = skip): ", ["y", "n", ""])
@@ -329,7 +384,7 @@ class Orchestrator:
                   "dry_run": s.dry_run, "turns": turns, "vision_calls": s.vision_calls, "outcome": outcome,
                   "summary": summary, "operator_success": success, "verify_results": self.verify,
                   "wall_s": round(wall, 1), **tot, "log": str(log), "calls": self.calls,
-                  "holding_at_end": s.held["name"] if s.held else None}
+                  "holding_at_end": s.held["name"] if s.held else None, "undelivered_notes": undelivered}
         (log / "usage.json").write_text(json.dumps(self.usage, indent=2))
         (log / "result.json").write_text(json.dumps(result, indent=2, default=str))
         csv_path = self.log_root / "results.csv"
@@ -342,4 +397,5 @@ class Orchestrator:
         print(f"\n=== {outcome}: {summary} | {turns} code blocks, {s.vision_calls} vision calls, "
               f"{tot['input_tokens'] + tot['cache_read_tokens']} input / {tot['output_tokens']} output tokens, "
               f"{wall:.0f} s\nLog: {log}")
+        self._emit("end", result=result)
         return result

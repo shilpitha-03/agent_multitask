@@ -1,0 +1,27 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.0, 25.8, 39.0] mm
+[locate] red cube at (232, 26) mm, yaw 14.7, check mask ok
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [214.  21.  72.] mm, tilt 0 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [223.  17.  72.] mm, tilt 0 deg)
+[2/4] Descend beside the object (TCP [223.  17.  12.] mm)
+   at the grasp pose: TCP commanded (222.6, 16.9, 12.5) mm, measured (220.4, 18.4, 11.9) mm -> error (-2.2, +1.5, -0.6) mm  [servo tracking]; gripper tilt 0.8 deg from vertical
+      joints cmd [ -6.2 110.8 -67.7  65.2  34.8] meas [ -6.7 111.1 -67.7  65.8  34.5] (diff [-0.5  0.3 -0.   0.6 -0.3])
+[3/4] Close gripper to 2
+   jaw after closing: 12.0 (commanded 2; missed if < 3.0)
+[4/4] Lift (TCP [223.  17.  72.] mm)
+   jaw after the lift: 12.0
+[pick] picked the red cube at (237, 28) mm, jaw 12.0, close-up correction 5.7 mm
+picked
+   the brown cup: (217, -83) mm, seen by scene 32 s ago
+[1/1] Carry the object above the brown cup (TCP [204. -85.  98.] mm, tilt 5 deg)
+   above the cup: TCP commanded (204.3, -85.3, 97.5) mm, measured (198.8, -79.8, 91.4) mm -> error (-5.5, +5.5, -6.1) mm  [servo tracking]; gripper tilt 1.8 deg from vertical
+      joints cmd [ 26.2  99.8 -91.3  94.9  37.8] meas [ 25.5 100.  -89.   95.5  37.2] (diff [-0.8  0.2  2.3  0.6 -0.5])
+   (close-up look did not find the brown cup: No brown cup visible; only a red cup and a tan ring with a blue interior.; aiming at the earlier estimate)
+   correcting the aim for the sag (-6, +5, -6) mm
+[1/4] Re-aim: 0 mm (close-up), 10 mm of sag
+[2/4] Lower to 20 mm above the rim (TCP [210. -91.  89.] mm)
+[3/4] Open gripper to 40 (release)
+[4/4] Straight up
+[place_in] released the red cube over the brown cup
+placed

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.97,
+    "input_tokens": 4,
+    "output_tokens": 77,
+    "cache_read_tokens": 6020,
+    "cache_write_tokens": 428,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nprint(look(\"verify_brown_cup\"))\nc = locate(\"brown cup\")\nprint(c)\nif c[\"found\"] and c[\"check\"][\"ok\"]:\n    print(place_in(\"brown cup\"))\n```",
+      "type": "text"
+    }
+  ]
+}

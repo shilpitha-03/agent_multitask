@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.85,
+    "input_tokens": 4,
+    "output_tokens": 70,
+    "cache_read_tokens": 5932,
+    "cache_write_tokens": 1156,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Verifying the yellow cube is in the brown cup, since the close-up moved the cup estimate by 21 mm.\n\n```python\nv = verify_in(\"brown cup\", \"yellow cube\")\nprint(v)\n```",
+      "type": "text"
+    }
+  ]
+}

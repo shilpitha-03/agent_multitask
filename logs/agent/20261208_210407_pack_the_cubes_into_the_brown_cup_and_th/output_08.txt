@@ -1,0 +1,29 @@
+[1/1] Move to the search_left pose
+[look] at search_left, gripper point [166.9, 93.5, 177.0] mm
+[locate] pencil sharpener at (252, 52) mm, yaw -66.2, check double_call ok
+search_left True [251.9, 52.5, 12.0] -66.2 {'method': 'double_call', 'ok': True, 'diff_mm': 0.3}
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [237.  46.  69.] mm, tilt 0 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [238.  48.  69.] mm, tilt 0 deg)
+[2/4] Descend beside the object (TCP [238.  48.   9.] mm)
+   at the grasp pose: TCP commanded (238.0, 47.9, 8.8) mm, measured (235.4, 47.6, 8.7) mm -> error (-2.6, -0.2, -0.1) mm  [servo tracking]; gripper tilt 1.0 deg from vertical
+      joints cmd [-13.6 121.4 -80.5  67.5  13.9] meas [-13.7 121.5 -80.5  68.4  13.5] (diff [-0.1  0.1 -0.   0.9 -0.4])
+[3/4] Close gripper to 2
+   jaw after closing: 8.0 (commanded 2; missed if < 2.9)
+[4/4] Lift (TCP [238.  48.  69.] mm)
+   jaw after the lift: 8.0
+[pick] picked the pencil sharpener at (252, 55) mm, jaw 8.0, close-up correction 2.3 mm
+search_left picked
+[destination_for] pencil sharpener -> red cup
+   the red cup: (343, -7) mm, seen by scene 209 s ago
+[1/1] Carry the object above the red cup (TCP [342. -17.  94.] mm, tilt 20 deg)
+   above the cup: TCP commanded (340.6, -16.0, 92.7) mm, measured (338.1, -11.8, 83.5) mm -> error (-2.5, +4.2, -9.2) mm  [servo tracking]; gripper tilt 17.8 deg from vertical
+      joints cmd [   2.   148.9 -157.1   96.4   89.5] meas [   1.2  149.4 -154.6   95.8   88.9] (diff [-0.8  0.5  2.5 -0.6 -0.6])
+   close-up look: the red cup is at (307, 6) mm, 38 mm from the earlier estimate
+   correcting the aim for the sag (-3, +4, -9) mm and the close-up (38 mm)
+[1/4] Re-aim: 38 mm (close-up), 10 mm of sag
+[2/4] Lower to 20 mm above the rim (TCP [309.  -8.  88.] mm)
+[3/4] Open gripper to 40 (release)
+[4/4] Straight up
+[place_in] released the pencil sharpener over the red cup
+placed

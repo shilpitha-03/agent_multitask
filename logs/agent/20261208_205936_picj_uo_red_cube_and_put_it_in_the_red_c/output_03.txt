@@ -1,0 +1,12 @@
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [235. 123.  72.] mm, tilt 5 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [239. 136.  72.] mm, tilt 5 deg)
+[2/4] Descend beside the object (TCP [239. 136.  12.] mm)
+   at the grasp pose: TCP commanded (239.1, 135.5, 12.5) mm, measured (238.0, 132.6, 11.7) mm -> error (-1.1, -2.9, -0.8) mm  [servo tracking]; gripper tilt 3.9 deg from vertical
+      joints cmd [-32.5 131.3 -97.1  69.2 -37.6] meas [-32.  131.6 -97.2  70.1 -37.1] (diff [ 0.4  0.3 -0.2  0.9  0.5])
+[3/4] Close gripper to 2
+   jaw after closing: 2.6 (commanded 2; missed if < 3.0)
+!! The gripper closed fully: the object was missed. Holding.
+[1/1] Back up (empty)
+[pick] missed the red cube (jaw 2.6); arm back up
+missed

@@ -1,0 +1,15 @@
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [ 110. -146.   72.] mm, tilt 0 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [ 118. -153.   72.] mm, tilt 0 deg)
+[2/4] Descend beside the object (TCP [ 118. -153.   12.] mm)
+   at the grasp pose: TCP commanded (117.8, -153.2, 12.5) mm, measured (117.1, -151.6, 12.2) mm -> error (-0.6, +1.6, -0.3) mm  [servo tracking]; gripper tilt 0.6 deg from vertical
+      joints cmd [ 65.6 103.7 -58.7  63.5 -65.9] meas [ 65.5 103.8 -58.7  64.  -65.5] (diff [-0.   0.1  0.   0.5  0.5])
+[3/4] Close gripper to 2
+   jaw after closing: 3.3 (commanded 2; missed if < 3.0)
+[4/4] Lift (TCP [ 118. -153.   72.] mm)
+   jaw after the lift: 3.3
+[pick] picked the yellow cube at (105, -167) mm, jaw 3.3, close-up correction 3.7 mm
+picked
+[destination_for] yellow cube -> brown cup
+[place_in] refused: the brown cup was seen 108 mm from its recorded place (> 30); has it moved?
+refused: the brown cup was seen 108 mm from its recorded place (> 30); has it moved?

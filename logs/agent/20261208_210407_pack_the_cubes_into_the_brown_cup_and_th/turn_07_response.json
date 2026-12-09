@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.54,
+    "input_tokens": 4,
+    "output_tokens": 182,
+    "cache_read_tokens": 7462,
+    "cache_write_tokens": 351,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The pick plan failed from this view, so I'll search from another pose to get a different view of the sharpener and retry.\n\n```python\nr = search(\"pencil sharpener\", poses=[\"scene\", \"search_left\", \"search_right\"])\nprint(r.get(\"found\"), r.get(\"pose\"), r.get(\"xyz_mm\"), r.get(\"check\"))\nif r.get(\"found\") and r[\"check\"][\"ok\"]:\n    k = pick(\"pencil sharpener\")\n    print(k)\n    if k == \"picked\":\n        print(place_in(destination_for(\"pencil sharpener\")))\n```",
+      "type": "text"
+    }
+  ]
+}

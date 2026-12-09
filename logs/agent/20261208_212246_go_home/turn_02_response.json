@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.9,
+    "input_tokens": 4,
+    "output_tokens": 37,
+    "cache_read_tokens": 3838,
+    "cache_write_tokens": 226,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The arm moved to the home_look pose as asked; no objects were moved and no scene check was done.",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[1/1] Move to the scene pose
+[look] [DRY-RUN] at scene, gripper point [195.7, 22.7, 181.8] mm
+
+ERROR: RuntimeError: camera read failed (your code, line 1: )

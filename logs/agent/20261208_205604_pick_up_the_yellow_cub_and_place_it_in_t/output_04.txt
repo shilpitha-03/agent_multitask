@@ -1,0 +1,4 @@
+[1/2] Move above the red cup to look into it
+[2/2] Lower to the viewing height
+[verify_in] yellow cube in red cup: True (The yellow cube sits inside the pink cup's opening, resting on the cup's bottom, below the scalloped rim.)
+{'inside': True, 'confidence': 0.9, 'notes': "The yellow cube sits inside the pink cup's opening, resting on the cup's bottom, below the scalloped rim.", 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_205604_pick_up_the_yellow_cub_and_place_it_in_t/skills/032_verify_yellow_cube_in_red_cup.png'}

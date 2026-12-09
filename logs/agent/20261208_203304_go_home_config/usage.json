@@ -1,0 +1,20 @@
+[
+  {
+    "latency_s": 1.17,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 43,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.33,
+    "input_tokens": 4,
+    "output_tokens": 74,
+    "cache_read_tokens": 3839,
+    "cache_write_tokens": 230,
+    "stop_reason": "end_turn",
+    "request_id": null
+  }
+]

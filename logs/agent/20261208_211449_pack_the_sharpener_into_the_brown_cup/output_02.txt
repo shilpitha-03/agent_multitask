@@ -1,0 +1,9 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.0, 25.9, 39.0] mm
+[locate] pencil sharpener not found (The black item near the gripper looks like gripper hardware, not a sharpener.)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [195.3, 24.7, 176.2] mm
+[locate] pencil sharpener at (212, -26) mm, yaw 60.5, check double_call ok
+[search] found the pencil sharpener from scene
+[pick] refused: the pencil sharpener is 62 mm from the brown cup's centre: inside or against the cup (the gripper would hit the cup)
+refused: the pencil sharpener is 62 mm from the brown cup's centre: inside or against the cup (the gripper would hit the cup)

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.84,
+    "input_tokens": 4,
+    "output_tokens": 219,
+    "cache_read_tokens": 7813,
+    "cache_write_tokens": 431,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The search stopped at the current view, so it never tried another pose; I'll look from search_left and search_right explicitly and retry the pick from there.\n\n```python\nfor pose in [\"search_left\", \"search_right\", \"scene\"]:\n    look(pose)\n    r = locate(\"pencil sharpener\")\n    print(pose, r.get(\"found\"), r.get(\"xyz_mm\"), r.get(\"yaw_deg\"), r.get(\"check\"))\n    if r.get(\"found\") and r[\"check\"][\"ok\"]:\n        k = pick(\"pencil sharpener\")\n        print(pose, k)\n        if k == \"picked\":\n            print(place_in(destination_for(\"pencil sharpener\")))\n            break\n```",
+      "type": "text"
+    }
+  ]
+}

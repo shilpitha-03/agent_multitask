@@ -1,0 +1,4 @@
+{
+  "role": "user",
+  "content": "Instruction from the operator: pack everything into brown cup, beware of how much you open the gripper around red cube, it can collide into the red cup\n\nRobot state: not holding anything; vision calls used 0/25\n\nWrite the first code block."
+}

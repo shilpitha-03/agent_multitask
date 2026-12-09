@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.43,
+    "input_tokens": 4,
+    "output_tokens": 57,
+    "cache_read_tokens": 4425,
+    "cache_write_tokens": 572,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube was found from search_left, so I'll pick it up with the red cup as its destination.\n\n```python\nr = pick(\"red cube\", into=\"red cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

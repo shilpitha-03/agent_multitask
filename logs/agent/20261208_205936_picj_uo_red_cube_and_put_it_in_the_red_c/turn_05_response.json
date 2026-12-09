@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.61,
+    "input_tokens": 4,
+    "output_tokens": 69,
+    "cache_read_tokens": 5546,
+    "cache_write_tokens": 419,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The cube now reads at (252, 141) mm, a bit different from before, so I'll retry the pick using this fresh sighting.\n\n```python\nr = pick(\"red cube\", into=\"red cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

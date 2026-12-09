@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.38,
+    "input_tokens": 4,
+    "output_tokens": 106,
+    "cache_read_tokens": 3143,
+    "cache_write_tokens": 52,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The robot is holding the yellow cube, so I'll start with a scene report to see where the brown cup is. This does not require moving the held object to a new place.\n\nREGENERATE\n```python\nr = scene_report(move=True)\nprint(r[\"cups\"])\nprint(r[\"objects\"])\nprint(r[\"holding\"], r[\"notes\"])\n```",
+      "type": "text"
+    }
+  ]
+}

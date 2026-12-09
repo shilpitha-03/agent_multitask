@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.11,
+    "input_tokens": 4,
+    "output_tokens": 74,
+    "cache_read_tokens": 4334,
+    "cache_write_tokens": 885,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The check says the cube is outside the cup and no brown cup is visible, so the verify view may be poor. I'll get the full scene to see where the cube actually is.\n\n```python\ns = scene_report(move=True)\nprint(s)\n```",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.0, 25.9, 39.0] mm
+[locate] yellow cube not found (Yellow cube not in view; only the red cube, a tape roll and the gripper are visible.)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [195.6, 24.5, 177.3] mm
+[locate] yellow cube at (209, 113) mm, yaw -0.2, check mask ok
+[search] found the yellow cube from scene
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [191. 113.  72.] mm, tilt 0 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [188. 135.  72.] mm, tilt 0 deg)
+[2/4] Descend beside the object (TCP [188. 135.  12.] mm)
+   at the grasp pose: TCP commanded (188.1, 135.2, 12.5) mm, measured (187.5, 132.4, 11.3) mm -> error (-0.6, -2.7, -1.2) mm  [servo tracking]; gripper tilt 0.9 deg from vertical
+      joints cmd [-40.1 117.9 -77.3  67.7 -46.5] meas [-39.6 118.3 -77.2  68.2 -46.1] (diff [0.5 0.4 0.1 0.4 0.4])
+[3/4] Close gripper to 2
+   jaw after closing: 3.4 (commanded 2; missed if < 3.0)
+[4/4] Lift (TCP [188. 135.  72.] mm)
+   jaw after the lift: 2.9
+!! The jaw closed to 2.9 during the lift: the object slipped. Holding.
+[pick] the yellow cube slipped out during the lift
+slipped

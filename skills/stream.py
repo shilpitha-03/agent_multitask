@@ -98,6 +98,16 @@ class CameraStream:
         """Put an annotated (rotated) image next to the live view; None removes it."""
         self.panel = None if image_rot is None else image_rot.copy()
 
+    def snapshot(self):
+        """(live view rotated like Claude's image or None, last annotated detection or None, status text,
+        error or None), for a viewer that draws its own window (run_gui.py)."""
+        with self.cond:
+            f = None if self.frame is None else self.frame.copy()
+            err = self.error
+        live = None if f is None else rotate_image(f, self.rotation)
+        panel = self.panel
+        return live, None if panel is None else panel.copy(), self.status, err
+
     def compose(self) -> np.ndarray | None:
         """status bar over [live view | last detection], always out_wh in size."""
         with self.cond:

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.15,
+    "input_tokens": 4,
+    "output_tokens": 96,
+    "cache_read_tokens": 3853,
+    "cache_write_tokens": 524,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The sharpener is visible on the table, but neither cup is in view. I'll pick the sharpener, and the pick's own checks will tell me whether the brown cup can be reached.\n\n```python\nlook(\"home_look\")\nr = pick(\"pencil sharpener\", into=\"brown cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

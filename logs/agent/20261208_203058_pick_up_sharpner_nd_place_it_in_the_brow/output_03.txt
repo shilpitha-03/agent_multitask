@@ -1,0 +1,10 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.2, 25.9, 39.1] mm
+[locate] pencil sharpener at (225, -20) mm, yaw -55.2, check double_call FAILED: two looks disagree by 3 mm / 58 deg
+{'found': True, 'name': 'pencil sharpener', 'xyz_mm': [224.6, -20.5, 12.0], 'yaw_deg': -55.2, 'confidence': 0.85, 'check': {'method': 'double_call', 'ok': False, 'diff_mm': 2.8}, 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_203058_pick_up_sharpner_nd_place_it_in_the_brow/skills/010_locate_pencil_sharpener.png', 'reason': 'two looks disagree by 3 mm / 58 deg'}
+[locate] pencil sharpener not found (confidence 0.60 < 0.7 (unsure it is the pencil sharpener): Black sharpener is held in a hand at the right edge, partly cut off by the image border and surrounded by white parts.)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [195.1, 24.6, 177.0] mm
+[locate] pencil sharpener at (322, -88) mm, yaw 18.9, check double_call ok
+[search] found the pencil sharpener from scene
+{'found': True, 'name': 'pencil sharpener', 'xyz_mm': [322.4, -88.5, 12.0], 'yaw_deg': 18.9, 'confidence': 0.85, 'check': {'method': 'double_call', 'ok': True, 'diff_mm': 3.9}, 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_203058_pick_up_sharpner_nd_place_it_in_the_brow/skills/014_locate_pencil_sharpener.png', 'reason': 'Held in the gripper and a human hand; viewed at an angle.', 'pose': 'scene', 'poses_tried': ['scene']}

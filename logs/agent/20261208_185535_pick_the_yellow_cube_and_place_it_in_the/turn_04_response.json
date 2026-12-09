@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.87,
+    "input_tokens": 4,
+    "output_tokens": 295,
+    "cache_read_tokens": 5219,
+    "cache_write_tokens": 584,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS1wkKEAgUGAI4AUIIdGhpbmtpbmcSDHmPFFPeHJctAg1JQxoMFIVbP6HtDHDYNi7/IjCf6wZGtVjIoygtnEaZF05KYHyQ6y+hA3eigvmmYjhIZjDgmFt5qthTMFKyVfJj5EEq9AjQdP7Oy2xaZXrLH23zcgzcsdlUQ0zR0KJJqdBYqPircdSH1lbr8jPcCT9KD/hkGSedjazl38WZyWoQ1bsjb80WVavbtpPpKV7QmFC9KXpHykg4sOjAn+4MUud9NWGUY4Lz5mgGbfe3Ep639Eu7Ysp6YluwP4GCSro8V8/NTIJ2MznphsjGWF5eZCVWss2ISNdh+/RdB9gtLPnYa6NuoNjTBzOI6RTjXRPXOzs5GCDCRQUeVUZxCAu56TSQpGk0TA7j45nMBFa2lIvBgFZMbfBz8lf4LU+KqCuAAj0KMPTnNYn2NHJ3mz0jLE0XuhJLzGlLdv51PkPjFb0Ior4+8Qh2NKWpjxRU8pygpg9SNs/FwSVTvVfLPOfj0UOv9nPOBGz0SRnKhBsg7sZCIihDAIEZe+cfYL9fvXuj+wcO77LIdBC6Y2JjDWqK2qzICZ/xi9DzOvkCQxSTTFYsL9X3AswrSb5Rm+vVlA860Mxg36iRk5z3D4n+mrm38w2ssLyHWGPPqCyx809NC5snpWXOuQGsSVElk0zjwQ62igQcQWuZHwX1g3NmaMj7AfGR1HtTFzZlkt4X7OPcAKA8dpgU/dn7P9NxSpVejeLrOAYCrxOvoJABVvLRJ1OActrEQ2uBtVcXQsAo0EzFrtVuEL9a0IMjol+o7ZJdIvtFjWjgMfrVhdYoTTWB1wx9i1UXqepd+3qKoillDLoJdDRCbxiRuCjHgQCGJ6aSzahLGzKQaNFdcM/Li3kEexCOkqCtvrC2xoQqOnMXJd9MozqWy11LhVqdiDl31jieeIiwbaiSfZLiqa/VimRvzMK0GPfYEngvszTbc2UFr86odLVIAKZ4MpXwNgLVn6Fc65ZvYeeskpPLV7CKhh8JnnmvESHKyq/gRAZhqQQXrZn0lzCyFrefLUeU7J9eYA6T/BztMLltlhRcMi8SH8ND/XHOky2kjjV+AqEMuhKOGYN4lKts7ddcaNouYPsCBAU+a5mfKwdkiWJmyP/qJ+54cG6u2N8xo/+bvn8c5ikaKu1ISHApIWKRat0SPsTfYSyQ1uSMv30Hf6xjZzGo9DBRX3h/ApKcMaiY6wjGltLXkd/eVM/RKrDmmpS5ua9qeKFgTPAe0B26RnSU5LdJqXOwQt9CJVpG3u+I+9aB+ZF74Iltg541FJLfvbe6wgc/+FHjPprxSLgW+DYhw1wHBHdwYlaxPndajU+n67HcYtwCJuziFtrokGcGzkRSnONe6VKhDZ49iZJX9V4pGI2rkH0CVQtQPBMCabDuwUk/tkffMRj5xIDe/0OXXN1HFC4M3lKTipTtPJslVqijS2rtlLu6cJ1wqjhRagk9EkH0QdXMalKM3Jyn2Cu0HP+KcXV30HpCTKnxG/1SbkUpSaT62eNg8r0MYuYGcgNLbXYyBL7aYo4wZEjEsfx/9n5lSwlFDTxDLN0UmoZvIbsmyi541pSTEAcfR2VxCDHrLeEHE5mczyaK92E+bLDbpVfb9jgxcY1lADY5wQ1AxW4qG9cyjwMYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The yellow cube is on the table at about (337, 81), so the placement missed the cup. I'll pick it up again and retry the placement.\n\n```python\nlook(\"home_look\")\np = pick(\"yellow cube\")\nprint(p)\nif p == \"picked\":\n    r = place_in(\"brown cup\")\n    print(r)\n```",
+      "type": "text"
+    }
+  ]
+}

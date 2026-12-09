@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.27,
+    "input_tokens": 4,
+    "output_tokens": 110,
+    "cache_read_tokens": 6372,
+    "cache_write_tokens": 642,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The pencil sharpener was picked up and placed in the brown cup, and verify_in confirmed it was inside (confidence 0.95). The final scene_report could not see the brown cup from the scene pose and described the sharpener's container as \"unknown\", so that check did not independently confirm it. The arm is back at the rest pose.",
+      "type": "text"
+    }
+  ]
+}

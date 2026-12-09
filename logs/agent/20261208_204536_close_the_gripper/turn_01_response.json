@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.43,
+    "input_tokens": 4,
+    "output_tokens": 163,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3841,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSyAcKEAgUGAI4AUIIdGhpbmtpbmcSDLADneLpIF6+APf9NBoMM4JBIJVFB22OC44OIjBvB9Af0fZ725DvtatkShw8rSJUHtNZRKyw9DElTuBWeE+RRnYR6NPLwsF0a51Detwq5QaWg3+CXrzbYvp174uYp/afULSeXbH6HCYc4hVGAIaovNvAEGcUfwQdEtg8c2pT7gyk6ESmp8CfZswQXN0jNKhe0WSoooBBDcWzHSEkXpRcllyBzPoK0RwtG+/+qWITOZyxe1PpLG7c+hSX9kKIdyK3V7e3jX08jcI/eiC7JieE6Zlfn0ADRgAu6yU09slNVvtvup3wIwmcMVdtLwL2MZj8S8MYJQGv6KwAmqbDRQy/P4czpTdjn2fLhnlATSmrceID+d1a70uqtv1STVCpvDts/FiB8bKdut5PZENAcrnAohVX5X6rCfYv8EzyWuuKb2oyvylqzfgVzRZUPq3P//WLEzp2yWC7kVwfTxi/tKu0vPonR7TXPxNCRqDJJVPM5MI/9I26Lrouvh7d04OsheU3lJ6/ndKCJ4GqtBjc9OoWn779NQPL/aw4+vxdgZuRHDrn1LLvi33mKHXaYuZmPgWMessHbdwO9+CEcy1sSCo5MqbR67UdaxMGT2TqU8Ko4iJeLxgqF9SzaODyWFReCjcvO9wPEHwHi86PkfGFgBK0p37GC8ZNzh3PJhv+n/YPrr6pbjdQdMpO2y6swfq6vP2H4x8pFK2D93MaJb3sLDuEf3DAqFUJqWzpwkb007rGc6UYECfWPhg3y5jNdo/jHr1oXjUxJTnjSrfww0zzhgbA+xyCoOQJFwcA6swVVYuGrKuKlgZwMoH8CGSzoUn10shRFiua6EJotg5D5B/jQGK3oXzHIraEe2Q4byiIRG7U5VfirB67t3KrsVGKihqhGXZQEXbCIFMSaYqa2Rkv77CbA5n1ZcyniT+Ogze3fMhAZDnqITkDs/Rc7tGxE4OLD1RjhNh751iNEkZ8XLJK74D/KKYmWyWe0g7UZnTLt7odQ3wBtrDKQiR/zlVTZc3uO8Ai/K+U4K6gZCGqx6ChNVzkt1cmObfCUB/1Uj75X2Qu26jKxxyKF8ydjwvmdL3RazPFZXoRFDh+mrlK9C/Ezf4CdNMsIC5XkQBe6EgSkoCZhOahCJyZGHwvADGd8rSDsF4/k5Hi0igJ5y9Pu+PCwsdtIKm6FvNA2rwTV77OYJEbzjwDMVawEAgLc3F27CUe36aa3DVyGQpCsZo95vCOb5ruyPBU6hJiQ3ELgpIujTVWmR0c1cI0qxgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "FINISH: I did not close the gripper, because none of my skills commands the gripper directly (the gripper only closes as part of pick()) and nothing was moved.",
+      "type": "text"
+    }
+  ]
+}

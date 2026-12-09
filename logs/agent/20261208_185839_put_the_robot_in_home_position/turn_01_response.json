@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 1.45,
+    "input_tokens": 4,
+    "output_tokens": 135,
+    "cache_read_tokens": 3165,
+    "cache_write_tokens": 47,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS+wYKEAgUGAI4AUIIdGhpbmtpbmcSDL0ekp5D1Fpu35DyyhoMx5lgEKHy6NS3ZUFKIjCif3FUwEl1TvyyCgYPwELFss4QkS1UNl1wxTVOBLYQT9y6ypXFm9fJOjA12Tm7DBcqmAav8lH1eIOMEQckAFV4Cay6VlMOdQvI5MiUI34kffm6HGNAJOvHVRZmfasE3QjI2za1cSzEZFa7O8OngHxtKqfsV+V8QWVpXoggunNiOs3yjHbGqv31+jMq2wNTfvBzL+RqNS0QkNZGRfZqbcfZCJvyaamxv59QFP5PvzlP4k5If6BVekJljJzDBrRwcw8noaGHWmJ+JiGmpqc/l2l24VKeLIskb+qy2p132VlrH9hA3D87IofiVB4nNYi5zuOm7tDzxvvVnEkBo5amM7AwX+hPPKfXQ1V91iF43Z6FBrPuRdGrDAiq6O7TV30vGn5TFzPLdY5W1i7DDUBlWcN07lf5UDDr3IAv5hVxA+scMG+l9iAmon6msFkMtOmzZjQi2We/rLbIwFjkQ+o3BV2bxaGtZio2Fou1D/R8eSLbXF9kKP5Y8dOEYXdSU40cuNZyDjQM2juK7583ATneqhLEmHmcvHx26d2WKsfAS0eAxmxcQmdQ+hz3TUgfGWMl+sgEDOSrh7E8CooLS436uOAzfgQOtrj53jTmv2lmWho97Pe2qFQehiZlggl8Z0VZ9XqNiTbuxseDV/rUx9/jDjHj107SBz5h9lALwstwSP4fUeH3oFit7Gb0zlFxx8ZTEWrSU0SOTIbeZVzGxEKhadx61UP7WuRTcEgp4XLuC0vGB3fkPtvNOntVNG8VUniF+B364DaQu2/LvXo8KlRgIqptzXFqcJRzgDJmJs7tYP6TpjZJedTY/jbjMeS383/R+svLr6IMnX5rMzyVd3hy0yeWk+DL8n75LtxYO+EPKWm7FjnJPuBO+QY05jbdZEqtudzb5UwtyMArLKiuEbkbTKodFPAJ1+uL8LNnkJUo8dszJGFmpB3cPfe+o1NWx9IwcgB5bIGO3OTQSn9jj+ZizPBClZhB5rhc1DsW8kjoPclhy55q1yklCcZKgbAalA2TQo0Nc24wuMHsTJXNwCxvKUomV1BrJ8uKyJ0/ujp0iYq393mjU4O8VNAmUbeMvYy8Je8LOjfd1xXMI+m0NNrorbv37RlhtPdf/QLZy/QYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "Moving the arm to the saved \"home_look\" pose, which is the closest match to \"home position\".\n\n```python\nprint(look(\"home_look\"))\n```",
+      "type": "text"
+    }
+  ]
+}

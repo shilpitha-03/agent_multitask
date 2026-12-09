@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.81,
+    "input_tokens": 4,
+    "output_tokens": 62,
+    "cache_read_tokens": 4445,
+    "cache_write_tokens": 1125,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Verifying the red cube is in the brown cup before moving on, since the close-up did not see the cup.\n\n```python\nv = verify_in(\"brown cup\", \"red cube\")\nprint(v)\n```",
+      "type": "text"
+    }
+  ]
+}

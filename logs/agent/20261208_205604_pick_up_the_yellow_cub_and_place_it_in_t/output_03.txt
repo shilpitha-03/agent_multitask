@@ -1,0 +1,14 @@
+   the red cup: (356, 5) mm, seen by closeup 8 s ago
+[1/1] Carry the object above the red cup (TCP [350.  16.  98.] mm, tilt 25 deg)
+   above the cup: TCP commanded (349.2, 14.7, 96.9) mm, measured (346.4, 11.7, 87.5) mm -> error (-2.8, -3.1, -9.4) mm  [servo tracking]; gripper tilt 22.4 deg from vertical
+      joints cmd [  -1.   151.3 -161.9   93.9  -56.2] meas [  -0.5  151.8 -159.5   93.7  -56.6] (diff [ 0.6  0.4  2.4 -0.3 -0.4])
+   close-up look: the red cup is at (356, 5) mm, 0 mm from the earlier estimate
+   correcting the aim for the sag (-3, -3, -9) mm
+[1/4] Re-aim: 0 mm (close-up), 10 mm of sag
+[2/4] Lower to 20 mm above the rim (TCP [359.  21.  92.] mm)
+[3/4] Open gripper to 40 (release)
+[4/4] Straight up
+[place_in] released the yellow cube over the red cup
+placed
+[is_holding] False (jaw 39.4, last gripper command open)
+False

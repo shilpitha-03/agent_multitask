@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.39,
+    "input_tokens": 4,
+    "output_tokens": 230,
+    "cache_read_tokens": 5221,
+    "cache_write_tokens": 927,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSqQgKEAgUGAI4AUIIdGhpbmtpbmcSDBzE1Nad8alnSd0VExoMdwExJIcJbl/eqqe7IjDleVmgSslHs8u7+APmFyjGuds0LDALhnhYthvOC/vaXrhwN/hrFz6nBtfCKiFKAeQqxge0Swy61omQgiSyEWL1/fuGOHF1by22ZbfoyrNNBv/+sVG1M0SxYTugQOfKQVIt/H4qRi+2hLHVRWLm1t/li8lObGG4rjpzzDZqbD7psSa0EqhBtjufJUthpeiq3ZKuqWJdS6kTpIdJSNHVPZNi8Gs4eXQer/W/752YDik08HnhjSGLKqB42AjFnqHYTpI7hkDT7SCzdMJkO+lk0a5d+CCwT/CXcivDFpeNa0Mg9y3Qi9efHwo7nBWiVMMfjW3V4wAKnWrt7WW40qlbhQlEBooY3+FYWGcFpuwWYuxmP9UDho35zx5RNr9N1dZXGR+dX2hEFqx/iYOej5kNX3I1CPKzjW5W1BpC91xg+JjTscpk1E5448P7cf12AOGa23B64u9Jg2AJvKcTOGuPBPoP/BXyIdEyt9YjnUhOMXJp079x1x/edyFY6Lmnr3xOSjx1zorySIuZixTO7A1TiLoSbUysXmGmcXIFQnzZqGR/BM9YBCmgDMKQwhc7skiVS2UW1LkBrOD9t3RcU8XOhBotrtSBo+/zcD9k3zEqbiBQGhDaluxbg35t3qCNrWswgGA4+lMzMu2Vrgq3ZRncpQYweSH0qD73waSHWxY4zGaP5wBWe0EL+7N+EpB8vXub6wOsSMdAKEMAiDIkftGvxB1B6g4QgH/EcxHDvhTDt0iKyoknXONmO13E7UDf/AdMhG2ZvR04TPFeUSDGkJmSPku+I/KtQ2FeUdgBerfjx/mLvxOZQqCnlSVhBi5GNh1mno3nSRLX2C8R3C9GTPzTDMjWDrfS3Qf9cA+rvMSAwj2pNwnr/ht4svaDbKtVLeR7JN5L903ysXoqJPICns0zPJ9u4tVyI3j9kxYOjxS0H/XJJ9n35VmrO5JE15sueLOjrPKc/nK+fibkCrCevYfAZsERezpyt+rUc54+D346He8IA9GUx9CVeCTZjcFSwbgjGUutXpK4Ph3mVdv/dB91S5QMqbiZXBLJZ5Skkeo26Cw4EoYcmu4TgmcikZDXmbsf6WicyUy4fUXUuFlk4tmEUYCplbienR1rOmCeCugkQ40asicw2RYdM4H8noL9prGJMNvnbWwmjfACq8bK4TKlrH4ZdAJB2ZMHBKTtjFaiurx3gFqyUo+4gOjkfEVtDMH3CA5J/zZP+9G4r57NporSNPs3aHXbHMq1bwpfx8c38iOUg886yeI+qkF7bsasY3qUWd58XnYvQXhxE5pv2ZDK8/VTstkzWz+3x57/laai0TJ6f//ZZIOianD6yCt+1CcINop5fffQjlU0h4sYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The sharpener's reported position keeps changing and Claude's notes mention a human hand holding it, so I'll take a scene report without moving the arm to check whether it is stationary and safe to pick.\n\n```python\nr = scene_report(move=False)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

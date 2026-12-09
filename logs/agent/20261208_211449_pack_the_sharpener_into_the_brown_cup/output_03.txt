@@ -1,0 +1,4 @@
+[1/1] Move to the search_right pose
+[look] at search_right, gripper point [173.5, -82.7, 175.2] mm
+[locate] pencil sharpener at (205, -31) mm, yaw 43.0, check double_call ok
+{'found': True, 'name': 'pencil sharpener', 'xyz_mm': [205.4, -31.2, 12.0], 'yaw_deg': 43.0, 'confidence': 0.9, 'check': {'method': 'double_call', 'ok': True, 'diff_mm': 0.2}, 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_211449_pack_the_sharpener_into_the_brown_cup/skills/122_locate_pencil_sharpener.png', 'reason': 'Dark sharpener at bottom left, slightly tilted.'}

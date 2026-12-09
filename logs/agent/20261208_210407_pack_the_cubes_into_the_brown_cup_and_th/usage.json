@@ -1,0 +1,101 @@
+[
+  {
+    "latency_s": 0.79,
+    "input_tokens": 4,
+    "output_tokens": 48,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 64,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.03,
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_read_tokens": 3860,
+    "cache_write_tokens": 585,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 0.81,
+    "input_tokens": 4,
+    "output_tokens": 62,
+    "cache_read_tokens": 4445,
+    "cache_write_tokens": 1125,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.03,
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_read_tokens": 5570,
+    "cache_write_tokens": 362,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 0.85,
+    "input_tokens": 4,
+    "output_tokens": 70,
+    "cache_read_tokens": 5932,
+    "cache_write_tokens": 1156,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.01,
+    "input_tokens": 4,
+    "output_tokens": 105,
+    "cache_read_tokens": 7088,
+    "cache_write_tokens": 374,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.54,
+    "input_tokens": 4,
+    "output_tokens": 182,
+    "cache_read_tokens": 7462,
+    "cache_write_tokens": 351,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.84,
+    "input_tokens": 4,
+    "output_tokens": 219,
+    "cache_read_tokens": 7813,
+    "cache_write_tokens": 431,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 0.86,
+    "input_tokens": 4,
+    "output_tokens": 69,
+    "cache_read_tokens": 8244,
+    "cache_write_tokens": 1328,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.0,
+    "input_tokens": 4,
+    "output_tokens": 79,
+    "cache_read_tokens": 9572,
+    "cache_write_tokens": 385,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.12,
+    "input_tokens": 4,
+    "output_tokens": 107,
+    "cache_read_tokens": 9957,
+    "cache_write_tokens": 547,
+    "stop_reason": "end_turn",
+    "request_id": null
+  }
+]

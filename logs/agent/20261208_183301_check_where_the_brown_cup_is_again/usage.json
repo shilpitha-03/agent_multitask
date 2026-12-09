@@ -1,0 +1,11 @@
+[
+  {
+    "latency_s": 1.38,
+    "input_tokens": 4,
+    "output_tokens": 106,
+    "cache_read_tokens": 3143,
+    "cache_write_tokens": 52,
+    "stop_reason": "end_turn",
+    "request_id": null
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.33,
+    "input_tokens": 4,
+    "output_tokens": 74,
+    "cache_read_tokens": 3839,
+    "cache_write_tokens": 230,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The arm was moved to the saved \"home_look\" pose (gripper at about [185, 26, 39] mm); no objects were moved, and I did not do a scene report or go to rest since only the home configuration was requested.",
+      "type": "text"
+    }
+  ]
+}

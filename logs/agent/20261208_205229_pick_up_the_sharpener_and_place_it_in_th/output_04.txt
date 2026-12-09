@@ -1,0 +1,4 @@
+[1/2] Move above the brown cup to look into it
+[2/2] Lower to the viewing height
+[verify_in] pencil sharpener in brown cup: True (The black pencil sharpener sits on the dark bottom inside the brown cup, visible through the opening from above.)
+{'inside': True, 'confidence': 0.95, 'notes': 'The black pencil sharpener sits on the dark bottom inside the brown cup, visible through the opening from above.', 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_205229_pick_up_the_sharpener_and_place_it_in_th/skills/018_verify_pencil_sharpener_in_brown_cup.png'}

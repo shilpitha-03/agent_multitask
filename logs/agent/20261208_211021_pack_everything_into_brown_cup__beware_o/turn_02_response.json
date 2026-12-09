@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.28,
+    "input_tokens": 4,
+    "output_tokens": 244,
+    "cache_read_tokens": 3871,
+    "cache_write_tokens": 571,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS9AcKEAgUGAI4AUIIdGhpbmtpbmcSDHB95HuV/zuZ+yo+TxoM/X3sY0pu33QliyOTIjAvM1kPKbt+jZi+AmRPQEShtycvZo9Dfojrv+GbsMkrXhC2u1NS4cjJ/bM8hN0KKE4qkQdFpVNUvEFCQxGBzYwcUpffVxb3Lmr0Q8FqmkDLrvsLH+72pDMe2/TZQIjkwKnJYT3/pK68Sqfu1FJfPMbBIrDOvHnuL08cxYNYmH7JxUU9nCwJxgYB8ioB9QhI70qFI85BTE82WodPAf0FbMq70l6WM+DAIFXCgFIBkLXj1s79w+3BUqZNPe0vcnxp1XfVJtsoRU3CMKij08h13NsAcocxlytAt5E3yNLnt9waKo/pSNWKyu3le5C26Os8rnfEyzxyX7LP3Rq8cThL9hcl7EU04eKRhulQhTptq20Yas7lVsslWWh8z/ENUOFHrk5RXU7l0ZDx5QiXiSOXR6OA+S+1EXIENlXwkd5AdGO3zxm9lLEvJqR/nV36MqFwx89rfVqhqsoke4V+GV13eJC+/3s16vAXtlso2+HenLC18Eb8exNClL0TmIkUqpycXcFI6lzB5aws2B0MZeywKTNY7ZZBe5Q6shIZp09niKP3VjabDZ3gx0oa1eCft16AQkk6AmyrUvMLKm/wChSnXeDnLBDrk5UYXjEgyW92CMOzOFOhc0GGpr9jRTdhKZB2BZI08TWQ9pJoIK+mKvNCclLMTlhiE0Ki+PBhiTcfvTEA/yn+hM4eFD4i8+5faekjF2m7oq0H+WOckf06RBaz1G8Oi9rAIxQ945bbUjEyIcLKa9KlAQxrIOI4RgIXEZCrLJ/XdkFPDR3VkFm0hQsaz8C34dnk0yw2lMgXjtH1EG+E0h++ugboP1t8Cr2SAQrsMuZsoREOoWW1uvzfQqgbtQA0UdHcTsysu6nE/2SI5cQWEkQkovnEYih965z5YrYx79mEWlZHJEKqS+9d98uz3aM2OjODzbxeqPnchgQImR6ISBuW4C0hTiYLy/i/0K1vT0c+utjcyb3G8fLYxNApY3q+cWAlL8h+gcdMMA+ZmDw4WikdkVHh5+yj8hdTpYc/XhJHfZJIhQ7ujznDoBwXsh/aZ1FzBv1dIzj6tUo5IXyx+CuCJE8ic+vvlU0pp3/OuUe2i/315ehcBM2aT6TMM9TSyzOPRm4LV56eiB/eLQz9k5P2dhwah04gfwzYONL+pMb4D4OpMNk6t4WqEnrs2ObJFJjz/r6YXom4e3edVTqaDyReh+vdHoyfc4NBjNqVzm2ZxqL8qyUdb/oxatvHWfIftRaali8q2Y3Q9DRfXSHIGQvCbdd5913dtoUo9TCa+vx1k0KgGAE=",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "I'll pick the red cube first, since it is the one next to the red cup, and send it to the brown cup as you asked.\n\n\n<invoke name=\"none\"></invoke>\n```python\nlook(\"home_look\")\nres = pick(\"red cube\", into=\"brown cup\")\nprint(res)\nif res == \"picked\":\n    print(place_in(\"brown cup\"))\n```",
+      "type": "text"
+    }
+  ]
+}

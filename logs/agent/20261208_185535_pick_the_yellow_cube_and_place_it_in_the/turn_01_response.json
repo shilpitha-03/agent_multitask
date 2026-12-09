@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.81,
+    "input_tokens": 4,
+    "output_tokens": 256,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 3245,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS6AgKEAgUGAI4AUIIdGhpbmtpbmcSDGQS3RaORIN4YQMc0xoMsRcyVRF+hxt6w3BYIjABGmCBZAaNDQMrk7pqThYdJe0p9R8T+NHhvMGy1+MCjaN/Ur/RFstQaXREYT8K87QqhQh49astcAZ5OdXKYink+YxO1yxJSqXPDuSuKYJVc61dw/OHGArYuHiLbFYVF+yskRVbMDfIrY6BZqlgDzCSGEX/elBzmGU3yVtCV5zfAFSjx3SC+K4J6EzQpJS5CBwF4eYkNeVcoE+a3VvRaUmngEfcifAWZveuFqlzbg0RHmFx3MVVVLv14VUH1oua5oRVsdQ0Ytg1Aa2fEQV2iiabGssBuw93QcKOJ0Rx2lV9O5qGeCcKlQWQ1GeS5kWZIXlnVMilE1np1MbVoQpWaRYOSc+ZPf8jekoH0s9Itg3Ko+xOHoNi2z9HYGAzU57fy3OUcKkWXh3uUe50I9heL4bnBvb1d/hRS7Yt5o/bo4HML42H+t0qJWOTxEKL6jHnn2YNeecFl9nZjvNEoYLFt4hS8oqBlLH3KgQOIWJjRXuajymi4EqOd8apy8uGSHu0LgbfdgCwX0qAjCqls1I3LSqRO0N6ZuBAF5Wix/0nrQkLw8rtOv6GS+dhtwO4/Na+NPvOd2STxv+8Nbnsf15hyJ4s/HnU9kuhgLrbV5r6D+sbHsdiMI7Pw0C2ThWMAv7GFNf1NHeyJT2Q+VoOSDuyWItEVsd9Y2WCjH0Q99xWqo/Oi/t/Mo9Vp2hkKToCYpgHidejmfeb0OWFXzFVkTmrXEwn5TWulgSvILaFO51mK++4ttAj9tVYXSUohM1pTYgHhAf2apQ62/Lj9SiqI+h7lzVIMXrHSB0cN4+isxto6+bUogo4j/MKXO3CmgsWx1AaB9wnE8JPsXsBgdROCHb/0XN1YVY0mlXlitp/UHmhRvdsObFeyMmtcqFk7QPVhXnW8kXcLGO1e+QPCp8GehN9gu08qN/DqdUDnwTsEqLKwHkkBNwyyM1eM82eLy0mdNzXv3nDO8Nq5xwf/XNeMfsC08z7YvP9+GqY6VGvnAXsQxRnKd4DlgA0Ee2ONaqzw2EFJRRtTdckOyHaUhmuAF8ToXtOBz+X8oCxcBVEJo8+Brtw5IzoT4QWepLVAqzbFFCsaqPD+TT2SdecLFXBks4uVPH+pixeUXmjTwYXHj9Vh9Xl9AD9iV86+BM56lnxS2csP0hhkWDDB3waf3+dvnDJ7Yj+BiexWHms7059PTMOmXCBEzpx47VsnACUDMqmSN2Mstwhjqi9BvQQhrgNZef0YhseKYWX/ylJaSD+N3e+vY02sItDsCaP20fcEGLuEvkct4IZRLColPxL3YIcsRTjeHoR6yYlwGxR1HqymIM9L785j3jPij3bLeCoL4eViDlSoLoEUTUdGMhEH24ydkqcJGCjLUneOXfvxOAXuWcef1T7GDVsg+xoVds7salD7kAsv5sM1DyvV3yvAq1u2FeOcvbGEI2nEQVcZHEYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The operator says the yellow cube is clearly visible on the second view, which I take to be the \"scene\" pose. I'll go there, pick the cube, and check each return value before placing.\n\n```python\nr = look(\"scene\")\nprint(r)\np = pick(\"yellow cube\")\nprint(p)\n```",
+      "type": "text"
+    }
+  ]
+}

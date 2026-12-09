@@ -80,7 +80,7 @@ class Session:
         self.held = None                     # {"name", "spec", "grasp_above_bottom_mm", ...} while holding
         self.gripper_cmd = None              # "open" / "close": the last gripper command of a skill
         self.locate_cache = None             # {"name", "q6", "t", "result"}
-        self.cups_seen = {}                  # name -> (xy_mm, time) from scene_report / locate
+        self.cups_seen = {}                  # name -> (xy_mm, time, how) from scene_report / locate / close-up
         self.vision_calls = 0
         self.max_vision_calls = int((cfg.get("agent") or {}).get("max_vision_calls", 25))
         self.n_image = 0
@@ -90,13 +90,19 @@ class Session:
             approach_mm=float(m.get("approach_mm", 60)), lift_mm=float(m.get("lift_mm", 60)),
             travel_clear_mm=float(m.get("travel_clear_mm", 60)), closeup=bool(m.get("closeup", True)),
             max_correction_mm=float(m.get("max_correction_mm", 40)), max_disagree_mm=float(m.get("max_disagree_mm", 10)))
+        c = cfg.get("cups") or {}
+        self.cups_cfg = SimpleNamespace(max_age_s=float(c.get("max_sighting_age_s", 600)),
+                                        closeup=bool(c.get("closeup", True)),
+                                        max_correction_mm=float(c.get("max_correction_mm", 40)))
         self.table_z_mm = float(cfg["workspace"]["table_z_mm"])
         self.rotation = cfg["camera"]["rotation_for_claude"]
 
     # ------------------------------------------------------------------ construction
     @classmethod
-    def open(cls, cfg, dry_run=False, window=True, console=None, label="skills"):
-        """Real hardware. dry_run: read-only joint read + camera, no command is ever sent."""
+    def open(cls, cfg, dry_run=False, window=True, console=None, label="skills", viewer=True):
+        """Real hardware. dry_run: read-only joint read + camera, no command is ever sent.
+        window: run the shared camera stream (live view + captures). viewer: show it in the ffplay window;
+        False = the caller draws it (run_gui.py reads session.stream.snapshot())."""
         from skills.console import Console
         from skills.geometry import CameraModel, load_kinematics
         from skills.perception import make_detector
@@ -109,7 +115,7 @@ class Session:
         stream = None
         if window:
             from skills.stream import open_stream
-            stream = open_stream(c, c["rotation_for_claude"])
+            stream = open_stream(c, c["rotation_for_claude"], window=viewer)
 
         def grab():
             if stream is not None:
@@ -204,14 +210,26 @@ class Session:
             out[name] = s
         return out
 
+    def cup_position(self, name):
+        """Best-known (xy_mm, how, age_s) of a cup: the latest camera sighting ('scene' / 'locate' /
+        'closeup'), else the recorded position ('recorded', age None), else (None, None, None)."""
+        seen = self.cups_seen.get(name)
+        if seen is not None:
+            return [float(v) for v in seen[0][:2]], (seen[2] if len(seen) > 2 else "seen"), time.time() - seen[1]
+        rec = (self.containers().get(name) or {}).get("xy_mm")
+        if rec is not None:
+            return [float(v) for v in rec[:2]], "recorded", None
+        return None, None, None
+
     def obstacles(self):
-        """Cups as (name, xy m, radius m, rim z m) for the safe-path check."""
+        """Cups as (name, xy m, radius m, rim z m) for the safe-path check, at their best-known position."""
         obs = []
         for name, s in self.containers().items():
-            if s.get("xy_mm") is None or s.get("rim_height_mm") is None:
+            xy = self.cup_position(name)[0]
+            if xy is None or s.get("rim_height_mm") is None:
                 continue
             r = (s.get("outer_diameter_mm") or 80.0) / 2000.0
-            obs.append((name, np.asarray(s["xy_mm"], float) / 1000.0, r,
+            obs.append((name, np.asarray(xy, float) / 1000.0, r,
                         (self.table_z_mm + float(s["rim_height_mm"])) / 1000.0))
         return obs
 

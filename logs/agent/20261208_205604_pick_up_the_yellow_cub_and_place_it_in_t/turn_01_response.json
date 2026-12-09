@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.09,
+    "input_tokens": 4,
+    "output_tokens": 66,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 58,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The operator wants the yellow cube in the red cup (not the default brown cup), so I'll first scan the scene to see where everything is.\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

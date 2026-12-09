@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.86,
+    "input_tokens": 4,
+    "output_tokens": 69,
+    "cache_read_tokens": 8244,
+    "cache_write_tokens": 1328,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Verifying the sharpener is in the red cup, since the close-up moved the cup estimate by 38 mm.\n\n```python\nv = verify_in(\"red cup\", \"pencil sharpener\")\nprint(v)\n```",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "trial_id": "",
+  "time": "2026-12-08T18:15:14",
+  "instruction": "put the yellow cube in the brown cup",
+  "agent_model": "claude-sonnet-5-5",
+  "vision_model": "claude-sonnet-5-5",
+  "dry_run": true,
+  "turns": 1,
+  "vision_calls": 0,
+  "outcome": "aborted",
+  "summary": "operator aborted before running a block",
+  "operator_success": "",
+  "verify_results": [],
+  "wall_s": 39.1,
+  "input_tokens": 4,
+  "output_tokens": 30,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 3298,
+  "log": "/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_181428_put_the_yellow_cube_in_the_brown_cup",
+  "calls": [],
+  "holding_at_end": null
+}

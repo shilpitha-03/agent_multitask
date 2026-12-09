@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.24,
+    "input_tokens": 4,
+    "output_tokens": 53,
+    "cache_read_tokens": 3851,
+    "cache_write_tokens": 574,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube wasn't clearly visible in the scene view, so I'll search for it using the search poses.\n\n```python\nr = search(\"red cube\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

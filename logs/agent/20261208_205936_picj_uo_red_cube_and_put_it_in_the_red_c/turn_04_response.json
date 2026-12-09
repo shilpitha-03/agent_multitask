@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.33,
+    "input_tokens": 4,
+    "output_tokens": 67,
+    "cache_read_tokens": 4997,
+    "cache_write_tokens": 549,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The pick missed, so the cube probably shifted; I'll look again from the search_left pose and relocate it before retrying.\n\n```python\nlook(\"search_left\")\nr = locate(\"red cube\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

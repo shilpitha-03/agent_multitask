@@ -1,0 +1,4 @@
+{
+  "role": "user",
+  "content": "Instruction from the operator: pick the yellow cube and place it in the brown cup. You can see the yellow cube clearly on your second view. go straight to that\n\nRobot state: not holding anything; vision calls used 0/25\n\nWrite the first code block."
+}

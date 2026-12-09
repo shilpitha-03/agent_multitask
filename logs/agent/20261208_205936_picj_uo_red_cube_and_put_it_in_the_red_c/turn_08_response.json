@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.5,
+    "input_tokens": 4,
+    "output_tokens": 85,
+    "cache_read_tokens": 7356,
+    "cache_write_tokens": 631,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The red cube was picked up and placed in the red cup, as the operator asked. The camera check and the final scene report both show it inside, and the arm is back at rest. The yellow cube and the pencil sharpener were not part of the request and are still on the table.",
+      "type": "text"
+    }
+  ]
+}

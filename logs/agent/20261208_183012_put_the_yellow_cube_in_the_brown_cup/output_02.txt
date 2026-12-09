@@ -1,0 +1,12 @@
+[locate] yellow cube not found (Only a red/orange cube is present; no yellow cube in view.)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [195.4, 21.7, 177.6] mm
+[locate] yellow cube not found (The only cube in view is red/orange, so the yellow cube is not in this image.)
+[1/1] Move to the search_left pose
+[look] at search_left, gripper point [166.5, 92.6, 176.5] mm
+[locate] yellow cube not found (The only cube visible is red/orange; the yellow object is a cylinder.)
+[1/1] Move to the search_right pose
+[look] at search_right, gripper point [172.8, -82.6, 175.1] mm
+[locate] yellow cube at (103, -164) mm, yaw -21.8, check mask ok
+[search] found the yellow cube from search_right
+{'found': True, 'name': 'yellow cube', 'xyz_mm': [102.8, -163.6, 25.0], 'yaw_deg': -21.8, 'confidence': 0.9, 'check': {'method': 'mask', 'ok': True, 'diff_mm': 3.0}, 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_183012_put_the_yellow_cube_in_the_brown_cup/skills/010_locate_yellow_cube.png', 'reason': 'Top face is the lighter yellow-green diamond-shaped face; its edges are tilted about 30 degrees.', 'pose': 'search_right', 'poses_tried': ['scene', 'search_left', 'search_right']}

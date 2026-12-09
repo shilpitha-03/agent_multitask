@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.12,
+    "input_tokens": 4,
+    "output_tokens": 107,
+    "cache_read_tokens": 9957,
+    "cache_write_tokens": 547,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The yellow cube went into the brown cup and the pencil sharpener into the red cup, both confirmed by the final scene check. The red cube was verified in the brown cup right after placing, but the final scene report could not see it (it was probably hidden behind the yellow cube or the cup rim). The arm is back at rest.",
+      "type": "text"
+    }
+  ]
+}

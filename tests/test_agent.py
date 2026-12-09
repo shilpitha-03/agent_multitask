@@ -89,7 +89,7 @@ def test_put_cube_in_cup(make, tmp_path):
     client = FakeClient([FULL, finish])
     r = orch(s, client, ScriptedConsole(["y", "y"]), tmp_path).run("put the yellow cube in the brown cup")
     assert r["outcome"] == "FINISH" and r["turns"] == 1 and r["operator_success"] == "y"
-    assert "picked" in seen["fb"] and "placed" in seen["fb"] and "vision calls used 3/" in seen["fb"]
+    assert "picked" in seen["fb"] and "placed" in seen["fb"] and "vision calls used 4/" in seen["fb"]
     assert r["verify_results"] == [{"container": "brown cup", "object": "yellow cube", "inside": True,
                                     "confidence": 0.9}]
     kw = client.requests[0]
@@ -218,3 +218,98 @@ def test_namespace_blocks_imports():
     assert kind == "error" and "not allowed" in err
     out, err, kind = run_code("import math\nprint(math.sqrt(4))", ns, ScriptedConsole())
     assert kind is None and "2.0" in out
+
+
+# ---------------------------------------------------------------- GUI hooks: events and operator notes
+def test_events_follow_the_loop(make, tmp_path):
+    s, _ = make()
+    seen = []
+    client = FakeClient([code('print("hello")'), "FINISH: said hello"])
+    o = orch(s, client, ScriptedConsole(["y", ""]), tmp_path, events=lambda kind, data: seen.append((kind, data)))
+    r = o.run("say hello")
+    kinds = [k for k, _ in seen]
+    assert kinds == ["run_start", "thinking", "assistant", "code", "decision", "output", "thinking", "finish", "end"]
+    d = dict(seen)
+    assert d["run_start"]["instruction"] == "say hello" and d["code"] == {"n": 1, "code": 'print("hello")',
+                                                                          "problems": []}
+    assert d["decision"]["decision"] == "run" and "hello" in d["output"]["out"] and d["output"]["err"] is None
+    assert d["finish"]["outcome"] == "FINISH" and d["end"]["result"] is r
+
+
+def test_events_for_refused_and_rejected_blocks(make, tmp_path):
+    s, _ = make()
+    seen = []
+    client = FakeClient([code("import os"), code('print("x")'), "FINISH: stopped"])
+    o = orch(s, client, ScriptedConsole(["n", "too risky", ""]), tmp_path,
+             events=lambda kind, data: seen.append((kind, data)))
+    o.run("do something")
+    decisions = [d for k, d in seen if k == "decision"]
+    assert [d["decision"] for d in decisions] == ["refused", "rejected"]
+    assert "import os" in decisions[0]["reason"] and decisions[1]["reason"] == "too risky"
+    assert not [k for k, _ in seen if k == "output"]
+
+
+def test_a_broken_event_listener_does_not_stop_the_loop(make, tmp_path):
+    s, _ = make()
+
+    def bad(kind, data):
+        raise RuntimeError("listener bug")
+    r = orch(s, FakeClient([code('print("ok")'), "FINISH: ok"]), ScriptedConsole(["y", ""]), tmp_path,
+             events=bad).run("x")
+    assert r["outcome"] == "FINISH" and r["turns"] == 1
+
+
+def test_operator_note_goes_with_the_next_turn(make, tmp_path):
+    s, _ = make()
+    seen, holder = {}, {}
+
+    def first(kw):
+        holder["o"].add_note("the cube moved a bit to the left")      # typed while Claude was thinking
+        return code('print("looking")')
+
+    def second(kw):
+        seen["fb"] = last_user_text(kw)
+        return "FINISH: done"
+    events = []
+    holder["o"] = orch(s, FakeClient([first, second]), ScriptedConsole(["y", ""]), tmp_path,
+                       events=lambda kind, data: events.append((kind, data)))
+    r = holder["o"].run("pick the cube")
+    assert "Message from the operator: the cube moved a bit to the left" in seen["fb"]
+    assert ("notes_delivered", {"notes": ["the cube moved a bit to the left"]}) in events
+    assert r["undelivered_notes"] == []
+
+
+def test_note_with_a_rejected_block(make, tmp_path):
+    s, _ = make()
+    seen, holder = {}, {}
+
+    def first(kw):
+        holder["o"].add_note("use search() first")
+        return code('print(pick("yellow cube"))')
+
+    def second(kw):
+        seen["fb"] = last_user_text(kw)
+        return "FINISH: done"
+    holder["o"] = orch(s, FakeClient([first, second]), ScriptedConsole(["n", "", ""]), tmp_path)
+    holder["o"].run("pick the cube")
+    assert "did not run this code" in seen["fb"] and "Message from the operator: use search() first" in seen["fb"]
+
+
+def test_note_after_the_last_turn_is_returned_undelivered(make, tmp_path):
+    s, _ = make()
+    holder = {}
+
+    def last(kw):
+        holder["o"].add_note("also the red cube")
+        return "FINISH: done"
+    holder["o"] = orch(s, FakeClient([last]), ScriptedConsole([""]), tmp_path)
+    r = holder["o"].run("nothing to do")
+    assert r["undelivered_notes"] == ["also the red cube"]
+
+
+def test_prompt_asks_for_intent_not_a_magic_word(make, tmp_path):
+    s, _ = make()
+    client = FakeClient(["FINISH: nothing"])
+    orch(s, client, ScriptedConsole([""]), tmp_path).run("x")
+    system = client.requests[0]["system"][0]["text"]
+    assert "One short sentence saying what the block will do" in system and "REGENERATE" not in system

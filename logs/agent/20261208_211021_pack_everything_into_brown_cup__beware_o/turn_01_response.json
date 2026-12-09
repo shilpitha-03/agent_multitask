@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.94,
+    "input_tokens": 4,
+    "output_tokens": 51,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 75,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "I'll start with a wide scene report to see where the objects and cups are before moving anything.\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

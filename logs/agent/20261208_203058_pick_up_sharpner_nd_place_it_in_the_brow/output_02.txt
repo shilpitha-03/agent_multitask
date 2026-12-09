@@ -1,0 +1,20 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.2, 25.9, 39.1] mm
+[locate] pencil sharpener not found (confidence 0.60 < 0.7 (unsure it is the pencil sharpener): Partly occluded by gripper fingers and cut off at the right image edge.)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [194.9, 24.6, 176.6] mm
+[locate] pencil sharpener at (244, -42) mm, yaw 77.2, check double_call ok
+[search] found the pencil sharpener from scene
+   (not checked before picking whether the brown cup can be reached: the camera has not seen it yet; scene_report(move=True) finds the cups)
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [228. -39.  69.] mm, tilt 0 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [234. -37.  69.] mm, tilt 0 deg)
+[2/4] Descend beside the object (TCP [234. -37.   9.] mm)
+   at the grasp pose: TCP commanded (233.8, -36.6, 8.8) mm, measured (231.8, -36.9, 8.8) mm -> error (-1.9, -0.3, -0.0) mm  [servo tracking]; gripper tilt 0.7 deg from vertical
+      joints cmd [ 11.  118.5 -76.3  66.3   2.5] meas [ 11.2 118.5 -76.4  66.9   2.2] (diff [ 0.2  0.1 -0.1  0.7 -0.3])
+[3/4] Close gripper to 2
+   jaw after closing: 2.9 (commanded 2; missed if < 2.9)
+!! The gripper closed fully: the object was missed. Holding.
+[1/1] Back up (empty)
+[pick] missed the pencil sharpener (jaw 2.9); arm back up
+missed

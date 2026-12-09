@@ -30,12 +30,15 @@ It is in the style of CaP-X.
 
 - The **brown cup** is a brown cardboard tape-roll holder. It has no bottom and sits flat on the table.
 - The **red cup** is a red paper cup with a white scalloped rim.
-- Both cups are taped down at fixed, recorded positions.
+- Since Dec 8 the cups can stand anywhere on the table: the skills find them with the camera. Both rims are
+  50 mm high; the brown cup is 80 mm across (the red cup's diameter is still to be confirmed).
+- A cup the arm cannot reach is skipped and reported (with how far to move it); the object is not picked up.
 - Ordered, multi-object instructions are supported, and Claude must do the objects in the order given.
 
 **Status (Dec 2026).**
 - Milestones M0 (a reliable pick), M1 (the skill library) and M2 (the orchestrator) are done.
-- M3 (tests and docs) is partly done: 86 offline tests pass.
+- M3 (tests and docs) is partly done: 113 offline tests pass (`test_kinematic_urdf_matches_original` also needs
+  the original URDF, which is not on every machine).
 - On Dec 6 the first full real run of the ordered 3-object task succeeded. All three objects were verified in
   their cups and the arm ended at rest.
   - Log: `logs/agent/20261206_011858_first_put_the_red_cube_away__then_the_sh/`.
@@ -68,7 +71,8 @@ their hashes.
   own calibration.
 
 **Software.**
-- Conda env `lerobot`. The only package added to it was `anthropic` (SDK 2.17).
+- Conda env `lerobot`. Packages added to it: `anthropic` (SDK 2.17) and `PyQt5` (5.15, only for `run_gui.py`;
+  the env's OpenCV is headless, so the two Qt builds don't clash).
 - Credentials: `ant auth login` or `ANTHROPIC_API_KEY`. The key is never written to any file or log.
 
 **Running the tests on this machine.** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests`. Without the
@@ -80,10 +84,18 @@ env var, the ROS Jazzy plugins on PYTHONPATH crash pytest.
 
 ```
 run_agent.py            entry point: the agent loop (MOVES THE ARM unless --dry-run)
+run_gui.py              the same loop in a PyQt5 window (MOVES THE ARM unless --dry-run): camera, chat, code
+gui/
+  console.py            GuiConsole: same interface as skills/console.py; STOP button / Ctrl+C, prompts as buttons
+  worker.py             AgentWorker thread: opens the Session, runs Orchestrator.run() per chat instruction
+  main_window.py        camera (stream.snapshot()) | chat + decision bar | Code / Helpers / Log tabs
+  code_panel.py         code blocks with status + output, Python highlighting; helpers.py: functions Claude
+                        defines in its blocks and diffs between their versions
 agent/
   orchestrator.py       turn loop: Claude call (streaming, adaptive thinking, prompt caching) -> parse
                         -> safety check -> operator y/N/a -> exec with a line tracer (Enter/Ctrl+C stops)
-                        -> feedback. Logs everything to logs/agent/<stamp>_<instruction>/ + results.csv
+                        -> feedback. Logs everything to logs/agent/<stamp>_<instruction>/ + results.csv.
+                        Optional GUI hooks: events(kind, data) at each step, add_note() for operator notes
   prompts.py            system prompt: world description, response rules, task rules, skill docs
                         GENERATED from skills/api.py signatures + docstrings (they cannot drift)
   safety.py             AST filter for generated code: only numpy/math imports, no os/sys/subprocess/
@@ -98,7 +110,7 @@ skills/
   session.py            Session (shared state: arm, camera, detector, console, budget, logs), DryArm
   arm.py / hardware.py  attach to the follower (via pick_place.Arm), read-only joint reads, camera
   console.py            one stdin reader thread + SIGINT flag (Enter / Ctrl+C = stop)
-  stream.py             live wrist-camera window (ffplay fed raw frames through a pipe)
+  stream.py             live wrist-camera window (ffplay fed raw frames through a pipe; snapshot() for the GUI)
 tools/
   pose_arm.py           pose the arm by hand / leader; save named poses and cup positions to poses.yaml
   skill.py              run skills one at a time from the command line (y/N before motion)
@@ -122,11 +134,22 @@ logs/                   real run logs (agent runs, skill runs, locate runs) kept
    5. `plan_pick` (pick_place.Planner, IK error ≤ 3 mm, tilt ≤ 35°) plans: rise, approach, descend, close, lift.
    6. The jaw reading is checked after closing: below `miss_below` means "missed".
    - If the object is not seen, `pick` searches the `search.poses` (scene, search_left, search_right).
-3. **`place_in(cup)`** uses `plan_place_cup`. It plans a transfer to above the cup (20 mm release clearance over
-   the rim, tilt up to 45°), then a lowering, the release and a retreat.
-   - After the transfer it measures the real TCP. If the arm has sagged by more than 3 mm, it re-plans the drop
-     with the error subtracted (the **sag correction**).
-4. **`verify_in(cup, obj)`** goes to the cup's verify pose and asks Claude a yes/no question with a confidence.
+   - Before anything moves, `pick` refuses an object that is inside or against a cup the camera has seen, and
+     (`pick(obj, into=cup)`, default the routing table) checks that the destination cup can be reached from the
+     lift pose. If it can't, the object is not picked up: "refused: cannot reach the <cup> at (x, y) mm, R mm from
+     the robot's base axis (...). Ask the operator to move it about N mm closer ...".
+3. **`place_in(cup)`** finds the cup: its latest sighting (`scene_report`, `locate`, an earlier close-up) if it is
+   younger than `cups.max_sighting_age_s`, else a `search()` for it. It plans the whole place with
+   `plan_place_cup` (20 mm release clearance over the rim, tilt up to 45°); if that fails it refuses with the same
+   "cannot reach" message, still holding, nothing moved.
+   - After the transfer it measures the real TCP (the **sag correction**) and takes a **close-up look at the cup**
+     from just above it (`cups.closeup`). It re-plans the drop at the close-up position with the sag
+     subtracted. A close-up more than `cups.max_correction_mm` (40) from the earlier sighting: refuse and hold;
+     calling `place_in` again aims at the close-up sighting.
+   - The rim height matters for the camera estimate: a 28 mm rim error moved the estimated cup centre by
+     30 mm from the scene pose and over 100 mm from home_look.
+4. **`verify_in(cup, obj)`** moves the gripper to just above the cup (where it was last seen) and asks Claude a
+   yes/no question with a confidence. The recorded verify pose is only a fallback.
 5. **`scene_report(move=True)`** at the start and end of a task gives a whole-table view.
 
 ---
@@ -135,8 +158,8 @@ logs/                   real run logs (agent runs, skill runs, locate runs) kept
 
 - **The arm is only moved by a human at the robot.** AI agents (Claude Code) must never run anything that moves
   the arm, opens the camera, or calls the Claude API on their own. The offline tests use mocks and saved captures.
-  - Commands that move the arm: `run_agent.py` (except `--dry-run`), `tools/skill.py`, `tools/pose_arm.py`,
-    `tools/pick_cube.py`.
+  - Commands that move the arm: `run_agent.py` and `run_gui.py` (except `--dry-run`), `tools/skill.py`,
+    `tools/pose_arm.py`, `tools/pick_cube.py`.
 - **Never import `so101_pose_provider`**: it disables torque on import and the arm falls.
 - **Ctrl+C or Enter during motion**: stop sending commands and **hold position with torque on**. Never disable
   torque on a stop, because the arm would fall. `python tools/pose_arm.py --release` turns torque off, with
@@ -174,7 +197,9 @@ logs/                   real run logs (agent runs, skill runs, locate runs) kept
 | Place allows tilt up to 45°, with the jaw-level check off | The cups are about 361 mm out, near the 345 mm planner limit measured from the pan axis. A vertical gripper can't get above them |
 | Sag correction in `place_in` | At about 360 mm reach the arm sags 12–16 mm (and 4–7 mm short and sideways). On Dec 6 a cube missed the cup because of this. After the correction, 3/3 drops landed |
 | Leaving the current pose is never blocked by clearance rules, and IK is seeded from the verify pose | On Dec 6 the arm got stuck at verify_brown_cup ("no safe path" from every motion), because the sagged pose sat below the clearance the planner demanded |
-| The cups are obstacles (80 mm diameter while their real diameters aren't measured) | So transfers don't sweep through a cup |
+| The cups are obstacles at their latest sighting (80 mm diameter while a diameter is not measured) | So transfers don't sweep through a cup |
+| Cups anywhere: place at the latest sighting, then re-aim from a close-up just above the cup (object bottom 40 mm over the rim) | Dec 8 operator request. Offline, the whole rim is visible from that height everywhere in reach; higher views lose it |
+| An unreachable destination cup is checked before picking | So the arm never holds an object it cannot put away. Claude skips that object and reports it |
 | `table_z_mm = 0` | All classical runs used 0. The evidence for −3.4 / −5.3 mm is noted in config.yaml |
 
 **Agent loop and operator interface**
@@ -212,10 +237,10 @@ logs/                   real run logs (agent runs, skill runs, locate runs) kept
 - Grasp-pose tracking error: 1–3 mm.
 - Sag over the cups: 14–16 mm down, about 5 mm short. At the verify poses: up to 19 mm.
 
-**Recorded cups (poses.yaml)**
-- brown (361.7, 54.7), rim 77.6 mm.
-- red (361.4, −21.6), rim 79.3 mm.
-- Centres 76 mm apart. Real diameters not yet measured.
+**Cups (config.yaml, Dec 8)**
+- Rims 50 mm high (both). Brown cup 80 mm across; red cup diameter to be confirmed (80 mm assumed).
+- poses.yaml still has the Dec 5 recordings (brown (361.7, 54.7) rim 77.6, red (361.4, −21.6) rim 79.3). The
+  config rim heights override them; the recorded positions are only a fallback before the camera has seen a cup.
 
 **Cost and time of the Dec 6 run:** 9 code blocks, 18 vision calls, 273 s.
 
@@ -233,11 +258,10 @@ logs/                   real run logs (agent runs, skill runs, locate runs) kept
 
 ## 8. Open items
 
-1. **Re-record the poses and cups after moving the cups closer** (to x ≈ 315 mm; see the audit doc):
-   - home_look;
-   - `cup brown cup` and `cup red cup`, with the gripper straight down over the cup centre;
-   - verify_brown_cup and verify_red_cup, at least 30 mm above the rim.
-2. **Measure the cups' inner and outer diameters**, and fill in `containers.*.inner/outer_diameter_mm`.
+1. **Try cups-anywhere on the robot** (dry run first): cups at different spots, one out of reach (it must be
+   skipped and reported, nothing picked). Watch the close-up corrections in the log.
+2. **Confirm the red cup's outer diameter** (the Dec 8 answer read "5") and measure the inner diameters
+   (`containers.*.inner/outer_diameter_mm`).
 3. **Measure the gripper reading while holding the sharpener**, and set its `miss_below`.
 4. **Decide on, and implement, the proposed fixes** in `docs/FAILURE_AUDIT_AND_PROPOSED_FIXES.md`.
 5. **Finish M3:** replay tests from the real logs, and a README troubleshooting table.

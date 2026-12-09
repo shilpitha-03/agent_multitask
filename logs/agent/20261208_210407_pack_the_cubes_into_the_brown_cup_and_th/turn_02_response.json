@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.03,
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_read_tokens": 3860,
+    "cache_write_tokens": 585,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Picking up the red cube first and carrying it to the brown cup.\n\n```python\nlook(\"home_look\")\nr = pick(\"red cube\")\nprint(r)\nif r == \"picked\":\n    p = place_in(destination_for(\"red cube\"))\n    print(p)\n```",
+      "type": "text"
+    }
+  ]
+}

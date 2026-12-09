@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.55,
+    "input_tokens": 4,
+    "output_tokens": 83,
+    "cache_read_tokens": 5965,
+    "cache_write_tokens": 585,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube is held, so I'll place it in the red cup and then check that it landed inside.\n\n```python\nr = place_in(\"red cup\")\nprint(r)\nif r == \"placed\":\n    v = verify_in(\"red cup\", \"red cube\")\n    print(v)\n```",
+      "type": "text"
+    }
+  ]
+}

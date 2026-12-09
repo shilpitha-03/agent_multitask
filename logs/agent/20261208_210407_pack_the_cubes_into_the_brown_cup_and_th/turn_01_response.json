@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.79,
+    "input_tokens": 4,
+    "output_tokens": 48,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 64,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "I'll start by moving to the wide scene pose and reporting where everything is.\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

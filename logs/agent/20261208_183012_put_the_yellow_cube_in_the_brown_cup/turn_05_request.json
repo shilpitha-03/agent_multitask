@@ -1,0 +1,4 @@
+{
+  "role": "user",
+  "content": "Your reply did not follow the format (the reply has 2 code blocks; send exactly one). Reply with REGENERATE + one ```python block, or FINISH: <summary>."
+}

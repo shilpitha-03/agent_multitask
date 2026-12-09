@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.05,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 4442,
+    "cache_write_tokens": 1270,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube was placed without trouble, so I'll check that it landed inside the brown cup.\n\n```python\nprint(verify_in(\"brown cup\", \"red cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

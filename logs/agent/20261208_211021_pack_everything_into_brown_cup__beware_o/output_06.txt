@@ -1,0 +1,6 @@
+[1/1] Move to the search_right pose
+[look] at search_right, gripper point [173.6, -82.8, 175.4] mm
+[locate] pencil sharpener at (206, -31) mm, yaw 45.2, check double_call ok
+True [206.1, -30.9, 12.0] {'method': 'double_call', 'ok': True, 'diff_mm': 0.2}
+[pick] refused: the pencil sharpener is 68 mm from the brown cup's centre: inside or against the cup (the gripper would hit the cup)
+refused: the pencil sharpener is 68 mm from the brown cup's centre: inside or against the cup (the gripper would hit the cup)

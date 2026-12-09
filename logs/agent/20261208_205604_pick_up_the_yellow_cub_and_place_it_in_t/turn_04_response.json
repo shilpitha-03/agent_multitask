@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.85,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 5559,
+    "cache_write_tokens": 763,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Placed, so I'll check that the yellow cube is inside the red cup.\n\n```python\nv = verify_in(\"red cup\", \"yellow cube\")\nprint(v)\n```",
+      "type": "text"
+    }
+  ]
+}

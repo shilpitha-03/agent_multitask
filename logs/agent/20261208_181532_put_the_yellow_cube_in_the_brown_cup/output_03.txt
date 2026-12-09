@@ -1,0 +1,13 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [183.2, 28.4, 37.9] mm
+[locate] yellow cube at (227, 3) mm, yaw 10.4, check mask FAILED: Claude and the colour mask disagree by 11 mm (partly hidden or at the image edge?)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [195.4, 24.7, 176.7] mm
+[locate] yellow cube at (335, -105) mm, yaw 9.4, check mask FAILED: Claude and the colour mask disagree by 11 mm (partly hidden or at the image edge?)
+[1/1] Move to the search_left pose
+[look] at search_left, gripper point [166.9, 92.9, 176.8] mm
+[locate] yellow cube at (348, 40) mm, yaw 37.1, check mask FAILED: Claude and the colour mask disagree by 12 mm (partly hidden or at the image edge?)
+[1/1] Move to the search_right pose
+!! STOPPED (Ctrl+C). Holding, torque on.
+
+ERROR: SkillStopped: stopped (Ctrl+C); the arm is holding where it is

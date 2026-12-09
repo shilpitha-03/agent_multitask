@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.09,
+    "input_tokens": 4,
+    "output_tokens": 109,
+    "cache_read_tokens": 5712,
+    "cache_write_tokens": 358,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube is confirmed inside the brown cup, so the yellow cube is next.\n\n```python\nlook(\"home_look\")\nres = pick(\"yellow cube\", into=\"brown cup\")\nprint(res)\nif res == \"picked\":\n    print(place_in(\"brown cup\"))\n    print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

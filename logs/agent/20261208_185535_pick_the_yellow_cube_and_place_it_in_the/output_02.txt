@@ -1,0 +1,17 @@
+[is_holding] True (jaw 3.1, last gripper command close)
+True
+[is_holding] True (jaw 3.1, last gripper command close)
+[1/1] Carry the object above the brown cup (TCP [364.  43. 125.] mm, tilt 35 deg)
+   above the cup: TCP commanded (364.5, 42.7, 125.1) mm, measured (359.3, 45.4, 112.6) mm -> error (-5.2, +2.7, -12.5) mm  [servo tracking]; gripper tilt 31.5 deg from vertical
+      joints cmd [  -8.4  138.7 -145.3   80.    97.6] meas [  -9.   139.2 -142.9   80.6   96.9] (diff [-0.6  0.5  2.4  0.6 -0.6])
+   correcting the aim for the sag (-5, +3, -12) mm
+[1/4] Correct the aim for 14 mm of sag
+[2/4] Lower to 20 mm above the rim (TCP [369.  40. 123.] mm)
+[3/4] Open gripper to 40 (release)
+[4/4] Straight up
+[place_in] released the yellow cube over the brown cup
+placed
+[1/1] Move to the verify_brown_cup pose
+[look] at verify_brown_cup, gripper point [358.8, 43.6, 86.3] mm
+[verify_in] yellow cube in brown cup: False (The yellow cube sits on the dark table surface at the bottom left, and no brown cup is visible in the image.)
+{'inside': False, 'confidence': 0.8, 'notes': 'The yellow cube sits on the dark table surface at the bottom left, and no brown cup is visible in the image.', 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_185535_pick_the_yellow_cube_and_place_it_in_the/skills/010_verify_yellow_cube_in_brown_cup.png'}

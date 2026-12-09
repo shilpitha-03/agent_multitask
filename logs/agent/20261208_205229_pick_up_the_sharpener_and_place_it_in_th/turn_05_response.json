@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.85,
+    "input_tokens": 4,
+    "output_tokens": 57,
+    "cache_read_tokens": 6007,
+    "cache_write_tokens": 365,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Verified inside; now I'll do the final scene check and return the arm to rest.\n\n```python\nr = scene_report(move=True)\nprint(r)\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

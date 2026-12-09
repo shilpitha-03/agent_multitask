@@ -4,6 +4,7 @@ Scene: the saved look-pose capture of logs/pick/20261205_174357_yellow_cube (the
 cups at made-up but reachable positions."""
 import json
 import sys
+import time
 from pathlib import Path
 
 import cv2
@@ -82,11 +83,44 @@ class FakeClaude:
         self.s, self.det0, self.true_xy, self.verify, self.calls = session_ref, det0, np.asarray(true_xy), verify, 0
         self.q_look = np.asarray(q_look)
         self.cfg = {"image_format": "png"}
+        self.cups_true = {}                     # name -> (xy_mm, rim_mm); default: where poses.yaml records it
+
+    def cup_truth(self, name):
+        s = self.s[0]
+        if name in self.cups_true:
+            return self.cups_true[name]
+        c = s.containers()[name]
+        return c["xy_mm"], c["rim_height_mm"]
+
+    def project_cup(self, name):
+        """The cup's opening centre in the CURRENT (rotated) camera image, or None if out of view."""
+        s = self.s[0]
+        q = getattr(s.arm, "measured_q6", s.arm.q6)()
+        xy, rim = self.cup_truth(name)
+        cam = CameraModel.from_config(CFG)
+        P = np.array([xy[0] / 1000, xy[1] / 1000, rim / 1000])
+        T = cam.T_base_cam(s.kin.fk(q[:5]))
+        if (np.linalg.inv(T) @ np.r_[P, 1])[2] <= 0.02:          # behind the camera (projectPoints mirrors it)
+            return None
+        uv_raw = cam.project(P[None], T)[0]
+        if not (0 <= uv_raw[0] < 640 and 0 <= uv_raw[1] < 480):
+            return None
+        back = cam.intersect_plane(uv_raw[None], T, P[2]).reshape(-1)[:2]
+        if np.hypot(*(back - P[:2])) > 0.002:                     # lens distortion folded it into view
+            return None
+        return raw_to_rot(uv_raw, -90, (640, 480))
 
     def detect(self, rot, query, desc=""):
         self.calls += 1
         s = self.s[0]
         q = getattr(s.arm, "measured_q6", s.arm.q6)()
+        cname, _ = api._find_container(s.containers(), query)
+        if cname is not None:                                    # a cup: seen where it really is, if in view
+            uv = self.project_cup(cname)
+            if uv is None:
+                return Detection(query, False, notes="not in view")
+            return Detection(query, True, [float(uv[0]), float(uv[1])],
+                             [uv[0] - 60, uv[1] - 60, uv[0] + 60, uv[1] + 60], None, 0.9)
         if np.allclose(q[:5], self.q_look[:5], atol=0.5):      # the saved view: the saved answer
             return self.det0
         cam = CameraModel.from_config(CFG)
@@ -102,9 +136,17 @@ class FakeClaude:
         if "inside" in prompt.lower():
             return {"answer": self.verify, "confidence": 0.9, "notes": "fake"}, meta
         names = schema["properties"]["items"]["items"]["properties"]["name"]["enum"]
-        items = [{"name": n, "visible": n in ("yellow cube", "brown cup"), "where": "table",
-                  "center_px": [240.0, 320.0] if n in ("yellow cube", "brown cup") else [0, 0], "confidence": 0.8}
-                 for n in names]
+        cups = set(self.s[0].containers())
+        items = []
+        for n in names:
+            if n in cups:
+                uv = self.project_cup(n)
+                items.append({"name": n, "visible": uv is not None, "where": "table",
+                              "center_px": [float(uv[0]), float(uv[1])] if uv is not None else [0, 0],
+                              "confidence": 0.8})
+            else:
+                items.append({"name": n, "visible": n == "yellow cube", "where": "table",
+                              "center_px": [240.0, 320.0] if n == "yellow cube" else [0, 0], "confidence": 0.8})
         d = {"items": items, "notes": "fake scene"}
         assert validate is None or validate(d) is None
         return d, meta
@@ -124,7 +166,12 @@ def make(tmp_path):
              "cups": {"brown cup": BROWN, "red cup": RED}}
     (tmp_path / "poses.yaml").write_text(yaml.safe_dump(poses))
 
-    def _make(object_jaw=12.0, shift_mm=(0, 0), dry=False, stop_on_move=None, verify="yes", sag=None, **cfg_over):
+    def _make(object_jaw=12.0, shift_mm=(0, 0), dry=False, stop_on_move=None, verify="yes", sag=None, cups_seen=True,
+              **cfg_over):
+        # the tests' cups come from their poses.yaml (not the real config's measured values)
+        conts = {n: dict(c, xy_mm=None, rim_height_mm=None, outer_diameter_mm=None, inner_diameter_mm=None)
+                 for n, c in CFG["containers"].items()}
+        cfg_over.setdefault("containers", conts)
         cfg = dict(CFG, poses_file=tmp_path / "poses.yaml", logging={"dir": tmp_path}, **cfg_over)
         arm = DryArm(q6) if dry else FakeArm(q6, object_jaw, stop_on_move, sag)
         cam = CameraModel.from_config(cfg)
@@ -141,6 +188,10 @@ def make(tmp_path):
                     PP, dry_run=dry)
         ref.append(s)
         api.bind(s)
+        if cups_seen:                                  # as if scene_report(move=True) had just seen the cups
+            for name, c in s.containers().items():
+                if c.get("xy_mm") is not None:
+                    s.cups_seen[name] = (list(c["xy_mm"]), time.time(), "scene")
         return s, true_xy
     return _make
 
@@ -187,7 +238,7 @@ def test_pick_place_verify(make, capsys):
     assert transfers_clear(s, carry, 0.0175, s.obstacles()[1:]) >= 1
     r = api.verify_in("brown cup", "yellow cube")
     assert r["inside"] is True and Path(r["image"]).is_file()
-    assert s.vision_calls == 3                                    # locate, close-up, verify
+    assert s.vision_calls == 4                          # locate, close-up (cube), close-up (cup), verify
     assert (s.run_dir / "skills.jsonl").is_file()
 
 
@@ -215,21 +266,13 @@ def test_dry_run_sends_nothing_real(make):
     assert s.arm.moves and s.vision_calls == 1
 
 
-def test_place_refuses_if_cup_moved(make):
-    s, _ = make()
-    assert api.pick("yellow cube") == "picked"
-    s.cups_seen["brown cup"] = ([BROWN["xy_mm"][0] + 40, BROWN["xy_mm"][1]], 0)
-    assert api.place_in("brown cup").startswith("refused: the brown cup was seen 40 mm")
-    assert s.held is not None                                       # still holding
-
-
 def test_place_refuses_unrecorded_cup(make, tmp_path):
     s, _ = make()
     assert api.pick("yellow cube") == "picked"
     p = yaml.safe_load((tmp_path / "poses.yaml").read_text())
     del p["cups"]["red cup"]
     (tmp_path / "poses.yaml").write_text(yaml.safe_dump(p))
-    assert "not recorded" in api.place_in("red cup")
+    assert "rim height is unknown" in api.place_in("red cup")
 
 
 def test_look_rises_between_low_poses(make):
@@ -297,7 +340,8 @@ def test_cups_at_the_edge_of_reach(make, tmp_path):
     assert api.pick("yellow cube") == "picked"
     assert api.place_in("brown cup") == "placed"
     assert api.verify_in("brown cup", "yellow cube")["inside"] is True
-    np.testing.assert_allclose(s.arm.q6()[:5], p["verify_brown_cup"]["joints_deg"], atol=1e-6)
+    tcp = s.kin.fk(s.arm.q6()[:5])[:3, 3] * 1000                 # looking from just above the cup
+    assert np.hypot(*(tcp[:2] - [361.7, 54.7])) < 25 and tcp[2] > 77.6
 
 
 EDGE_CUPS = {"brown cup": {"xy_mm": [361.7, 54.7], "rim_height_mm": 77.6},
@@ -361,3 +405,110 @@ def test_unsure_detection_searches_the_other_poses(make, capsys):
     assert api.pick("sharpener") == "picked"
     out = capsys.readouterr().out
     assert "unsure it is the" in out and "at scene" in out and "found the pencil sharpener from scene" in out
+
+
+# ------------------------------------------------------------------ cups can stand anywhere (Dec 8)
+def _release_pose(s, n):
+    """The arm pose (6) at which the object was let go over the cup, after move n."""
+    return next(m for m in s.arm.moves[n:] if len(m) == 1 and m[0][5] == CFG["gripper"]["open_over_cup"])[0]
+
+
+def test_config_cups_are_50mm_high():
+    for name in ("brown cup", "red cup"):
+        assert CFG["containers"][name]["rim_height_mm"] == 50
+    assert CFG["containers"]["brown cup"]["outer_diameter_mm"] == 80
+
+
+def test_place_aims_at_where_the_close_up_sees_the_cup(make, capsys):
+    """The cup was nudged 25 mm after the scene look: the close-up from above it finds it, and the
+    object is released over where it really is."""
+    s, _ = make()
+    true_xy = [BROWN["xy_mm"][0], BROWN["xy_mm"][1] + 25.0]
+    s.detector.cups_true["brown cup"] = (true_xy, BROWN["rim_height_mm"])
+    assert api.pick("yellow cube") == "picked"
+    n = len(s.arm.moves)
+    assert api.place_in("brown cup") == "placed"
+    out = capsys.readouterr().out
+    assert "close-up look: the brown cup" in out and "25 mm from the earlier estimate" in out
+    c = object_centre_at_release(s, [_release_pose(s, n)])
+    np.testing.assert_allclose(c[:2] * 1000, true_xy, atol=3.0)
+    assert s.cups_seen["brown cup"][2] == "closeup"
+
+
+def test_close_up_far_from_the_sighting_holds_then_retries(make, capsys):
+    """A stale sighting 60 mm off: the close-up disagrees by more than max_correction_mm, so it holds
+    above the cup; place_in() again aims at the close-up sighting."""
+    s, _ = make()
+    s.cups_seen["brown cup"] = ([BROWN["xy_mm"][0] + 60.0, BROWN["xy_mm"][1]], time.time(), "scene")
+    assert api.pick("yellow cube") == "picked"
+    r = api.place_in("brown cup")
+    assert r.startswith("refused: the close-up look puts the brown cup") and "holding above it" in r
+    assert s.held is not None
+    n = len(s.arm.moves)
+    assert api.place_in("brown cup") == "placed"
+    c = object_centre_at_release(s, [_release_pose(s, n)])
+    np.testing.assert_allclose(c[:2] * 1000, BROWN["xy_mm"], atol=3.0)
+
+
+def test_place_in_searches_for_a_cup_it_has_not_seen(make, tmp_path, capsys):
+    p = yaml.safe_load((tmp_path / "poses.yaml").read_text())
+    real = yaml.safe_load((ROOT / "poses.yaml").read_text())
+    for k in ("search_left", "search_right"):                     # the recorded high views (182 mm up)
+        p[k] = real[k]
+    (tmp_path / "poses.yaml").write_text(yaml.safe_dump(p))
+    s, _ = make(cups_seen=False)
+    assert api.pick("yellow cube", into="red cup") == "picked"
+    assert "not checked before picking whether the red cup can be reached" in capsys.readouterr().out
+    n = len(s.arm.moves)
+    assert api.place_in("red cup") == "placed"
+    out = capsys.readouterr().out
+    assert "found by search from search_right" in out
+    c = object_centre_at_release(s, [_release_pose(s, n)])
+    np.testing.assert_allclose(c[:2] * 1000, RED["xy_mm"], atol=3.0)
+
+
+def test_pick_refuses_when_the_cup_is_out_of_reach(make):
+    """The brown cup was seen 420 mm out: the cube is not picked up and the arm does not move."""
+    s, _ = make()
+    s.cups_seen["brown cup"] = ([420.0, 60.0], time.time(), "scene")
+    r = api.pick("yellow cube")
+    assert r.startswith("refused: cannot reach the brown cup at (420, 60) mm")
+    assert "closer to the robot" in r and "was not picked up" in r
+    assert s.held is None and s.arm.moves == []
+
+
+def test_pick_into_the_other_cup(make):
+    """into= overrides the routing: an unreachable brown cup does not matter for the red cup."""
+    s, _ = make()
+    s.cups_seen["brown cup"] = ([420.0, 60.0], time.time(), "scene")
+    assert api.pick("yellow cube", into="red cup") == "picked"
+
+
+def test_place_refuses_an_unreachable_cup_while_holding(make):
+    """The cup was moved out of reach after the pick: nothing moves, the arm keeps holding the object."""
+    s, _ = make()
+    assert api.pick("yellow cube") == "picked"
+    s.cups_seen["brown cup"] = ([420.0, 60.0], time.time(), "scene")
+    n, q = len(s.arm.moves), s.arm.q6().copy()
+    r = api.place_in("brown cup")
+    assert r.startswith("refused: cannot reach the brown cup") and "closer to the robot" in r
+    assert len(s.arm.moves) == n and s.held is not None
+    np.testing.assert_allclose(s.arm.q6(), q)
+
+
+def test_pick_refuses_an_object_against_a_cup(make):
+    s, true_xy = make()
+    s.cups_seen["brown cup"] = ([true_xy[0] * 1000 + 35.0, true_xy[1] * 1000], time.time(), "scene")
+    r = api.pick("yellow cube")
+    assert r.startswith("refused: the yellow cube is") and "inside or against the cup" in r
+    assert s.held is None and s.arm.moves == []
+
+
+def test_verify_looks_from_just_above_the_cup(make):
+    s, _ = make()
+    assert api.pick("yellow cube") == "picked"
+    assert api.place_in("brown cup") == "placed"
+    api.look("home_look")                                         # wander off first
+    assert api.verify_in("brown cup", "yellow cube")["inside"] is True
+    tcp = s.kin.fk(s.arm.q6()[:5])[:3, 3] * 1000
+    assert np.hypot(*(tcp[:2] - BROWN["xy_mm"])) < 25 and tcp[2] > BROWN["rim_height_mm"] + 30

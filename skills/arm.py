@@ -22,22 +22,31 @@ def attach_follower(PP: ModuleType, port: str, robot_id: str, leader_port: str |
                                               disable_torque_on_disconnect=False))
     bus = robot.bus
     bus.connect()                                   # open + ping (reads only)
-    torque = bus.sync_read("Torque_Enable", normalize=False)
-    if all(int(v) == 1 for v in torque.values()):
-        how = "attached to the holding arm (torque was on: not reconfigured, no sag)"
-    else:
-        orig = bus.configure_motors
+    try:
+        torque = bus.sync_read("Torque_Enable", normalize=False)
+        if all(int(v) == 1 for v in torque.values()):
+            how = "attached to the holding arm (torque was on: not reconfigured, no sag)"
+        else:
+            orig = bus.configure_motors
 
-        def configure_then_freeze():
-            orig()
-            bus.sync_write("Goal_Position", bus.sync_read("Present_Position"))
+            def configure_then_freeze():
+                orig()
+                bus.sync_write("Goal_Position", bus.sync_read("Present_Position"))
 
-        bus.configure_motors = configure_then_freeze
+            bus.configure_motors = configure_then_freeze
+            try:
+                robot.configure()                   # torque back on at the present position
+            finally:
+                bus.configure_motors = orig
+            how = "torque was off: configured, then torque on where the arm is"
+    except Exception:
+        # e.g. a servo stops answering half-way through configure() (power / cable). Close the port so a
+        # retry in the same process starts clean. No torque write here: the bus is not answering anyway.
         try:
-            robot.configure()                       # torque back on at the present position
-        finally:
-            bus.configure_motors = orig
-        how = "torque was off: configured, then torque on where the arm is"
+            bus.port_handler.closePort()
+        except Exception:                           # noqa: BLE001
+            pass
+        raise
 
     arm = PP.Arm.__new__(PP.Arm)                    # same object pick_place.Arm.__init__ builds
     arm.robot = robot

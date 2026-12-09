@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 3.83,
+    "input_tokens": 4,
+    "output_tokens": 339,
+    "cache_read_tokens": 4418,
+    "cache_write_tokens": 415,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSnAsKEAgUGAI4AUIIdGhpbmtpbmcSDLo1cHH/ta6TgEW/ARoMoN75WZ6h4hDUWrqFIjB3jcuiOwZwIVMnm/xSTmzlhg0K9qBJHdfpLsGptBz693XEgNEzgxsgWtDXZOCJi1squQqsNJk0kKIdSOC9ur8ZSY4JR+ZNFluccDDZbvDyNJXOy+gyVqwKkETkxMscs2PEVu661PrmsmM2iljNFVbTQM14WgHlaT9fIA3gwVihdvM45nzRqKOL37A4VHb4/likZ0Gh4rrxU9ARt2/SxDu3TDUrTxm/7igfdrvAEvsH0nCRNa5DImlAOqEal6HsZTO1wGtYvFXVEGcYB6DUU0hhBlcpgGBSQARqGnd1nBhnm4Yk8CuXsp8wsC/Go5A+8Gp2kdz6zb4CDVaAm7PopliqO3vQbYg3xlcx0lm6OqItWWlqZetWO+0dePNdfQsVOQZwVHr2e3mvrgCyx4GXtpG0WCiZNgcg0vKZF+UMRc4SEqwLY7m8pCgCsplqF2+a/qyFIAOgKzzMZtw0O4LGBna5Ib/0g8vAFODG938ChTRT5vXOMwyiXt+KWeOQ3BawwzYzFZsleOU9PXkv9U5Ss6svAq5gcOKW5le0JNpPzRidpnSkd/MyJnumfMD2BMFLRE/NWo59U+ifyKzJMMhFktcPMTvvc9UX2fI3NJn7iEEWlyx/XIXmzbQYTVsJPVQBLCEYgnDXsvOwNMDTeuGZbOEk8G/lp/SKMNAWb9F2FhBW/YzPOuZADtDAl+4HQmf/yrDuW4E6VViUf65+z/YP67sXZ6BQNGKgw9jTpl+BoV1TRweJqeBDBhQ4I1s9zP0+P2EOtQRYiRfTq9p0/YGHSpy6cpmrq9ZKGxOAUIkHkb+nlEgMDQS2R7uOepUV+5QzH2kOE9EPqVsQBoR4L7VRKYtsqza1R4WeYGAw9P5vPtCHOtjuY2dc4BNvyToq8ASCIfhx6x5e9Q399EcuoxCebwd8K8udUhv381SLnEWNrAXG88J223eIWDl4ZxKrtmFZq0/CVsvw3kSLGV8GSIP6hcoFfy9aHKz3RGQowacidjw+wJD1KIGldPUTRdq2qC9x4yK8M4wes+L0L9aJHFPu8WtAfPmehThg77kXMgFj7ZHBQF6MIUI14/tPdKg5BZIMyCV6rLoBqreD5D8I2uv4TP/jxCARwjigPMEWVTAbBY6qalpr20z62aSQnpHT5wT/txj7AmaP00WpAPaX8MF2u5ps9Lg8n7JgnKgqt8AhvAFz3DPq1ey3fhJUcmuQhBc3ttpMYsSJ8SqtwUZSA4S6QykGdjm25qh57yxieAvg7zkDQ55u/wvk8OeMY/yUbQGfDHS48dQi+jz0lkgWwi1Cf95N36M/xVZtqpzv/IPRSnSDKsETnMP0SbasYupm1E5KPqk0owVdSaR/top6dvkrF1QL1SlGqJwMXx1W9U/gEl4cmr1LUKi94diDBV4q1/YYUDrX35hYlDzScBQ2iBbMN96+nR2vI3aCU2HC+IG2moE9I087A9yCshnNJpznTOYdQGqYVdJ6xWK1Jnec5JQFTyg9pleetXJuj33W38VodyGEg7db456/sGvYb7kT2ksK2C+EU2FodEHmLrCbMdvVb/TfMQKW7I1QthADOxWLwU97Mmg0lcBIvYXGwcwRhC9FoDNxaHVhTW8E6kl5fTZ6oZ/zo2pqbW/cWhmtGl/nP6aLHZW+YOAS5MWA1wiwI73lCfIsH/n6t9774w4FgEeRR6CTJt2N4zXOf/lv0t6rBanogoKfE8xQlrv5E5z0SvKSlx/iHtP3QCy5XmmXVdBSSCHNZA3GEt5Rc2whWI7vWRsiPYC2MOBSY9lnwmF7+xR9Zf4+J7PlO+S4BVttqPV84YfTEFy7Ee32MvOqcXS8avOIymVa6C9sRFu0HNrmQxgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The pick was refused as too close to the brown cup, so I'll take another view of the sharpener from a different pose to check its position.\n\n```python\nlook(\"search_right\")\nr = locate(\"pencil sharpener\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

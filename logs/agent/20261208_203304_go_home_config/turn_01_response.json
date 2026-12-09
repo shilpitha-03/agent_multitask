@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.17,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 43,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "\"Go home config\" most likely means moving the arm to the saved \"home_look\" pose, so I'll do that.\n\n```python\nr = look(\"home_look\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

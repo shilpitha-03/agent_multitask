@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.16,
+    "input_tokens": 4,
+    "output_tokens": 100,
+    "cache_read_tokens": 4377,
+    "cache_write_tokens": 842,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "I'm holding the sharpener, but I haven't seen the brown cup yet. place_in() will find it by searching, and it will refuse if the cup is out of reach.\n\n\n<invoke name=\"python\">\n</invoke>\n\n```python\nr = place_in(\"brown cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

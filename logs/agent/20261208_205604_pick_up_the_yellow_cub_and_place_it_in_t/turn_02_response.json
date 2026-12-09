@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.13,
+    "input_tokens": 4,
+    "output_tokens": 111,
+    "cache_read_tokens": 3854,
+    "cache_write_tokens": 589,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The yellow cube is on the table and the red cup is visible, so I'll pick up the yellow cube and place it in the red cup, as the operator asked.\n\n```python\nlook(\"home_look\")\nr = pick(\"yellow cube\", into=\"red cup\")\nprint(r)\nif r == \"picked\":\n    p = place_in(\"red cup\")\n    print(p)\n```",
+      "type": "text"
+    }
+  ]
+}

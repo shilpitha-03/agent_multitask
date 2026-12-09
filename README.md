@@ -21,11 +21,12 @@ pixel Claude picks, or from table_z.
 
 ## Install (env `lerobot`)
 
-Only one package is missing:
+Two packages are added to the env:
 
 ```bash
 conda activate lerobot
-pip install anthropic          # the only install; nothing else is added
+pip install anthropic          # the Claude SDK (agent + vision)
+pip install PyQt5              # only for the operator GUI (run_gui.py); the env's OpenCV is headless, so no Qt clash
 ```
 
 ## Credentials
@@ -91,7 +92,8 @@ python tools/pick_cube.py --query "yellow cube" --pause-before-close
 # 8. Milestone 1: the skill library (skills/api.py), one call at a time (MOVES the robot)
 #    Record poses and cups first (pose_arm.py, holding phase):
 #      s rest | s scene | s search_left | s search_centre | s search_right | s verify_brown_cup | s verify_red_cup
-#      cup brown cup | cup red cup   (gripper closed, jaw tips at RIM height over the cup CENTRE)
+#      (cups need no recording: the skills find them with the camera; `cup brown cup` / `cup red cup` only
+#       give a fallback position before the camera has seen them)
 python tools/skill.py --dry-run 'look("home_look")' 'pick("yellow cube")' 'place_in("brown cup")'   # no motion
 python tools/skill.py 'look("home_look")' 'pick("yellow cube")' 'place_in(destination_for("yellow cube"))' \
                       'verify_in("brown cup", "yellow cube")'
@@ -107,6 +109,17 @@ python run_agent.py "clear the table" --trial-id T01                     # --no-
 #    Enter / Ctrl+C = stop & hold, then c = tell Claude and continue / a = abort. At the end: y/n success.
 #    Logs: logs/agent/<stamp>_<instruction>/ (system prompt, code_NN.py, output_NN.txt, turn_NN_*.json,
 #    usage.json, result.json, skills/ images) + one row per run in logs/agent/results.csv.
+
+# 9b. The same agent in a window (PyQt5; MOVES THE ROBOT unless --dry-run). Same options and logs as run_agent.py
+python run_gui.py --dry-run                                              # real camera + joints, no motion
+python run_gui.py                                                        # Run / Reject buttons before every block
+python run_gui.py --instruction "clear the table"                        # start with this task
+#    Left: wrist camera live (as Claude sees it) + last detection, status, robot state, STOP (Esc; Ctrl+C in
+#    the terminal too) = the arm holds where it is, torque on.
+#    Right: chat (a message starts a task; during a task it is a note Claude gets with its next turn), the
+#    decision buttons (run this block? continue after a stop? did it work?), and the tabs Code (every block
+#    Claude writes, its status and output), Helpers (functions Claude defines, with a diff when it changes
+#    one) and Log (everything printed). The window draws the camera itself, so no ffplay window opens.
 
 # 10. Done: support the arm, then turn torque off
 python tools/pose_arm.py --release

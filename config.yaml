@@ -3,15 +3,15 @@
 # Ports and /dev/video* change between sessions: edit them here or override on the command line.
 
 robot:
-  port: /dev/ttyACM0                 # follower
+  port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5B79050646-if00   # follower (stable name)
   id: so101_follower_vasco           # = <calibration_dir>/<id>.json
   calibration_dir: ~/.cache/huggingface/lerobot/calibration/robots/so_follower
-  leader_port: /dev/ttyACM1          # only for tools/pose_arm.py
+  leader_port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5B79049649-if00   # only for tools/pose_arm.py
   leader_id: so101_leader_vasco
   leader_calibration_dir: ~/.cache/huggingface/lerobot/calibration/teleoperators/so_leader
 
 camera:
-  device: /dev/video4                # wrist camera (first /dev/videoN of the Innomaker)
+  device: /dev/v4l/by-id/usb-Innomaker_Innomaker-U20CAM-1080p-S1_SN0001-video-index0   # wrist camera (stable name)
   # Capture size and format. The intrinsics + hand-eye were calibrated on the RAW 640x480
   # frame, opened with cv2.VideoCapture(dev, CAP_V4L2) and NO fourcc set (driver default).
   width: 640
@@ -32,9 +32,9 @@ calibration:
   # so101_kinematics.py (FK/IK, JOINT_OFFSETS_DEG) is imported from here, not copied,
   # so the joint offsets stay in one place. The agent refuses to run if they no longer
   # match the offsets recorded in the manifest (i.e. the hand-eye would be stale).
-  kinematics_dir: ~/Documents/so101/SO-ARM100
+  kinematics_dir: external                          # repo copy (original: ~/Documents/so101/SO-ARM100)
   # Classical pipeline (pick_place.py: Arm, Planner), imported read-only, never modified.
-  classical_dir: ~/Downloads/so101_handeye_additions/camera-calibration/so101_handeye_scripts
+  classical_dir: external/so101_handeye_scripts     # repo copy (original: ~/Downloads/so101_handeye_additions/...)
   ee_frame: gripper_frame_link
 
 # Named arm poses (rest, home_look, search_*, scene, verify_*), written by tools/pose_arm.py
@@ -90,29 +90,34 @@ objects:
     max_disagree_mm: 8
     miss_below: 2.9                  # TODO: jaw reading holding the sharpener (pose_arm.py: c, then g); empty ~2.5-2.8
 
-# Cups (PLAN.md §3). Fixed positions: taped to the table. Record each with tools/pose_arm.py:
-# close the gripper, hold the jaw tips at RIM height over the cup's CENTRE, type  cup brown cup
-# -> xy and rim height go to poses.yaml (cups:), which fills the nulls below.
+# Cups (PLAN.md §3). They can stand ANYWHERE on the table: the skills find them with the camera
+# (scene_report / locate, and a close-up look from just above the cup before releasing).
+# xy_mm: a position recorded with tools/pose_arm.py ('cup brown cup' -> poses.yaml cups:) is only a
+# fallback now (used until the camera has seen the cup). Values set here win over poses.yaml.
 containers:
   brown cup:
     aliases: [cardboard holder, cardboard cup, brown holder, holder]
     description: a brown cardboard cup / holder
-    xy_mm: null                      # from poses.yaml cups: (pose_arm.py 'cup brown cup')
-    rim_height_mm: null              # idem (rim above the table)
-    inner_diameter_mm: null          # TODO (Q3); the "does it fit" check is skipped while null
-    outer_diameter_mm: null          # TODO (Q3); obstacle footprint, 80 mm assumed while null
+    xy_mm: null                      # fallback only (poses.yaml cups:); the camera finds the cup
+    rim_height_mm: 50                # measured Dec 8 (poses.yaml still has the old 77.6 recording)
+    inner_diameter_mm: null          # TODO; the "does it fit" check is skipped while null
+    outer_diameter_mm: 80            # Dec 8; obstacle footprint
     release_clear_mm: 20             # object bottom this far above the rim when released
-    verify_pose: verify_brown_cup
+    verify_pose: verify_brown_cup    # fallback for verify_in() if the view from above cannot be planned
   red cup:
     aliases: [red holder, red paper cup]
     description: a red paper cup with a white scalloped rim
     xy_mm: null
-    rim_height_mm: null
+    rim_height_mm: 50                # measured Dec 8 (poses.yaml still has the old 79.3 recording)
     inner_diameter_mm: null
-    outer_diameter_mm: null
+    outer_diameter_mm: null          # TODO: confirm (Dec 8 answer read "5"); 80 mm assumed while null
     release_clear_mm: 20
     verify_pose: verify_red_cup
-cup_check_max_offset_mm: 30          # place_in refuses if Claude last saw the cup further than this from xy_mm
+
+cups:
+  max_sighting_age_s: 600            # place_in() searches again for a cup not seen for this long
+  closeup: true                      # before releasing, look at the cup again from just above it and re-aim
+  max_correction_mm: 40              # the close-up may move the aim this far; more = refuse and hold (look again)
 
 # Where each object goes (destination_for()).
 routing:

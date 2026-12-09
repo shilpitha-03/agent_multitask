@@ -1,0 +1,31 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.0, 25.8, 39.0] mm
+[locate] yellow cube at (164, 91) mm, yaw 18.4, check mask ok
+[1/2] Rise 40 mm straight up from the look pose
+[2/2] Move above the object, open gripper to 100 (TCP [146.  85.  72.] mm, tilt 0 deg)
+[1/4] Move above the object, open gripper to 100 (TCP [149.  94.  72.] mm, tilt 0 deg)
+[2/4] Descend beside the object (TCP [149.  94.  12.] mm)
+   at the grasp pose: TCP commanded (149.0, 94.0, 12.5) mm, measured (148.9, 92.6, 12.7) mm -> error (-0.1, -1.4, +0.2) mm  [servo tracking]; gripper tilt 0.4 deg from vertical
+      joints cmd [-39.1  92.8 -46.8  62.4 -16.7] meas [-38.7  92.8 -46.9  62.8 -16.2] (diff [ 0.4 -0.  -0.1  0.5  0.5])
+[3/4] Close gripper to 2
+   jaw after closing: 9.0 (commanded 2; missed if < 3.0)
+[4/4] Lift (TCP [149.  94.  72.] mm)
+   jaw after the lift: 9.0
+[pick] picked the yellow cube at (166, 100) mm, jaw 9.0, close-up correction 9.7 mm
+picked
+   the brown cup: (217, -83) mm, seen by scene 79 s ago
+[1/1] Carry the object above the brown cup (TCP [205. -87.  98.] mm, tilt 5 deg)
+   above the cup: TCP commanded (204.9, -87.7, 97.5) mm, measured (203.2, -83.8, 91.6) mm -> error (-1.7, +3.9, -5.9) mm  [servo tracking]; gripper tilt 3.4 deg from vertical
+      joints cmd [ 26.5 100.1 -91.5  94.9  49.1] meas [ 25.6 100.2 -89.2  94.   48.6] (diff [-0.8  0.1  2.3 -0.9 -0.5])
+   close-up look: the brown cup is at (223, -96) mm, 15 mm from the earlier estimate
+   correcting the aim for the sag (-2, +4, -6) mm and the close-up (15 mm)
+[1/4] Re-aim: 15 mm (close-up), 7 mm of sag
+[2/4] Lower to 20 mm above the rim (TCP [ 213. -105.   88.] mm)
+[3/4] Open gripper to 40 (release)
+[4/4] Straight up
+[place_in] released the yellow cube over the brown cup
+placed
+[1/2] Move above the brown cup to look into it
+[2/2] Lower to the viewing height
+[verify_in] yellow cube in brown cup: True (A yellow cube sits inside the cup's opening, below the rim, next to an orange cube.)
+{'inside': True, 'confidence': 0.97, 'notes': "A yellow cube sits inside the cup's opening, below the rim, next to an orange cube.", 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_211021_pack_everything_into_brown_cup__beware_o/skills/104_verify_yellow_cube_in_brown_cup.png'}

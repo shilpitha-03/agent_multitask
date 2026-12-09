@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.65,
+    "input_tokens": 4,
+    "output_tokens": 31,
+    "cache_read_tokens": 3212,
+    "cache_write_tokens": 312,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The arm is at the saved home_look pose (home position); no objects were moved.",
+      "type": "text"
+    }
+  ]
+}

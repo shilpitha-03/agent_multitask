@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.38,
+    "input_tokens": 4,
+    "output_tokens": 125,
+    "cache_read_tokens": 4376,
+    "cache_write_tokens": 845,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The pick missed, so the sharpener probably moved or was mislocated; I'll look again from home_look, and fall back to search if needed, before retrying the pick.\n\n```python\nlook(\"home_look\")\nr = locate(\"pencil sharpener\")\nprint(r)\nif not (r[\"found\"] and r[\"check\"][\"ok\"]):\n    r = search(\"pencil sharpener\")\n    print(r)\n```",
+      "type": "text"
+    }
+  ]
+}

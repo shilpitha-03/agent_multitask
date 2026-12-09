@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.99,
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_read_tokens": 3196,
+    "cache_write_tokens": 550,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "REGENERATE\n```python\nlook(\"home_look\")\nr = pick(\"yellow cube\")\nprint(r)\nif r == \"picked\":\n    p = place_in(destination_for(\"yellow cube\"))\n    print(p)\n    if p == \"placed\":\n        print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

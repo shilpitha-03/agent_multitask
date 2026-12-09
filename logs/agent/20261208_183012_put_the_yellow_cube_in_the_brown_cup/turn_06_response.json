@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 3.13,
+    "input_tokens": 4,
+    "output_tokens": 372,
+    "cache_read_tokens": 5447,
+    "cache_write_tokens": 573,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSjgoKEAgUGAI4AUIIdGhpbmtpbmcSDPuTe32mjoSnPUEh1RoMEo3gOJ0nExf1fAx2IjCggmY40rVRn8AtLMj0oD1VAxQK2s1oPLZu5EV1KJncyvAFsEHAIh+d+5erMWmcCTsqqwmiJuYxcnQG7hRzhpx1+viJrNrPZGCUFLYbmBDxW10M16xV4E7tt/SIJ9rpKRTWz8P9RIuw8JLaJVVPTIwOhCdxTM6u67sSKz/KUZCrxImOJcRonuOg8PV2Gw/tZB/AcqgGR8xGw06luwHYrVcQCKTDYnGd2PXzIXq3cmn3BpzmsQKku0nxacA9os37Q/98txLgT5KQqSGX+DWLknvzueypHoVhVD1Wtle/+gc8z+3jUqpbqEPLuDRl//4e495vW7BRc3bzXpZj3Am3Cu0hlm5oZk1ycy8PHwisw8tx36In3SSv23ZSO1MjnyiSVk5gPo+VQkGQs9FdVfrN3/bzZT+tr8mc+dBOmNiu7YvVnHpHWIawugG8oVe6LtTPo98/y5FpfOe3cT4G/vhoOX4W+QBRsBqfBUy3E+yMEFdh+pnkhySq5kCmrsV0R6asi0hJFEJD1gObPNv7K9ftxk/G2N+S8btcgIEVmwu636T8MbbnFAIf6vHSBSScWvdvvoLpTEd/fIINwmGC1m94MBvuDXsxV15BGqeQvIZJl3/Yp/YVEjpIFZUVVjl6o0VkfJ1DDuJoSEQnzBcfAT7QKj3vqTRoU4ZtpUmQTy16aP/sptToB3ky4tvTxVen3ZZxtKAh8HJn7rOJCF2zqwHkiB8ef85NSbPg6XHhwZf6BN4/Gr1A9F0afOXUPA2rfYx4UmL2CXesxiwnixN7eOJrLQWPuDUIB1fQLNV05/6ZYMO41p4pRElG88dBau7LLHp6QeG+ycfibkXBxr588J9xQT9Q731bCKrbGq6A5tppHHXYP3L8oFE7LTTysGHEhuGSTICHnPwnvWfnZ8KW4dZdWmVPHQK0SJsrrj0XcKYVh/QZfF61ra+ePtf1Bi4LFttxoPE5bOwXg697u9NMFP9O1iOI65b6yR/J5vdUNH+VNq/+2SYThI+JNbI6RjXM9b8mQnQQf/nP+jEn7jYuHwrAqTOWoVqFHNxiMsMcJQT4tX3SNcuEcmkcnMb/KvoBkfNKDjwvsUXGuEp/6tIdMfeHddNRCP2pNLBIES+B+udTPnD79ycVObfoCTjO8ac2+VLPoLt9+tDUwf3RxC3dGJ7smEMWLS3s/enxTAyH0dLUr6awFbxOfeHUcVtdu+0zxU3r6xm2jPRp92gjbd00xa9xBuZ8vtWrh5d1vhBf0yqq0R03RaRd6gLg7xMkoi/1gjNuBe2zXmkCIInA8ZQ/hULzaHibbrp9h0xTMVQSn1VOiIQMkHiWqu1yzh9HC99dIKaDy7ApIZmnNLSDceM4+jPnOATPh5MFS8GATdhi7H733ErOiSj9m/t5ww+GBH5hnoNhSaDfeLFLczcWjYD+Qur+xZXlNEL9jbRJcOFLRK08V0nQ041A9yTI1YzTmEcCDyUAmjvgFzroL5xz71Dr4CkJ8+TULrUpTWvC4FD/D6tGL1Bran5N1M9I/3eq3RPXgmyWNRBnwkp38PNd+eF5B8p86V3qqJ8nRZrbthj+K7S1Q0lDQ6UlGrJdSo92GzNyTlmtfT20ZiLBpQROHiwqK27XMHYl5WZ03pomEUmyNyWQgBT4QYyMUNkWqip0qHWb9qvQGAE=",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "\n<invoke name=\"none\">\n</invoke>\n```python\nprint(look(\"verify_brown_cup\"))\nc = locate(\"brown cup\")\nprint(c)\nif c[\"found\"] and c[\"check\"][\"ok\"]:\n    print(place_in(\"brown cup\"))\n```\n\nSorry \u2014 correct format:\n\nREGENERATE\n```python\nprint(look(\"verify_brown_cup\"))\nc = locate(\"brown cup\")\nprint(c)\nif c[\"found\"] and c[\"check\"][\"ok\"]:\n    print(place_in(\"brown cup\"))\n```",
+      "type": "text"
+    }
+  ]
+}

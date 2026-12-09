@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.44,
+    "input_tokens": 4,
+    "output_tokens": 64,
+    "cache_read_tokens": 3796,
+    "cache_write_tokens": 53,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The operator named the brown cup for the sharpener, so I'll survey the scene first and then pick it up with into=\"brown cup\".\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

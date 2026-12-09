@@ -1,0 +1,4 @@
+[1/2] Move above the brown cup to look into it
+[2/2] Lower to the viewing height
+[verify_in] yellow cube in brown cup: True (The yellow cube sits inside the cup's opening next to an orange cube, with the gripper finger near its edge.)
+{'inside': True, 'confidence': 0.93, 'notes': "The yellow cube sits inside the cup's opening next to an orange cube, with the gripper finger near its edge.", 'image': '/home/vishal/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_210407_pack_the_cubes_into_the_brown_cup_and_th/skills/072_verify_yellow_cube_in_brown_cup.png'}

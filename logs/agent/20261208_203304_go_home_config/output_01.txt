@@ -1,0 +1,3 @@
+[1/1] Move to the home_look pose
+[look] at home_look, gripper point [185.2, 25.9, 39.1] mm
+{'pose': 'home_look', 'joints_deg': [-9.36, 0.84, -0.53, 63.34, -3.65], 'tcp_mm': [185.2, 25.9, 39.1]}

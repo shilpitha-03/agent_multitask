@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.88,
+    "input_tokens": 4,
+    "output_tokens": 65,
+    "cache_read_tokens": 6322,
+    "cache_write_tokens": 365,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The cube is confirmed inside the red cup, so I'll do the final scene check and then return the arm to rest.\n\n```python\nr = scene_report(move=True)\nprint(r)\ngo_rest()\n```",
+      "type": "text"
+    }
+  ]
+}

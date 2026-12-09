@@ -1,0 +1,2 @@
+
+ERROR: SkillError: no safe path to the scene pose: no safe path: passes 57 mm above the table (< 60); direct move passes -20 mm over the brown cup rim (< 20) (your code, line 1: )
