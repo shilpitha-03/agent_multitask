@@ -1,0 +1,2 @@
+{"skill": "plan", "steps": [{"desc": "Move to the rest pose", "kind": "move", "n": 6, "q_end": [0.7, 0.4, 0.0, 63.8, -1.5, 4.2]}], "t": 1796788760.49}
+{"skill": "look", "pose": "rest", "tcp_mm": [184.7, -1.7, 36.7], "t": 1796788770.27}

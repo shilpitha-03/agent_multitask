@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.13,
+    "input_tokens": 4,
+    "output_tokens": 120,
+    "cache_read_tokens": 5112,
+    "cache_write_tokens": 1182,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube is held and the brown cup was found at (334, 91) mm from search_left, so I'll place the cube there and verify. If place_in refuses, I'll keep holding the cube and report it.\n\n```python\nr = place_in(\"brown cup\")\nprint(r)\nif r == \"placed\":\n    v = verify_in(\"brown cup\", \"red cube\")\n    print(v)\n```",
+      "type": "text"
+    }
+  ]
+}

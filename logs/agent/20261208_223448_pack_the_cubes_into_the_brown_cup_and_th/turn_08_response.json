@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 1.86,
+    "input_tokens": 4,
+    "output_tokens": 177,
+    "cache_read_tokens": 10765,
+    "cache_write_tokens": 882,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQSzQkKEAgUGAI4AUIIdGhpbmtpbmcSDMHggLMs92yqJq0J2xoM6qRWmeNsQLGJvDXKIjCwtfDbOri3ieMBM75xoeX2+Z+cUKwb2gYZXawQCBl+lP4rf8nydbXKEqSAnpQLX/4q6ghUOfNN1XtAqqJOZI8D2mJmnwmThVzxWsY0KIvpmofvcmVqpwRyvHzQISbZSJtu3Ij5kFkEfn9csLdQ06aAzlh3aJowBY5LxDnlWMb3AIoQLuJcVenegWfNi9UzWB+2skRi2xip6Qy+G+vFcVf8nKUDPFG1t12AYpte5V9dtqp7CjI6Ocx+uUYuuQuWXAQemCL/7taSVksPCNgHU+9tRLb5IaWe8aUAu2xK0BbBhme1dRWAPVf0Up6yvGZYxCk4waiKw4yrFyV57Lh+GMfZwRPxk245PY9a9CgOwz7V+ZI4keGl4rK0HPYpnozRk/dwYQXE4M6qy5ETll6weirIhseZnKEQHuHVD46WFpQtdYs3JMHQajucCwLe3mGpPokdr5/jh+cHNewr84AnbRDl3r42j80+GqBMeMF/hR4UrNR7JwA3LgQRnw+8jDJCnE/XLqfH6O7cjP3u9Pg/bkFLaNryHYWuosZhqwLt1wlU1mkzlRpp5CDzP85QHyKXmv/nuVU6L/QmG3TFG+Hzy7nJre5hAlLwDD43xJdzQgxZiydD2Dtv6Ppste+K4yDhsEEPHgp2697eudZ7R+YQOrHyf7vdTM/ExUxpNuL42iFeXetuoBb4LM0Q+7ka+JLimcBW4FAH06Srxp48dN7SzV8TpnF/IiQmcld745lXMMbB4RYK2FtSX6Xc43OsUdUjpO88knRjVIx7HIKmpsf3o3hHAfMC0tWmoQiiFcyBAoi5sCLUi/+RnK1/OD0VcMJ0DEN/2Jh5DPEbMKhyVuAJ7xj3dizQ/y6vgEJCXYoDvPCh0QknC806psCVz2L2zLCq3blDS1FnXNiFAOOsjwLlSIEp1398091rzhIo4OF/rBVlSKELGjMEMJMmRoRl6LF3ATmKkpgUedU5um3Z02D3Tq4Ud3Sq+oBmWz+Gdd3L/2dGatdDNNHwqhv1lbbcAE3yfRA2O2SsBu/QXauNLkJ/OVJ4n6FkR8p0B9D8QXtC0eBM2m6d8/RAMqiukijmMs7b1XkoLMwTXMXCIQCrR5fMFWNfwSjhRddXb87POyHkBFE7jGpVjSYeqtlPOoJVO1WUwX3GBRqBZtJekISYng7HlruKpt/VKPLtmkwTavb8XLbMpFyfZlgrnEvRVnqdiwaWnEUryEoX+W0AMZUHnklzc91WfXeAP9IDj9+muOmoISAnudATt553Dft6qTooIMakYRyULcrFj9aUyNhGEVVxzCu9Cr3ww763wtNIkwyf2Bkr56CU/M6+AWFrmkNM0KpBqHzkP87Kl9bocr/C1Dlp60sfElOJN2I5u+NVxzBi4GmrqsxLk/mzicUV6Ur8wrINiSD4QabdKb1u3i5EHj87yciWouhyruKjhZC1bNklyBD/RjkUGSs+xlLELJNApmR97h+0zphf3OMGlqHs46i2cAO9N3axqnnfCwCnHpHitrWZawGlXIy1ZftYvY8jr1kPJvnEdT3udwnmLZvy172t/4pPpjNOQFMIcupy4jdZtBgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "```python\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

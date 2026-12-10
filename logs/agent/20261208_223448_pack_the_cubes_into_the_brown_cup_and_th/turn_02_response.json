@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.18,
+    "input_tokens": 4,
+    "output_tokens": 111,
+    "cache_read_tokens": 4543,
+    "cache_write_tokens": 585,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Everything is visible, so I'll pick the red cube first and put it in the brown cup, then verify it.\n\n```python\nr = pick(\"red cube\")\nprint(r)\nif r == \"picked\":\n    p = place_in(\"brown cup\")\n    print(p)\n    if p == \"placed\":\n        print(verify_in(\"brown cup\", \"red cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

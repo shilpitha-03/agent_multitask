@@ -94,6 +94,17 @@ class Session:
         self.cups_cfg = SimpleNamespace(max_age_s=float(c.get("max_sighting_age_s", 600)),
                                         closeup=bool(c.get("closeup", True)),
                                         max_correction_mm=float(c.get("max_correction_mm", 40)))
+        # config behaviour: switches (docs/BEHAVIOUR_SWITCHES.md). Missing = off = the behaviour before.
+        b = cfg.get("behaviour") or {}
+        self.beh = SimpleNamespace(
+            pick_ik_seeds=bool(b.get("pick_ik_seeds", False)),
+            pick_from_sighting=bool(b.get("pick_from_sighting", False)),
+            sighting_max_age_s=float(b.get("sighting_max_age_s", 300)),
+            prefer_small_wrist_turn=bool(b.get("prefer_small_wrist_turn", False)),
+            jaw_clearance_check=bool(b.get("jaw_clearance_check", False)),
+            narrow_open_when_tight=bool(b.get("narrow_open_when_tight", False)),
+            narrow_extra_mm=float(b.get("narrow_extra_mm", 20)))
+        self.objects_seen = {}               # name -> {"xyz", "yaw", "t", "how"}: objects last seen on the table
         self.table_z_mm = float(cfg["workspace"]["table_z_mm"])
         self.rotation = cfg["camera"]["rotation_for_claude"]
 
@@ -220,6 +231,15 @@ class Session:
         if rec is not None:
             return [float(v) for v in rec[:2]], "recorded", None
         return None, None, None
+
+    def object_sighting(self, name):
+        """(sighting dict, age_s) of an object last seen on the table, if younger than
+        behaviour.sighting_max_age_s; else (None, None)."""
+        sg = self.objects_seen.get(name)
+        if sg is None:
+            return None, None
+        age = time.time() - sg["t"]
+        return (sg, age) if age <= self.beh.sighting_max_age_s else (None, None)
 
     def obstacles(self):
         """Cups as (name, xy m, radius m, rim z m) for the safe-path check, at their best-known position."""

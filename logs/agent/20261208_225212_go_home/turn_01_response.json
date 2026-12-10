@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.18,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4521,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The operator asked to go home, which I take to mean the rest pose, so I will fold the arm to rest. No objects need moving.\n\n```python\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

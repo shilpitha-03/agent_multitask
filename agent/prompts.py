@@ -13,8 +13,10 @@ from skills import api
 RESPONSE_RULES = """\
 ## How to answer
 Every reply is exactly ONE of:
-1. One short sentence saying what the block will do and why (the operator reads it before approving
-   the block), then one ```python code block. The block runs on the real robot, and you get back
+1. One or two short sentences saying what the block will do and WHY (the operator reads them before
+   approving the block): why this pose or skill, why now, and what you will do if it fails. Example:
+   "Going to search_left because the sharpener was last seen on the left and pick() failed to plan from
+   home_look; if it fails here too I will skip it." Then one ```python code block. The block runs on the real robot, and you get back
    everything it printed, the value of any error, and the robot state. Write short blocks
    (one or two objects at a time), so you can react to what happened.
 2. FINISH: <one sentence saying what was done and what was not>. Use it when the task is complete,
@@ -33,16 +35,13 @@ Nothing else. Do not put code in a FINISH reply.
   budget; the remaining budget is shown after each block. Do not repeat a look you do not need.
 """
 
-TASK_RULES = """\
+_TASK_RULES = """\
 ## How to do tasks
 - Start a task with scene_report(move=True) to see what is where. Before FINISH, do a final
   scene_report(move=True) to confirm the end state, then go_rest() so the arm ends at its rest pose.
 - If the instruction gives an order ("first the red cube, then the sharpener, ..."), do the objects in
   exactly that order. If it names several tasks, do them one after another in the order given.
-- To move an object: make sure the arm is not holding something else, look("home_look") (or search())
-  so the camera sees the object, pick(name) (pick(name, into=cup) if the operator named another cup),
-  then place_in(destination_for(name)) or that cup, then verify_in(container, name).
-- The cups are not fixed: they can stand anywhere on the table. scene_report(move=True) at the start
+{MOVE_RULE}- The cups are not fixed: they can stand anywhere on the table. scene_report(move=True) at the start
   records where they are; place_in() finds a cup again by itself if needed. If the operator says a cup
   was moved, run scene_report(move=True) again before placing into it.
 - "refused: cannot reach the <cup> ..." (from pick() or place_in()) means the arm cannot reach that cup
@@ -53,12 +52,58 @@ TASK_RULES = """\
 - "Clear the table" / "put everything away": every object that is on the table goes into its
   destination cup, verifying after each. Up to 2 retries per object; if it still fails, skip it,
   continue with the others, and say so in FINISH.
-- After "missed": the object probably moved slightly; look again (look("home_look") or search())
-  before picking again. After "refused: ...": the view was poor; try another pose (search()).
-- If pick() says "already holding X", place X first (into its destination).
+{MISSED_RULE}- If pick() says "already holding X", place X first (into its destination).
 - If you are holding an object and something else fails, put it into its destination cup before giving up.
 - Never pick a cup. Objects already inside a cup stay there.
+- "refused: blocked: ... would hit the <X> (object)": if X also has to go, do X first, then this object
+  again. "... (cup)": skip this object and pass the message's advice (how far to move it) on in FINISH.
+  Never try to force a blocked grasp.
+
+## Explaining what happened
+- After a failure, your next sentence names the stage that failed and the reason in the skill's
+  message, in plain words. Stages: look (moving to a pose), locate/search (finding the object),
+  pick plan (no reachable grasp), close-up (second look), grasp (missed / slipped), carry (moving to the
+  cup), place (release over the cup), verify (camera check), cup reach (cup out of reach).
+  Example: "The pick plan failed (no reachable grasp from this arm pose), not the view: the
+  sharpener was seen clearly. I will try planning from search_left."
+- In FINISH, for each object not done: the stage that failed, the reason, and what the operator can
+  change (e.g. "move the sharpener 3 cm away from the brown cup").
 """
+
+
+# behaviour.pick_from_sighting (config.yaml): pick() goes straight to a close-up above an object seen
+# recently, so a look("home_look") before every pick is a wasted trip. Off: the rules as before.
+_MOVE_SIGHTING = """\
+- To move an object: make sure the arm is not holding something else, then pick(name) directly
+  (pick(name, into=cup) if the operator named another cup): it goes straight to a close-up above the
+  object using where scene_report() / locate() last saw it, and searches by itself if it was not seen
+  recently. Do NOT look("home_look") before a pick: that is a wasted trip down and up again. Then
+  place_in(destination_for(name)) or that cup, then verify_in(container, name). Doing pick + place +
+  verify in one block is fine.
+"""
+_MOVE_LOOK = """\
+- To move an object: make sure the arm is not holding something else, look("home_look") (or search())
+  so the camera sees the object, pick(name) (pick(name, into=cup) if the operator named another cup),
+  then place_in(destination_for(name)) or that cup, then verify_in(container, name).
+"""
+_MISSED_SIGHTING = """\
+- After "missed": the object probably moved slightly; just pick(name) again (it re-looks from close up).
+  If it misses twice, search(name) first. After "refused: close-up look failed": search(name).
+"""
+_MISSED_LOOK = """\
+- After "missed": the object probably moved slightly; look again (look("home_look") or search())
+  before picking again. After "refused: ...": the view was poor; try another pose (search()).
+"""
+
+
+def task_rules(cfg: dict) -> str:
+    on = bool((cfg.get("behaviour") or {}).get("pick_from_sighting", False))
+    return _TASK_RULES.replace("{MOVE_RULE}", _MOVE_SIGHTING if on else _MOVE_LOOK).replace(
+        "{MISSED_RULE}", _MISSED_SIGHTING if on else _MISSED_LOOK)
+
+
+# the rules with the switches on (what tests and docs read)
+TASK_RULES = task_rules({"behaviour": {"pick_from_sighting": True}})
 
 
 def api_docs() -> str:
@@ -101,7 +146,7 @@ Saved camera poses for look(): {pose_names}.
 Coordinates: robot base frame, millimetres, x forward, y to the robot's left, z up; the table is z = 0.
 
 {RESPONSE_RULES}
-{TASK_RULES}
+{task_rules(cfg)}
 ## Skill functions
 {api_docs()}{dry}
 """

@@ -64,8 +64,51 @@ def back_to_look(rise, q_obs6, grip):
     return [np.r_[rise[-1], grip]] + [np.r_[q, grip] for q in rise[-2::-1]] + [np.asarray(q_obs6, float)]
 
 
+def gap_for_open(gap_table, open_value):
+    """Jaw gap (mm) for a gripper open value, linear in the config table {open: gap_mm}."""
+    ks, vs = zip(*sorted((float(k), float(v)) for k, v in gap_table.items()))
+    return float(np.interp(open_value, ks, vs, left=vs[0] * open_value / ks[0], right=vs[-1]))
+
+
+def open_for_gap(gap_table, gap_mm):
+    """Smallest gripper open value giving at least gap_mm (inverse of gap_for_open)."""
+    ks, vs = zip(*sorted((float(k), float(v)) for k, v in gap_table.items()))
+    if gap_mm <= vs[0]:
+        return ks[0] * gap_mm / vs[0]
+    return float(np.interp(gap_mm, vs, ks))
+
+
+def jaw_blockers(jaw_dir_xy, c_xy, half, clear, gap, jaw, obstacles):
+    """What the open jaws would hit, seen from above, for one gripper angle (all lengths in m).
+
+    jaw_dir_xy: unit direction from the fixed jaw to the moving jaw. The fixed jaw's inner face is
+    half + clear from the object centre (on the -jaw_dir side), the moving jaw's inner face `gap` beyond
+    it. The footprint is the rectangle from the back of the fixed jaw to the back of the moving jaw, as
+    wide as a finger; everything in it (other than the target) is hit or ends up between the jaws.
+    jaw: {"fixed_thickness", "moving_thickness", "finger_width", "margin"} (m).
+    obstacles: [(name, kind, xy, radius)] circles (cups, other objects).
+    Returns [(name, kind, shortfall_m)] for every obstacle closer than its radius + margin."""
+    u = np.asarray(jaw_dir_xy, float)[:2]
+    u = u / np.linalg.norm(u)
+    v = np.array([-u[1], u[0]])
+    s0 = -(half + clear) - jaw["fixed_thickness"]
+    s1 = -(half + clear) + gap + jaw["moving_thickness"]
+    w = jaw["finger_width"] / 2.0
+    hits = []
+    for name, kind, xy, r in obstacles:
+        d = np.asarray(xy, float)[:2] - np.asarray(c_xy, float)[:2]
+        a, b = float(d @ u), float(d @ v)
+        dx = max(s0 - a, 0.0, a - s1)
+        dy = max(abs(b) - w, 0.0)
+        dist = float(np.hypot(dx, dy))                 # 0 = the obstacle's centre is inside the footprint
+        need = r + jaw["margin"]
+        if dist < need:
+            hits.append((name, kind, need - dist))
+    return hits
+
+
 def plan_pick(PP, planner, kin, pa, q_obs6, cube_xy, cube_yaw, rise_mm, rise=None, half_mm=None, grasp_z_mm=None,
-              yaw_period=np.pi / 2):
+              yaw_period=np.pi / 2, seeds=(), jaw_check=None, prefer_small_turn=False):
     """Steps [(desc, [q6 waypoints], kind)] for: rise, approach, descend, close, lift.
     Mirrors the pick half of pick_place.Planner.plan (same grasp geometry and checks).
     cube_xy: object centre (m, base frame). cube_yaw (rad): direction the jaws close along
@@ -73,7 +116,14 @@ def plan_pick(PP, planner, kin, pa, q_obs6, cube_xy, cube_yaw, rise_mm, rise=Non
     half_mm: half the object's width along the jaw axis (default cube_size / 2).
     grasp_z_mm: grasp height above the table (default: cube_top - half, i.e. the cube centre).
     rise: the look pose's rise path, when re-planning from the current (pre-grasp) pose after the
-    close-up look; then q_obs6 is the current pose and no rise step is added."""
+    close-up look; then q_obs6 is the current pose and no rise step is added.
+    seeds: extra IK seed poses (5 joints, deg), tried only if the plan fails from the default seed
+    (behaviour pick_ik_seeds). info["seed_index"] says which one worked (0 = default); for >0 the
+    approach move is a different arm configuration, so the caller must plan a safe path to it.
+    jaw_check: callable(jaw_dir_xy) -> list of blockers ([] = clear); gripper angles whose open jaws
+    would hit something are not used (behaviour jaw_clearance_check). If every angle is blocked, the
+    problem starts with "jaws blocked" and info["blocked"] = {angle_deg: blockers}.
+    prefer_small_turn: among the seeds' solutions, the least tilt, then the least wrist roll change."""
     half = (pa.cube_size_mm / 2 if half_mm is None else half_mm) / 1000.0
     clear, d_fixed = pa.jaw_clearance_mm / 1000.0, pa.fixed_jaw_offset_mm / 1000.0
     g_open, g_closed = pa.gripper_open, pa.gripper_closed
@@ -101,9 +151,33 @@ def plan_pick(PP, planner, kin, pa, q_obs6, cube_xy, cube_yaw, rise_mm, rise=Non
 
     n_yaw = max(1, int(round(2 * np.pi / yaw_period)))
     yaws = [cube_yaw + k * yaw_period for k in range(n_yaw)]
-    qs, R, pts, tilt, pr = planner.segment(seed, c[:2], pick_points, yaws)
-    if pr:
-        return steps, [f"pick: {x}" for x in pr], {}
+    if jaw_check is not None:
+        az0 = planner.tilt_azimuth(seed, np.r_[c[:2], planner.table_z + 0.05])
+        clear_yaws, blocked = [], {}
+        for y in yaws:
+            hits = jaw_check(planner.jaw_h(PP.R_grasp(y, 0.0, az0)))
+            if hits:
+                blocked[int(round(np.degrees(y))) % 360] = hits
+            else:
+                clear_yaws.append(y)
+        if not clear_yaws:
+            return steps, ["jaws blocked at every gripper angle"], {"blocked": blocked}
+        yaws = clear_yaws
+    seed_list = [np.asarray(seed, float)] + [np.asarray(q, float)[:5] for q in seeds]
+    best, first_pr = None, None
+    for i, sd in enumerate(seed_list):
+        qs, R, pts, tilt, pr = planner.segment(sd, c[:2], pick_points, yaws)
+        if pr:
+            first_pr = first_pr or pr
+            continue
+        key = (tilt, abs(float(qs[0][4]) - float(seed_list[0][4])) if prefer_small_turn else i)
+        if best is None or key < best[0]:
+            best = (key, qs, R, pts, tilt, i)
+        if i == 0 or not prefer_small_turn:
+            break
+    if best is None:
+        return steps, [f"pick: {x}" for x in first_pr], {}
+    _, qs, R, pts, tilt, seed_index = best
     grasp, pre, lift = pts
     steps.append((f"Move above the object, open gripper to {g_open:.0f} (TCP {np.round(pre * 1000)} mm, tilt {tilt} deg)",
                   [np.r_[qs[1], g_open]], "approach"))
@@ -122,7 +196,8 @@ def plan_pick(PP, planner, kin, pa, q_obs6, cube_xy, cube_yaw, rise_mm, rise=Non
             "rise": [q.tolist() for q in rise], "down": [q.tolist() for q in down], "up": [q.tolist() for q in upq],
             "pre_q": qs[1].tolist(), "g_open": g_open, "g_closed": g_closed,
             "grasp_above_table_mm": round((z_grasp - planner.table_z) * 1000, 1),
-            "yaw_deg": float(np.degrees(np.arctan2(R[1, 0], R[0, 0])))}
+            "yaw_deg": float(np.degrees(np.arctan2(R[1, 0], R[0, 0]))), "seed_index": seed_index,
+            "jaw_dir_xy": planner.jaw_h(R)[:2].tolist()}
     return steps, [], info
 
 
@@ -271,7 +346,8 @@ def safe_joint_path(planner, kin, q_from5, q_to5, travel_clear_mm=60.0, obstacle
 
 
 # ------------------------------------------------------------------ place into a cup
-def plan_place_cup(planner, kin, pa, q_now6, cup, held, g_release, travel_clear_mm=60.0, obstacles=(), seeds=()):
+def plan_place_cup(planner, kin, pa, q_now6, cup, held, g_release, travel_clear_mm=60.0, obstacles=(), seeds=(),
+                   prefer_small_turn=False):
     """Release the held object above a cup's opening (PLAN.md §3).
 
     cup: {"name", "xy" (m), "rim_z" (m, absolute), "inner_r" (m or None), "release_clear" (m)}.
@@ -307,11 +383,23 @@ def plan_place_cup(planner, kin, pa, q_now6, cup, held, g_release, travel_clear_
     planner.args.max_tilt_deg = max(max_tilt, PLACE_MAX_TILT_DEG)   # a release tolerates more tilt than a grasp
     try:
         # extra IK seeds: e.g. the cup's verify pose, a configuration known to reach out there
-        for seed in [q_now] + [np.asarray(q, float)[:5] for q in seeds]:
+        # prefer_small_turn (behaviour prefer_small_wrist_turn): if the current pose fails as a seed, try
+        # every other seed and keep the least tilt, then the least wrist roll change from NOW (the first
+        # seed that works may roll the wrist ~150 deg to match a hand-recorded pose).
+        best = None
+        for i, seed in enumerate([q_now] + [np.asarray(q, float)[:5] for q in seeds]):
             qs, R, pts, tilt, pr = planner.segment(seed, t[:2], place_points,
                                                    [yaw_now + k * np.pi / 6 for k in range(12)])
-            if not pr:
+            if pr:
+                continue
+            key = (tilt, abs(float(qs[1][4]) - float(q_now[4])))
+            if best is None or key < best[0]:
+                best = (key, qs, R, pts, tilt)
+            if i == 0 or not prefer_small_turn:
                 break
+        if best is not None:
+            _, qs, R, pts, tilt = best
+            pr = []
     finally:
         planner.args.max_jaw_level_mm, planner.args.max_tilt_deg = level, max_tilt
     if pr:

@@ -1,0 +1,4 @@
+[locate] red cube at (309, 82) mm, yaw -10.2, check mask ok
+   (target: seen from the current view)
+[pick] refused: the red cube is 3 mm from the brown cup's centre: inside the cup (objects in a cup stay there)
+refused: the red cube is 3 mm from the brown cup's centre: inside the cup (objects in a cup stay there)

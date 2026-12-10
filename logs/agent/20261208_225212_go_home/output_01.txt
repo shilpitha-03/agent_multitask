@@ -1,0 +1,3 @@
+[1/1] Move to the rest pose
+[look] at rest, gripper point [184.8, 1.3, 37.0] mm
+{'pose': 'rest', 'joints_deg': [0.04, 1.27, -0.7, 64.4, -1.89], 'tcp_mm': [184.8, 1.3, 37.0]}

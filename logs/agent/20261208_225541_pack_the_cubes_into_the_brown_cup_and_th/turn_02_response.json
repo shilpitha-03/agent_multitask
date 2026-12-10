@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.05,
+    "input_tokens": 4,
+    "output_tokens": 86,
+    "cache_read_tokens": 4543,
+    "cache_write_tokens": 561,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The scene report did not find the brown cup or the yellow cube, and the red cube's location is unknown. So I'll search from the saved poses, starting with the brown cup, since the cubes have to go into it.\n\n```python\nr = search(\"brown cup\")\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

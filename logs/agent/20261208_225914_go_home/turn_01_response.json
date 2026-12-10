@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.0,
+    "input_tokens": 4,
+    "output_tokens": 60,
+    "cache_read_tokens": 4479,
+    "cache_write_tokens": 42,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Going to the rest pose because \"go home\" means folding the arm to its home position. The arm is not holding anything, so there is nothing to put away first.\n\n```python\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

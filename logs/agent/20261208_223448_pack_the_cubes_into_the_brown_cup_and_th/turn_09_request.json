@@ -1,0 +1,4 @@
+{
+  "role": "user",
+  "content": "Result of your code block:\n```\n[1/1] Move to the rest pose\n[look] at rest, gripper point [184.8, 1.5, 37.0] mm\n{'pose': 'rest', 'joints_deg': [-0.04, 1.27, -0.7, 64.4, -1.1], 'tcp_mm': [184.8, 1.5, 37.0]}\n```\nRobot state: not holding anything; vision calls used 14/25\nReply with one sentence + a code block, or FINISH: <summary>."
+}

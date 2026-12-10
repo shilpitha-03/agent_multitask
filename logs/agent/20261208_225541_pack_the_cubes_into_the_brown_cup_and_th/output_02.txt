@@ -1,0 +1,9 @@
+[locate] brown cup not found (The only cup-like object is yellow-green, not brown.)
+[1/1] Move to the scene pose
+[look] at scene, gripper point [195.5, 21.0, 177.2] mm
+[locate] brown cup not found (The only cup is yellow-green with a blue interior, not brown.)
+[1/1] Move to the search_left pose
+[look] at search_left, gripper point [166.6, 92.7, 176.1] mm
+[locate] brown cup at (312, 82) mm, yaw None, check none ok
+[search] found the brown cup from search_left
+{'found': True, 'name': 'brown cup', 'xyz_mm': [312.5, 82.2, 50.0], 'yaw_deg': None, 'confidence': 0.9, 'check': {'method': 'none', 'ok': True, 'diff_mm': None}, 'image': '/home/shilpitha/Documents/so101/final_demo/agent_multitask/logs/agent/20261208_225541_pack_the_cubes_into_the_brown_cup_and_th/skills/008_locate_brown_cup.png', 'reason': "The gripper fingers are at the right edge and slightly overlap the cup's rim.", 'pose': 'search_left', 'poses_tried': ['scene', 'search_left']}

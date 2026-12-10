@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.86,
+    "input_tokens": 4,
+    "output_tokens": 54,
+    "cache_read_tokens": 4521,
+    "cache_write_tokens": 231,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The arm moved to its rest pose (folded) and is not holding anything; no objects were moved and no scene check was done since the instruction was only to go home.",
+      "type": "text"
+    }
+  ]
+}

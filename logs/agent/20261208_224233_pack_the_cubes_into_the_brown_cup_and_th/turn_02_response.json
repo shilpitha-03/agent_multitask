@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.25,
+    "input_tokens": 4,
+    "output_tokens": 127,
+    "cache_read_tokens": 4543,
+    "cache_write_tokens": 569,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube is visible, but the yellow cube and the brown cup were not seen from the scene pose. I'll pick the red cube first and let pick() check whether the brown cup can be reached; if it can't be seen, I'll search for the cup before placing.\n\n```python\nr = pick(\"red cube\")\nprint(r)\nif r == \"picked\":\n    s = search(\"brown cup\")\n    print(s)\n```",
+      "type": "text"
+    }
+  ]
+}

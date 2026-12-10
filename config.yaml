@@ -58,6 +58,16 @@ gripper:
   open: 100.0                        # pick: fully open (your rule: always open all the way to pick)
   open_over_cup: 40.0                # release over a cup (wider)
   closed: 2.0                        # commanded close (the mechanical stop reads ~2.5)
+  # Jaw gap (mm, between the jaw inner faces) per open value, for the jaw clearance check (behaviour:
+  # jaw_clearance_check) and for choosing a narrower opening. Linear in between.
+  gap_mm: {25: 55, 40: 90, 100: 140} # 25 / 40 measured Dec 5. 100 NOT MEASURED: 140 is a cautious guess (too big
+                                     # = more narrow openings / refusals, never a missed collision). Measure it:
+                                     # tools/pose_arm.py, 'o 100', ruler between the jaw tips.
+  jaw:                               # jaw footprint seen from above (NOT MEASURED, conservative guesses: measure)
+    fixed_thickness_mm: 10           # fixed jaw, behind its inner face
+    moving_thickness_mm: 10          # moving jaw, behind its inner face
+    finger_width_mm: 22              # across the jaw (perpendicular to the closing direction)
+    margin_mm: 5                     # extra clearance kept to cups and other objects
 
 # Objects Claude may be asked about. top_height_mm = height of the TOP face above the table
 # (locate() intersects the camera ray with z = table_z + top_height).
@@ -137,6 +147,21 @@ motion:
   closeup: true                      # second look from above the object before grasping (fixed the 2 cm miss)
   max_correction_mm: 40
   max_disagree_mm: 10                # Claude vs colour mask (cubes)
+
+# Behaviours added Dec 9 (docs/BEHAVIOUR_SWITCHES.md). Each one can be switched off on its own:
+# false = exactly the behaviour before it was added.
+behaviour:
+  pick_ik_seeds: true                # pick plan fails from the current pose -> retry the IK from the saved poses'
+                                     # joints (fixed the sharpener "jaw tips 17 mm out of level" failures)
+  pick_from_sighting: true           # pick() goes straight to a close-up above an object seen recently by
+                                     # scene_report / locate, instead of a look("home_look") / search() first
+  sighting_max_age_s: 300            # a sighting older than this is not used (pick searches as before)
+  prefer_small_wrist_turn: true      # among IK solutions, take the least wrist roll; verify_in tries higher
+                                     # views from above before falling back to the fixed verify pose
+  jaw_clearance_check: true          # before a pick: the open jaws' footprint, at each gripper angle, must
+                                     # clear the cups and the other objects (replaces the fixed ~70 mm cup rule)
+  narrow_open_when_tight: true       # no angle clear fully open -> open just enough for the object
+  narrow_extra_mm: 20                # narrow opening = object width + 6 mm fixed-jaw clearance + 5 + this
 
 agent:
   model: claude-sonnet-5-5           # the code-writing model (--model to switch)

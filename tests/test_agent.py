@@ -312,4 +312,5 @@ def test_prompt_asks_for_intent_not_a_magic_word(make, tmp_path):
     client = FakeClient(["FINISH: nothing"])
     orch(s, client, ScriptedConsole([""]), tmp_path).run("x")
     system = client.requests[0]["system"][0]["text"]
-    assert "One short sentence saying what the block will do" in system and "REGENERATE" not in system
+    assert "saying what the block will do and WHY" in system and "REGENERATE" not in system
+    assert "## Explaining what happened" in system and "stage that failed" in system

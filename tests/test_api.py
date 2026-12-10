@@ -500,6 +500,15 @@ def test_pick_refuses_an_object_against_a_cup(make):
     s, true_xy = make()
     s.cups_seen["brown cup"] = ([true_xy[0] * 1000 + 35.0, true_xy[1] * 1000], time.time(), "scene")
     r = api.pick("yellow cube")
+    assert r.startswith("refused: the yellow cube is") and "inside the cup" in r     # 35 mm < 40 mm cup radius
+    assert s.held is None and s.arm.moves == []
+
+
+def test_pick_against_a_cup_legacy_rule_when_switched_off(make):
+    s, true_xy = make()
+    s.beh.jaw_clearance_check = False                     # the fixed ~70 mm rule, as before
+    s.cups_seen["brown cup"] = ([true_xy[0] * 1000 + 50.0, true_xy[1] * 1000], time.time(), "scene")
+    r = api.pick("yellow cube")
     assert r.startswith("refused: the yellow cube is") and "inside or against the cup" in r
     assert s.held is None and s.arm.moves == []
 

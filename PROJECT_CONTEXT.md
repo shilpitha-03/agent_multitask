@@ -5,6 +5,8 @@ the task, the hardware setup, how the code is organised, the decisions made and 
 rules, and where the work stands. Read it before changing anything.
 `README.md` has the commands. `PLAN.md` has the original milestone plan.
 `docs/FAILURE_AUDIT_AND_PROPOSED_FIXES.md` has the failure analysis and the changes proposed next.
+`docs/BEHAVIOUR_SWITCHES.md` describes the Dec 9 behaviours (IK starts, pick from sightings, smaller wrist turns, jaw
+clearance check, narrower opening). Each one can be switched off in `config.yaml` → `behaviour:`.
 
 ---
 

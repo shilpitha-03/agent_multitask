@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.93,
+    "input_tokens": 4,
+    "output_tokens": 59,
+    "cache_read_tokens": 4521,
+    "cache_write_tokens": 226,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The arm is at its rest pose (folded), which I took \"go home\" to mean; no objects were moved and no scene check was run, since the instruction was only to move the arm.",
+      "type": "text"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ Conventions (every skill):
 """
 from __future__ import annotations
 
+import copy
 import math
 import time
 
@@ -100,12 +101,79 @@ def _geometry(name, spec):
 # ------------------------------------------------------------------ motion helpers
 def _execute(steps, pa, row=None):
     s = _s()
+    # the planned end joints of every step, so a run can be replayed offline (e.g. a large wrist turn)
+    s.log({"skill": "plan", "steps": [{"desc": st[0], "kind": st[2], "n": len(st[1]),
+                                       "q_end": np.round(np.asarray(st[1][-1], float), 1).tolist()}
+                                      for st in steps if len(st[1])]})
     try:
         return motion.run_steps(s.arm, s.console, steps, s.motion.speed, pa, {} if row is None else row, s.kin,
                                 status=s.status, on_stop="raise")
     except motion.MotionStopped as e:
         s.locate_cache = None
         raise SkillStopped(f"stopped ({e.reason}); the arm is holding where it is") from None
+
+
+def _ik_seeds():
+    """behaviour pick_ik_seeds: the saved poses' joints, as extra IK starting points for a pick plan."""
+    s = _s()
+    if not s.beh.pick_ik_seeds:
+        return ()
+    poses = s.poses()
+    order = ["search_left", "search_right", "scene", "home_look"] + sorted(p for p in poses if p.startswith("verify_"))
+    return [poses[p]["joints_deg"] for p in order if p in poses]
+
+
+def _jaw_dims():
+    j = (_s().cfg.get("gripper") or {}).get("jaw") or {}
+    return {"fixed_thickness": float(j.get("fixed_thickness_mm", 10)) / 1000.0,
+            "moving_thickness": float(j.get("moving_thickness_mm", 10)) / 1000.0,
+            "finger_width": float(j.get("finger_width_mm", 22)) / 1000.0,
+            "margin": float(j.get("margin_mm", 5)) / 1000.0}
+
+
+def _gap_table():
+    return (_s().cfg.get("gripper") or {}).get("gap_mm") or {25: 55, 40: 90, 100: 140}
+
+
+def _jaw_obstacles(name):
+    """Circles the open jaws must clear when picking `name`: the cups (best-known position) and the
+    other objects last seen on the table (behaviour jaw_clearance_check). [(name, kind, xy m, r m)]"""
+    s = _s()
+    obs = []
+    for cname, spec in s.containers().items():
+        xy = s.cup_position(cname)[0]
+        if xy is not None:
+            obs.append((cname, "cup", np.asarray(xy, float) / 1000.0, float(spec.get("outer_diameter_mm") or 80.0) / 2000.0))
+    for oname, ospec in (s.cfg.get("objects") or {}).items():
+        sg, _ = s.object_sighting(oname)
+        if oname == name or sg is None:
+            continue
+        try:
+            r = _geometry(oname, ospec)["radius"] / 1000.0
+        except SkillError:
+            r = 0.02
+        obs.append((oname, "object", np.asarray(sg["xyz"][:2], float) / 1000.0, r))
+    return obs
+
+
+def _blocked_message(name, blocked, narrow_tried):
+    """'refused: blocked ...' text: what is in the way, and what Claude / the operator can do."""
+    kinds = {}
+    for hits in blocked.values():
+        for n, k, _ in hits:
+            kinds[n] = k
+    best = min(max(sf for _, _, sf in hits) for hits in blocked.values())     # smallest move clearing one angle
+    objs = [n for n, k in kinds.items() if k == "object"]
+    cups = [n for n, k in kinds.items() if k == "cup"]
+    msg = (f"blocked: at every gripper angle the open jaws would hit "
+           + ", ".join(f"the {n} ({kinds[n]})" for n in kinds)
+           + (" (also with a narrower opening)" if narrow_tried else "") + ". Nothing moved.")
+    if objs:
+        msg += f" If the {objs[0]} also has to go, pick it first, then try the {name} again."
+    if cups or not objs:
+        msg += (f" Otherwise ask the operator to move the {name} about {1000 * best + 5:.0f} mm away from the "
+                f"{(cups or objs)[0]}.")
+    return msg
 
 
 def _move_joints(q_to5, grip, label):
@@ -153,7 +221,7 @@ def _plan_place(planner, pa, cup, q_from6, held, g_release):
     spec = s.containers().get(cup["name"]) or {}
     seeds = [poses[p]["joints_deg"] for p in (spec.get("verify_pose"), "home_look") if p and p in poses]
     return motion.plan_place_cup(planner, s.kin, pa, q_from6, cup, held, g_release, s.motion.travel_clear_mm,
-                                 s.obstacles(), seeds)
+                                 s.obstacles(), seeds, prefer_small_turn=s.beh.prefer_small_wrist_turn)
 
 
 def _reach_mm(planner, xy_mm):
@@ -184,6 +252,10 @@ def _near_cup(xy_mm, radius_mm):
             continue
         r_cup = float(spec.get("outer_diameter_mm") or 80.0) / 2.0
         d = math.hypot(xy_mm[0] - c[0], xy_mm[1] - c[1])
+        if s.beh.jaw_clearance_check:               # "against the cup" is the jaw check's job (per gripper angle)
+            if d < r_cup:
+                return f"is {d:.0f} mm from the {name}'s centre: inside the cup (objects in a cup stay there)"
+            continue
         if d < r_cup + radius_mm + 10.0:
             return (f"is {d:.0f} mm from the {name}'s centre: inside or against the cup (the gripper would hit "
                     "the cup)")
@@ -380,6 +452,8 @@ def locate(query: str) -> dict:
         res, q6 = _locate_once(query, name, spec, s.table_z_mm + g["top"], g["period"], spec.get("check", "mask"),
                                "locate")
         s.locate_cache = {"name": name, "q6": q6, "t": time.time(), "result": res}
+        if res["found"] and res["check"]["ok"]:
+            s.objects_seen[name] = {"xyz": list(res["xyz_mm"]), "yaw": res["yaw_deg"], "t": time.time(), "how": "locate"}
     else:
         name, spec = _container(query)
         if spec.get("rim_height_mm") is None:
@@ -426,14 +500,19 @@ def search(query: str, poses: list | None = None) -> dict:
 def pick(query: str, into: str | None = None) -> str:
     """Pick up an object (a cube or the sharpener), and lift it.
 
-    Looks from the current camera pose first; if the object is not seen there it tries the search
-    poses (scene, search_left, search_right) like search(), and picks from where it was found.
-    Uses a fresh look (or the last locate(), if the arm has not moved since), refuses if the
-    cross-check failed, plans with the classical planner (least tilt, straight vertical descent and
-    lift), takes a second close-up look from above the object to correct its position, then grips.
+    Where the object is: if scene_report() or locate() saw it on the table in the last few minutes,
+    pick() goes straight from wherever the arm is to a close-up above it (no look() / search() needed;
+    if the close-up does not find it there, it searches by itself). Otherwise it looks from the current
+    camera pose, then the search poses (scene, search_left, search_right) like search().
+    Plans with the classical planner (least tilt, straight vertical descent and lift; if no grasp plans
+    from the current arm pose it also tries the IK from the saved poses), takes a second close-up look
+    from above the object to correct its position, then grips.
     Before anything moves it also checks:
-    - that the object is not inside or against a cup the camera has seen ("refused: ... inside or
-      against the cup ...");
+    - that the object is not inside a cup ("refused: ... inside the cup ...");
+    - that the open jaws, at some gripper angle, clear the cups and the other objects seen on the table.
+      If not fully open, it opens only as wide as the object needs (it prints that). If no angle is
+      clear even then: "refused: blocked: ... the open jaws would hit the <object/cup> ...", with
+      what to do (pick the blocking object first, or ask the operator to move this one);
     - that the cup it goes to (`into`, default destination_for(object)) can be reached from the lift
       pose, if the camera has seen that cup ("refused: cannot reach the <cup> ..."; the object is not
       picked up, so the arm never holds something it cannot put away).
@@ -448,12 +527,24 @@ def pick(query: str, into: str | None = None) -> str:
     g = _geometry(name, spec)
     c = s.locate_cache
     q_now = s.q6()
+    sg, age = s.object_sighting(name) if s.beh.pick_from_sighting else (None, None)
+    direct = False                           # True: going straight to a close-up from a recent sighting
     if (c and c["name"] == name and time.time() - c["t"] < 60
             and np.max(np.abs(c["q6"][:5] - getattr(s.arm, "measured_q6", s.arm.q6)()[:5])) < 0.5):
         res = c["result"]
+        print(f"   (target: the last locate() of the {name}, from this same arm pose)")
+    elif sg is not None:
+        res = {"found": True, "name": name, "xyz_mm": list(sg["xyz"]), "yaw_deg": sg["yaw"], "confidence": None,
+               "check": {"method": f"sighting from {sg['how']}", "ok": True}, "reason": ""}
+        direct = True
+        print(f"   (target: the {name} as seen by {sg['how']} {age:.0f} s ago at ({sg['xyz'][0]:.0f}, "
+              f"{sg['xyz'][1]:.0f}) mm: going straight to a close-up above it; no look() / search() needed)")
     else:
         res = search(query)                  # current view first, then the search poses
         q_now = s.q6()
+        if res["found"]:
+            print(f"   (target: seen from {'the current view' if res.get('pose') is None else 'the ' + res['pose'] + ' pose'}"
+                  f"{', after looking from ' + str(res['poses_tried']) if res.get('poses_tried') else ''})")
     s.locate_cache = None
     if not res["found"]:
         _say("pick", f"{name}: not found from the current view or the search poses")
@@ -468,55 +559,134 @@ def pick(query: str, into: str | None = None) -> str:
     planner, pa = s.planner(g["width"], spec.get("miss_below"))
     xy = np.asarray(res["xyz_mm"][:2]) / 1000.0
     yaw = math.radians((res["yaw_deg"] or 0.0) + g["yaw_offset"])
-    kw = dict(half_mm=g["width"] / 2, grasp_z_mm=g["grasp_z"], yaw_period=math.radians(g["period"]))
-    steps, pr, info = motion.plan_pick(s.PP, planner, s.kin, pa, q_now, xy, yaw, s.motion.rise_mm, **kw)
-    if pr:
-        r = _reach_mm(planner, res["xyz_mm"])
+    kw = dict(half_mm=g["width"] / 2, grasp_z_mm=g["grasp_z"], yaw_period=math.radians(g["period"]),
+              seeds=_ik_seeds(), prefer_small_turn=s.beh.prefer_small_wrist_turn)
+    narrow_tried = [False]
+
+    def plan(q_from6, xy_m, yaw_r, rise, check_jaws=True):
+        """plan_pick with the behaviour switches. Returns steps, problems, info, pa used, note."""
+        if not (s.beh.jaw_clearance_check and check_jaws):
+            st, p, inf = motion.plan_pick(s.PP, planner, s.kin, pa, q_from6, xy_m, yaw_r, s.motion.rise_mm,
+                                          rise=rise, **kw)
+            return st, p, inf, pa, ""
+        obs, jaw, half, clr = _jaw_obstacles(name), _jaw_dims(), g["width"] / 2000.0, pa.jaw_clearance_mm / 1000.0
+
+        def check(gap_mm):
+            return lambda u: motion.jaw_blockers(u, xy_m, half, clr, gap_mm / 1000.0, jaw, obs)
+        gap_full = motion.gap_for_open(_gap_table(), pa.gripper_open)
+        st, p, inf = motion.plan_pick(s.PP, planner, s.kin, pa, q_from6, xy_m, yaw_r, s.motion.rise_mm, rise=rise,
+                                      jaw_check=check(gap_full), **kw)
+        if not (p and p[0].startswith("jaws blocked")) or not s.beh.narrow_open_when_tight:
+            return st, p, inf, pa, ""
+        gap_n = g["width"] + pa.jaw_clearance_mm + 5.0 + s.beh.narrow_extra_mm
+        if gap_n >= gap_full:
+            return st, p, inf, pa, ""
+        narrow_tried[0] = True
+        pa2 = copy.copy(pa)
+        pa2.gripper_open, pa2.open_gap_mm = round(motion.open_for_gap(_gap_table(), gap_n), 1), gap_n
+        st2, p2, inf2 = motion.plan_pick(s.PP, planner, s.kin, pa2, q_from6, xy_m, yaw_r, s.motion.rise_mm,
+                                         rise=rise, jaw_check=check(gap_n), **kw)
+        if p2:
+            return st2, p2, inf2, pa2, ""
+        hit = sorted({n for hits in inf["blocked"].values() for n, _, _ in hits})
+        return st2, p2, inf2, pa2, (f"opening only to {pa2.gripper_open:.0f} ({gap_n:.0f} mm jaw gap) instead of fully: "
+                                    f"fully open, the jaws would hit the {', the '.join(hit)} at every gripper angle")
+
+    def failed(pr, inf, where_mm, after=""):
+        if pr[0].startswith("jaws blocked"):
+            why = _blocked_message(name, inf["blocked"], narrow_tried[0]) + after
+            _say("pick", f"refused: {why}")
+            return f"refused: {why}"
+        r = _reach_mm(planner, where_mm)
         far = (f" (the {name} is {r:.0f} mm from the robot's base axis: out of reach beyond about 345 mm)"
-               if r > 330 else "")
-        _say("pick", f"plan failed: {'; '.join(pr)}{far}")
-        return f"plan failed: {'; '.join(pr)}{far}"
-    why = _check_destination(name, into, planner, pa, info, g)
+               if r > 330 else
+               f" (stage: pick plan. The {name} WAS seen ({res['check']['method']} ok); the arm found no "
+               f"reachable grasp starting from this arm pose{' or the saved poses' if kw['seeds'] else ''}. The "
+               f"planner names only its last attempt, so the reason above can mislead."
+               + ("" if kw["seeds"] else " Planning from another pose, e.g. search_left / search_right, may work")
+               + ")")
+        _say("pick", f"plan failed: {'; '.join(pr)}{far}{after}")
+        return f"plan failed: {'; '.join(pr)}{far}{after}"
+
+    def safe_approach(steps, inf, q_from6, label):
+        """Replace the direct approach move with a safe path (table / cup clearance) from q_from6."""
+        k = next(i for i, st in enumerate(steps) if st[2] == "approach")
+        path, pr = motion.safe_joint_path(planner, s.kin, np.asarray(q_from6, float)[:5], np.asarray(inf["pre_q"]),
+                                          s.motion.travel_clear_mm, s.obstacles(), 0.0)
+        if pr:
+            return pr
+        g_from, g_to = float(q_from6[5]), float(steps[k][1][-1][5])
+        steps[k] = (f"{steps[k][0]} [{label}]", [np.r_[q, g_from] for q in path[:-1]] + [np.r_[path[-1], g_to]],
+                    "approach")
+        return []
+
+    rise = [np.asarray(q_now, float)[:5]] if direct else None
+    steps, pr, info, pa_used, note = plan(q_now, xy, yaw, rise, check_jaws=not (direct and res["yaw_deg"] is None))
+    if pr:
+        return failed(pr, info, res["xyz_mm"])
+    if direct or info.get("seed_index", 0) > 0:
+        q_from = q_now if direct else np.r_[info["rise"][-1], q_now[5]]
+        why = safe_approach(steps, info, q_from, "straight from here" if direct else "IK from a saved pose")
+        if why:
+            _say("pick", f"plan failed: no safe path to above the {name}: {why[0]}")
+            return f"plan failed: no safe path to above the {name}: {why[0]}"
+    if info.get("seed_index", 0) > 0:
+        print(f"   (the grasp only plans with the IK started from a saved pose (#{info['seed_index']}), not from here)")
+    if note:
+        print(f"   ({note})")
+    why = _check_destination(name, into, planner, pa_used, info, g)
     if why:
         _say("pick", f"refused: {why}")
         return f"refused: {why}"
-    row = {"object": name, "xyz_mm": res["xyz_mm"]}
+    row = {"object": name, "xyz_mm": res["xyz_mm"], "target_from": res["check"]["method"]}
     if s.motion.closeup and not s.dry_run:
         k = next(i for i, st in enumerate(steps) if st[2] == "approach")
-        _execute(steps[:k + 1], pa, row)
+        _execute(steps[:k + 1], pa_used, row)
         res2, _ = _locate_once(query, name, spec, s.table_z_mm + g["top"], g["period"],
                                "mask_if_available" if spec.get("check", "mask") == "mask" else "none", "closeup")
-        if not res2["found"] or not res2["check"]["ok"]:
-            why = res2["reason"] or "not found"
-            _say("pick", f"refused: close-up look failed ({why}); holding above the object")
-            return f"refused: close-up look failed ({why})"
-        xy2 = np.asarray(res2["xyz_mm"][:2]) / 1000.0
-        corr = float(np.hypot(*(xy2 - xy)) * 1000)
-        row["correction_mm"] = round(corr, 1)
-        if corr > s.motion.max_correction_mm:
-            _say("pick", f"refused: the close-up moved the target by {corr:.0f} mm; holding above the object")
-            return f"refused: close-up correction {corr:.0f} mm too large"
+        bad = (res2["reason"] or "not found") if not res2["found"] or not res2["check"]["ok"] else ""
+        corr = 0.0
+        if not bad:
+            xy2 = np.asarray(res2["xyz_mm"][:2]) / 1000.0
+            corr = float(np.hypot(*(xy2 - xy)) * 1000)
+            row["correction_mm"] = round(corr, 1)
+            if corr > s.motion.max_correction_mm:
+                bad = f"the close-up moved the target by {corr:.0f} mm"
+        if bad and direct:                   # the sighting was stale: forget it and look for the object properly
+            s.objects_seen.pop(name, None)
+            print(f"   (the close-up did not confirm the {sg['how']} sighting ({bad}); searching for the {name} instead)")
+            return pick(query, into)
+        if bad:
+            _say("pick", f"refused: close-up look failed ({bad}); holding above the object")
+            return f"refused: close-up look failed ({bad})"
+        s.objects_seen[name] = {"xyz": list(res2["xyz_mm"]), "yaw": res2["yaw_deg"], "t": time.time(), "how": "closeup"}
         yaw2 = math.radians((res2["yaw_deg"] if res2["yaw_deg"] is not None else res["yaw_deg"] or 0.0) + g["yaw_offset"])
-        steps, pr, info = motion.plan_pick(s.PP, planner, s.kin, pa, s.q6(), xy2, yaw2, s.motion.rise_mm,
-                                           rise=info["rise"], **kw)
+        steps, pr, info2, pa_used, note = plan(s.q6(), xy2, yaw2, info["rise"])
         if pr:
-            _say("pick", f"plan failed after the close-up: {'; '.join(pr)}")
-            return f"plan failed: {'; '.join(pr)}"
-        xy = xy2
+            return failed(pr, info2, res2["xyz_mm"], after=" (after the close-up; the arm is holding above the object)")
+        if info2.get("seed_index", 0) > 0:
+            why = safe_approach(steps, info2, s.q6(), "IK from a saved pose")
+            if why:
+                _say("pick", f"plan failed after the close-up: no safe path: {why[0]}")
+                return f"plan failed: no safe path after the close-up: {why[0]}"
+        if note:
+            print(f"   ({note})")
+        info, xy = info2, xy2
     s.gripper_cmd = "open"
-    out = _execute(steps, pa, row)
+    out = _execute(steps, pa_used, row)
     s.gripper_cmd = "close"
     s.log({"skill": "pick", "object": name, "outcome": out, "row": row})
     if out == "missed":
         lift = next(st for st in steps if st[2] == "lift")
-        _execute([("Back up (empty)", lift[1], "move")], pa)
+        _execute([("Back up (empty)", lift[1], "move")], pa_used)
         _say("pick", f"missed the {name} (jaw {row.get('grip_after_close')}); arm back up")
         return "missed"
     if out == "slipped":
         _say("pick", f"the {name} slipped out during the lift")
         return "slipped"
+    s.objects_seen.pop(name, None)
     s.held = {"name": name, "spec": spec, "grasp_z": g["grasp_z"], "width": g["width"], "radius": g["radius"],
-              "period": g["period"], "miss_below": pa.miss_below}
+              "period": g["period"], "miss_below": pa_used.miss_below}
     _say("pick", f"picked the {name} at ({xy[0]*1000:.0f}, {xy[1]*1000:.0f}) mm"
                  + (f", jaw {row['grip_after_lift']}" if "grip_after_lift" in row else "")
                  + (f", close-up correction {row['correction_mm']} mm" if "correction_mm" in row else ""))
@@ -648,10 +818,18 @@ def verify_in(container: str, obj: str) -> dict:
     cname, cspec = _container(container)
     oname, ospec = _object(obj)
     why = _view_cup_from_above(cname, cspec)
+    if why and s.beh.prefer_small_wrist_turn:          # higher views from above before the fixed pose
+        for h in (70.0, 100.0):
+            if not _view_cup_from_above(cname, cspec, above_rim_mm=h):
+                print(f"   (viewing the {cname} from {h:.0f} mm above the rim: the 40 mm view could not be planned: {why})")
+                why = ""
+                break
     if why:
         pose = cspec.get("verify_pose")
         if pose and pose in s.poses():
-            print(f"   (no view from above the {cname}: {why}; using the {pose} pose)")
+            turn = abs(float(s.poses()[pose]["joints_deg"][4]) - float(s.q6()[4]))
+            print(f"   (no view from above the {cname}: {why}; using the fixed {pose} pose"
+                  + (f"; the wrist turns {turn:.0f} deg to get there" if turn > 45 else "") + ")")
             look(pose)
         else:
             print(f"   (no view from above the {cname}: {why}; checking from the current view)")
@@ -732,6 +910,10 @@ def scene_report(move: bool = False) -> dict:
         if n in objs:
             report["objects"][n] = {"visible": bool(it["visible"]), "where": it["where"] if it["visible"] else "unknown",
                                     "xyz_mm": xyz}
+            if it["visible"] and it["where"] == "table" and xyz is not None:     # pick() can go straight there
+                s.objects_seen[n] = {"xyz": xyz, "yaw": None, "t": time.time(), "how": "scene_report"}
+            elif not (s.held and s.held["name"] == n):
+                s.objects_seen.pop(n, None)          # in a cup / not visible: no table position to go to
         else:
             report["cups"][n] = {"visible": bool(it["visible"]), "xyz_mm": xyz}
             if xyz is not None:

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.36,
+    "input_tokens": 4,
+    "output_tokens": 182,
+    "cache_read_tokens": 6294,
+    "cache_write_tokens": 870,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube is in the brown cup. The yellow cube was not seen earlier, so I'll search for it now before picking it; if it isn't found I'll skip it and move on to the sharpener.\n\n```python\ns = search(\"yellow cube\")\nprint(s)\nif s.get(\"found\") and s[\"check\"][\"ok\"]:\n    r = pick(\"yellow cube\")\n    print(r)\n    if r == \"picked\":\n        p = place_in(\"brown cup\")\n        print(p)\n        if p == \"placed\":\n            print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

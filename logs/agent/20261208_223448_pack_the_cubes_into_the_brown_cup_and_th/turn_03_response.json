@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.42,
+    "input_tokens": 4,
+    "output_tokens": 166,
+    "cache_read_tokens": 5128,
+    "cache_write_tokens": 570,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The pick plan failed (no reachable grasp from the close-up pose, jaw tips out of level), not the view: the red cube was seen clearly. I'll retry pick from the search_left pose, where the planner can also try IK from the saved poses.\n\n```python\nprint(look(\"search_left\"))\nr = pick(\"red cube\")\nprint(r)\nif r == \"picked\":\n    p = place_in(\"brown cup\")\n    print(p)\n    if p == \"placed\":\n        print(verify_in(\"brown cup\", \"red cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}
