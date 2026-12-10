@@ -1,0 +1,68 @@
+# The policies on the GUI's home page (python run_gui.py). One card per entry, in this order.
+#   kind: claude = the code-as-policy agent (configured in config.yaml, unchanged)
+#   kind: vla    = a policy run by `runner` on its own page (live camera, task box, Start / STOP)
+# A vla entry without a `checkpoint` shows the camera only and its Start button stays disabled.
+# How to link a policy: docs/GUI_POLICIES.md
+
+# Shared by the vla policies. null = take the value from config.yaml (robot.port / robot.id /
+# robot.calibration_dir / camera.device), so the camera feed works without editing anything.
+robot:
+  port: null
+  id: null
+  calibration_dir: null
+  max_relative_target: null     # e.g. 10: cap each joint's move per control step (deg) while trying a policy
+cameras:                        # name -> camera. The names must match the policy's image keys
+  wrist:                        # (observation.images.<name>), or map them with `rename_map` below.
+    device: null                # null = config.yaml camera.device. A /dev/v4l/by-id/... path or an index.
+    width: 640
+    height: 480
+    fps: null                   # null = the camera's default rate
+
+defaults:                       # every vla entry gets these unless it sets its own
+  fps: 30                       # control rate (steps per second)
+  episode_s: 60                 # Start runs the policy for at most this long (STOP ends it earlier)
+  device: cuda                  # torch device: cuda / mps / cpu
+  rename_map: {}                # e.g. {"observation.images.wrist": "observation.images.camera1"}
+  tasks:                        # presets in the task box (the box is editable)
+    - pick up the yellow cube and put it in the brown cup
+    - pick up the red cube and put it in the brown cup
+    - pick up the pencil sharpener and put it in the red cup
+
+policies:
+  - key: claude
+    title: Code-as-policy
+    subtitle: Claude (via the API) plans, writes code that calls the robot's skills, and checks the result.
+    group: Claude
+    kind: claude
+
+  - key: xvla
+    title: XVLA
+    subtitle: X-VLA vision-language-action policy
+    group: Vision-language-action policies
+    kind: vla
+    runner: gui.lerobot_runner:LeRobotRunner
+    checkpoint: null            # Hugging Face repo id or a local pretrained_model/ folder
+
+  - key: smolvla
+    title: SmolVLA
+    subtitle: SmolVLA vision-language-action policy
+    group: Vision-language-action policies
+    kind: vla
+    runner: gui.lerobot_runner:LeRobotRunner
+    checkpoint: null
+
+  - key: xvla_synth
+    title: XVLA (synthetic demos)
+    subtitle: X-VLA fine-tuned on synthetic demonstrations
+    group: Fine-tuned on synthetic demos
+    kind: vla
+    runner: gui.lerobot_runner:LeRobotRunner
+    checkpoint: null
+
+  - key: smolvla_synth
+    title: SmolVLA (synthetic demos)
+    subtitle: SmolVLA fine-tuned on synthetic demonstrations
+    group: Fine-tuned on synthetic demos
+    kind: vla
+    runner: gui.lerobot_runner:LeRobotRunner
+    checkpoint: null

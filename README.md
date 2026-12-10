@@ -110,16 +110,20 @@ python run_agent.py "clear the table" --trial-id T01                     # --no-
 #    Logs: logs/agent/<stamp>_<instruction>/ (system prompt, code_NN.py, output_NN.txt, turn_NN_*.json,
 #    usage.json, result.json, skills/ images) + one row per run in logs/agent/results.csv.
 
-# 9b. The same agent in a window (PyQt5; MOVES THE ROBOT unless --dry-run). Same options and logs as run_agent.py
-python run_gui.py --dry-run                                              # real camera + joints, no motion
-python run_gui.py                                                        # Run / Reject buttons before every block
-python run_gui.py --instruction "clear the table"                        # start with this task
-#    Left: wrist camera live (as Claude sees it) + last detection, status, robot state, STOP (Esc; Ctrl+C in
-#    the terminal too) = the arm holds where it is, torque on.
-#    Right: chat (a message starts a task; during a task it is a note Claude gets with its next turn), the
-#    decision buttons (run this block? continue after a stop? did it work?), and the tabs Code (every block
-#    Claude writes, its status and output), Helpers (functions Claude defines, with a diff when it changes
-#    one) and Log (everything printed). The window draws the camera itself, so no ffplay window opens.
+# 9b. The demo GUI (PyQt5; MOVES THE ROBOT unless --dry-run): home page -> one of five policies
+#     (Code-as-policy (Claude API), XVLA, SmolVLA, XVLA / SmolVLA fine-tuned on synthetic demos; policies.yaml)
+python run_gui.py --check                                                # what is set up; opens no hardware
+python run_gui.py --dry-run --fake-camera                                # click through every page, no hardware
+python run_gui.py --dry-run                                              # real camera + joints, nothing moves
+python run_gui.py                                                        # live
+python run_gui.py --policy claude --instruction "clear the table"        # skip the home page
+#    Code-as-policy page = the Claude agent window (same options and logs as run_agent.py): camera live + last detection,
+#    STOP (Esc; Ctrl+C in the terminal too) = the arm holds where it is, torque on; chat (a message starts a
+#    task; during a task it is a note Claude gets with its next turn), the decision buttons (run this block?
+#    continue after a stop? did it work?), and the tabs Code, Helpers and Log.
+#    XVLA / SmolVLA pages: camera feed, task box, time limit, Start, STOP (Esc). Not linked yet = camera only;
+#    with --dry-run a linked policy runs but sends no action, an unlinked one runs a pretend episode.
+#    Linking a policy: docs/GUI_POLICIES.md
 
 # 10. Done: support the arm, then turn torque off
 python tools/pose_arm.py --release

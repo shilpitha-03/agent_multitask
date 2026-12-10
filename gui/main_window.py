@@ -129,6 +129,8 @@ def _badge(text: str, bg: str) -> QtWidgets.QLabel:
 
 
 class MainWindow(QtWidgets.QMainWindow):
+    page_closed = QtCore.pyqtSignal()           # closed and shut down (the app window then goes home)
+
     def __init__(self, worker, console, *, dry_run: bool, confirm: bool, model: str, camera_device: str = "",
                  first_instruction: str | None = None, skill_names=None):
         super().__init__()
@@ -537,3 +539,4 @@ class MainWindow(QtWidgets.QMainWindow):
         self.cam_timer.stop()
         self.poll_timer.stop()
         e.accept()
+        self.page_closed.emit()

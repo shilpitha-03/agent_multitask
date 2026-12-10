@@ -86,8 +86,14 @@ env var, the ROS Jazzy plugins on PYTHONPATH crash pytest.
 
 ```
 run_agent.py            entry point: the agent loop (MOVES THE ARM unless --dry-run)
-run_gui.py              the same loop in a PyQt5 window (MOVES THE ARM unless --dry-run): camera, chat, code
+run_gui.py              demo GUI (MOVES THE ARM unless --dry-run): home page -> Claude API (the agent loop in a
+                        window: camera, chat, code) or an XVLA / SmolVLA page (policies.yaml, docs/GUI_POLICIES.md)
+policies.yaml           the home page's five policies: runner, checkpoint, cameras (not linked yet: camera only)
 gui/
+  app_window.py         home page + one page at a time; home_page.py: the policy cards
+  policy_page.py        a learned policy's page: camera feed, task, Start / STOP; PolicyWorker drives the runner
+  policy_runner.py      PolicyRunner interface, camera-only / dry-run runners, policies.yaml, --check;
+                        lerobot_runner.py: reference LeRobot runner (not yet run on the robot)
   console.py            GuiConsole: same interface as skills/console.py; STOP button / Ctrl+C, prompts as buttons
   worker.py             AgentWorker thread: opens the Session, runs Orchestrator.run() per chat instruction
   main_window.py        camera (stream.snapshot()) | chat + decision bar | Code / Helpers / Log tabs
