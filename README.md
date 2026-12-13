@@ -1,11 +1,207 @@
 # agent_multitask
 
-Control an SO-101 arm from a demo GUI with five policies:
-- **Code-as-policy:** Claude writes and runs the robot code, step by step.
-- **XVLA** and **SmolVLA:** trained on real demos.
-- **XVLA** and **SmolVLA fine-tuned on synthetic demos.**
+This project compares two ways to control an **SO-101 robot arm** on the same table-top task: put objects in the right cups.
 
-## Quick start: set up and run the GUI
+- **Code-as-policy (agentic).** Claude reads an instruction in plain English, plans, and writes Python code that
+  calls a small library of robot skills (`look`, `locate`, `pick`, `place_in`, `verify_in`, …). You approve each
+  code block before it runs. Claude reads the output and writes the next step until the task is done. Nothing is
+  trained: the skills use the wrist camera, Claude vision, hand-eye calibration and inverse kinematics.
+- **Vision-language-action (VLA) policies.** Neural networks trained by imitation on recorded demonstrations. They
+  map the wrist-camera image, the joint angles and a language instruction straight to joint commands. There are four:
+  XVLA and SmolVLA trained on real demos, and each fine-tuned again with synthetic demos.
+
+`python run_gui.py` opens one window where you choose any of the five and run it on the real arm.
+
+**The scene:**
+- **Objects:** a red cube and a yellow cube (25 mm) and a black pencil sharpener.
+- **Cups:** a brown cup (a cardboard tape-roll holder) and a red paper cup with a white scalloped rim.
+- **Rule:** the cubes go into the brown cup, and the sharpener goes into the red cup.
+- **Camera:** one wrist camera on the gripper, an Innomaker U20CAM.
+
+---
+
+## What `python run_gui.py` opens
+
+A home page with five cards. Click a card, or press 1–5, to open that policy's page. **← Home** (top left) closes the
+page and returns here. On every page, **STOP** (or Esc, or Ctrl+C in the terminal) stops the arm where it is, with
+torque on, so it holds its position.
+
+![The GUI home page](docs/images/gui_home.png)
+
+| Card | What drives the arm | Needs |
+|---|---|---|
+| 1 Code-as-policy | Claude writes code against the skill library; you approve each block | Arm, wrist camera, Claude API key |
+| 2 XVLA | X-VLA policy trained on the real demos | Arm, wrist camera, GPU |
+| 3 SmolVLA | SmolVLA policy trained on the real demos | Arm, wrist camera, GPU |
+| 4 XVLA (synthetic demos) | Card 2, fine-tuned further on real + synthetic demos | Arm, wrist camera, GPU |
+| 5 SmolVLA (synthetic demos) | Card 3, fine-tuned further on real + synthetic demos | Arm, wrist camera, GPU |
+
+Each card's last line shows whether it is ready ("Linked: ready to run"), camera-only (no checkpoint set), or in
+dry-run mode.
+
+---
+
+## Part 1: the agent (card 1, Code-as-policy)
+
+![The Code-as-policy page: Claude's first code block waits for approval](docs/images/gui_code_as_policy.png)
+
+### How it works
+
+1. **You type an instruction** in the chat, for example "pack the cubes into the brown cup and then the sharpener
+   to the red cup", "put the yellow cube in the brown cup", or "clear the table". Typos are fine.
+2. **Claude gets a system prompt** (`agent/prompts.py`). It describes the world (the objects, the cups, the routing
+   rule, the named arm poses, the frame in mm), the response rules, and the documentation of each skill. It also gets
+   the robot's state. It does not get an image unless you pass `--send-image`; it sees the scene through the skills.
+3. **Claude replies with one or two sentences and exactly one Python code block**, or with `FINISH: <summary>` when
+   it is done.
+4. **A safety filter checks the code** (`agent/safety.py`). Only `numpy` and `math` can be imported; there are no
+   files, no `os`/`sys`/`subprocess`, and no `exec`/`eval`. The code can call only the skills below.
+5. **You decide:**
+   - **Run on the robot** runs the block.
+   - **Reject** asks you why, and the reason goes back to Claude.
+   - **Abort task** ends the task.
+6. **The block runs.** What it prints, any error, and any note you typed meanwhile are sent back to Claude, which
+   writes the next block. Variables and helper functions persist between blocks.
+7. **At the end, the GUI asks "Did the robot do what you asked?"** (Yes / No / Skip). Your answer is logged.
+
+**Limits per instruction:** 12 code blocks and 25 Claude vision calls. Both are set in `config.yaml` and can be
+changed with `--max-turns` and `--max-vision-calls`.
+
+### The skills Claude can call (`skills/api.py`)
+
+| Skill | What it does |
+|---|---|
+| `look(pose)` | Moves to a saved pose (`home_look`, `scene`, `search_left`, `search_right`, `verify_*`, `rest`) along a safe path |
+| `locate(query)` | Finds an object or cup in the current view and returns its position (mm) and angle. No motion |
+| `search(query)` | `locate`, then tries the `scene`, `search_left` and `search_right` views if needed |
+| `pick(query)` | Finds the object, cross-checks it, takes a close-up second look, plans, grasps and lifts. Returns `picked`, `missed`, `slipped`, `not found` or `refused: …` |
+| `place_in(cup)` | Finds the cup, carries the object there, takes a close-up, and releases 20 mm above the rim |
+| `is_holding()` | Reads the gripper jaws. No motion |
+| `verify_in(cup, obj)` | Looks into the cup from above and asks Claude whether the object is inside |
+| `scene_report(move=False)` | One Claude vision call that lists every object and cup and where they are |
+| `go_rest()` | Moves to the rest pose, with torque on |
+| `destination_for(obj)` | The routing rule: cubes → brown cup, sharpener → red cup |
+
+**How an object is located:**
+1. Claude vision returns the pixel at the centre of the object's top face.
+2. The code undistorts that pixel and casts a ray through it, using forward kinematics × the hand-eye calibration.
+3. The ray is intersected with the table plane, raised by the object's height. This gives x, y, z in the robot's
+   base frame.
+4. The result is cross-checked with a colour mask (for the cubes) or a second Claude call (for the sharpener).
+
+The geometry alone is accurate to 4.4 mm on a calibration board. The cups can stand anywhere: the skills find them
+with the camera.
+
+### The page, piece by piece
+
+- **Left side:**
+  - *Live (as Claude sees it):* the wrist camera, rotated the same way as the images Claude gets.
+  - *Last detection:* the most recent annotated detection.
+  - The mode badges (LIVE or DRY RUN; you approve every block, or AUTO-RUN), the robot state (what it holds, vision
+    calls used), and the red **STOP** button.
+- **Chat:**
+  - Your instructions and Claude's explanations.
+  - The yellow decision bar: run, reject or abort a block; continue or abort after a STOP; and "did it work?".
+  - The input line. A message sent while a task runs becomes a note Claude reads with its next turn.
+- **Tabs:**
+  - **Code:** every block, with its status (waiting for you / running / ran / error / stopped / rejected / refused)
+    and its output.
+  - **Helpers:** the functions Claude defined, with diffs when it changes them.
+  - **Log:** everything printed.
+
+### How it did
+
+`logs/agent/results.csv` holds 32 runs from Dec 6 to Dec 10. Of the 14 live pick-and-place runs Claude finished,
+about 9 did everything that was asked. The rest were partial, or refused correctly.
+
+Some examples:
+- **"first put the red cube away, then the sharpener, then the yellow cube":** done in 9 blocks.
+- **"pack the cubes into the brown cup and then the sharpener to the red cup":** all three objects were verified in
+  their cups, in 10 blocks. This was the best run (Dec 8).
+- **Correct refusals:** the agent refused when a cup was out of reach, when the sharpener was too close to a cup, and
+  for "close the gripper", which no skill does.
+
+The known failure modes are listed in `docs/FAILURE_AUDIT_AND_PROPOSED_FIXES.md` and in `docs/DEMO_GUIDE.md`
+("What can go wrong"). They include:
+- cups near the 345 mm reach limit;
+- the arm sagging 12–19 mm at full reach;
+- the red cube and the red cup being confused;
+- an object less than about 7 cm from a cup being refused.
+
+### Logs
+
+Each instruction writes a folder `logs/agent/<stamp>_<instruction>/` with:
+- the system prompt;
+- every request and response (`turn_NN_*.json`);
+- every code block and its output (`code_NN.py`, `output_NN.txt`);
+- token usage, the result, and every camera image with its annotation (`skills/`).
+
+Each run also adds one row to `logs/agent/results.csv`.
+
+The same agent runs without the GUI: `python run_agent.py "put the yellow cube in the brown cup"` (see Commands below).
+
+---
+
+## Part 2: the four VLA policies (cards 2–5)
+
+![A VLA policy page (SmolVLA)](docs/images/gui_policy_page.png)
+
+### The task the data was collected for
+
+All four policies learned the same three tasks, with one instruction each, from the wrist camera only, at 30 fps:
+- "Pick up the red cube and place it in the brown cup."
+- "Pick up the yellow cube and place it in the brown cup."
+- "Pick up the pencil sharpener and place it in the red cup."
+
+The task box offers these three as presets (in lowercase). The policies only know these tasks, and the layout of the
+demos: the objects on their spots, the cups where they were.
+
+### Data and models
+
+| Card | Model (checkpoint) | Trained on | Notes |
+|---|---|---|---|
+| 2 XVLA | [asma-4a/xvla_so101_sharpener_cube_v2](https://huggingface.co/asma-4a/xvla_so101_sharpener_cube_v2) | Real demos: [shilpitha-03/so101_sharpener_cube_lang](https://huggingface.co/datasets/shilpitha-03/so101_sharpener_cube_lang) | The camera name mapping (`rename_map`) is assumed from the cotrain XVLA |
+| 3 SmolVLA | [shilpitha-03/smolvla_sharpener_cube](https://huggingface.co/shilpitha-03/smolvla_sharpener_cube) | Real demos: [shilpitha-03/so101_sharpener_cube_lang](https://huggingface.co/datasets/shilpitha-03/so101_sharpener_cube_lang) | From `lerobot/smolvla_base`, 15,000 steps |
+| 4 XVLA (synthetic demos) | [shilpitha-03/xvla_so101_sharpener_cube_cotrain](https://huggingface.co/shilpitha-03/xvla_so101_sharpener_cube_cotrain), step 15,000 | Real + synthetic: [shilpitha-03/so101_sharpener_cube_cotrain](https://huggingface.co/datasets/shilpitha-03/so101_sharpener_cube_cotrain) (324 episodes) | From card 2's model |
+| 5 SmolVLA (synthetic demos) | [vanil1/smolvla_sharpener_cube_synth](https://huggingface.co/vanil1/smolvla_sharpener_cube_synth) | The real demos twice + the synthetic demos [vanil1/so101_sharpener_cube_lang_synth](https://huggingface.co/datasets/vanil1/so101_sharpener_cube_lang_synth) (about 51% of the frames real) | From card 3's model, 20,000 more steps. Not validated on the robot before it was linked |
+
+**Datasets:**
+- **Real:** [shilpitha-03/so101_sharpener_cube_lang](https://huggingface.co/datasets/shilpitha-03/so101_sharpener_cube_lang),
+  125 episodes and 82,054 frames, recorded on this arm.
+- **Synthetic:** [vanil1/so101_sharpener_cube_lang_synth](https://huggingface.co/datasets/vanil1/so101_sharpener_cube_lang_synth),
+  240 episodes and 168,472 frames (216 for training, 24 for validation). They were made in a simulated digital twin
+  of the scene and are counterfactually balanced: the red and yellow cubes swap places in otherwise identical scenes,
+  so the policy can't tell the colours apart by position.
+
+**Where the files are on this machine:**
+- Cards 2 and 3 load straight from Hugging Face, which caches them in `~/.cache/huggingface/hub`.
+- Cards 4 and 5 load local copies in `~/Documents/so101/final_demo/checkpoints/`, outside this repo:
+  - Card 4: the cotrain repo keeps the model in a subfolder, which the runner can't load from Hugging Face.
+  - Card 5: two fields its LeRobot version doesn't know were removed from its `config.json`.
+- The comment above card 4 in `policies.yaml` gives the download command. Card 5 is a full download of its repo.
+
+### The page, piece by piece
+
+- **Header:**
+  - the policy's name and its checkpoint;
+  - a status chip: Connecting / Loading the policy / Ready / RUNNING / GOING TO REST / Camera only / Error;
+  - the mode badge: LIVE, DRY RUN or camera only.
+- **Camera: wrist:** the live wrist image, rotated as in the training demos (640 high × 480 wide).
+- **Task:** the language instruction. Pick a preset or type your own.
+- **Time limit:** the episode stops after this many seconds (5–600, 60 by default).
+- **Start policy:** runs the policy in a loop at 30 steps per second: camera image + joints + task in, joint targets
+  out. It is enabled once the model has loaded.
+- **STOP (Esc):** ends the episode. The arm holds where it is.
+- **Go to rest:** moves the arm slowly (20°/s) to the `rest` pose. The gripper stays as it is, so a held object stays
+  held. The gripper rises at least 60 mm above the table before travelling. If no safe path exists, the arm doesn't
+  move.
+- **Log:** loading messages, episode progress (time, steps, Hz) and errors.
+
+How to link a policy, change a checkpoint, or write your own runner: [docs/GUI_POLICIES.md](docs/GUI_POLICIES.md).
+
+---
+
+## Set up and run the GUI
 
 **1. Get the code and the environment.**
 ```bash
@@ -20,41 +216,50 @@ pip install anthropic PyQt5
   file, without `.json`. No recalibration is needed.
 - `camera.device`: the wrist camera. To find it, run `v4l2-ctl --list-devices` and `ls /dev/serial/by-id/`.
 
+The agent also needs the named poses in `poses.yaml`. Record them with `tools/pose_arm.py` (step 8 under Commands).
+
 **3. Enter your API keys.** Set them in your shell only. The code never writes them to a file or a log.
-- **Claude** (needed for the Code-as-policy page): use an API key from https://platform.claude.com/settings/keys.
-  Signing in to Claude Code with `/login` does **not** give this code an API key.
+- **Claude** (only needed for card 1): use an API key from https://platform.claude.com/settings/keys. Signing in to
+  Claude Code with `/login` does **not** give this code an API key.
   ```bash
   export ANTHROPIC_API_KEY=sk-ant-...      # or sign in once with: ant auth login
   ```
   Only Anthropic's API is supported. The models are set in `config.yaml` (`claude-sonnet-5-5` by default), or with
-  `--model`.
+  `--model`, `--effort` and `--vision-model`.
 - **Hugging Face** (only needed for private checkpoints):
   ```bash
   hf auth login                            # or: export HF_TOKEN=hf_...
   ```
-  The XVLA and SmolVLA pages don't need the Claude key.
 
-**4. Connect the policies.** Edit `policies.yaml`. For each card:
-- set `checkpoint` to a Hugging Face repo id or a local `pretrained_model/` folder;
-- set `rename_map` to map the camera to the image key the policy was trained with.
+**4. Connect the policies.** In `policies.yaml`, each VLA card has:
+- a `checkpoint`: a Hugging Face repo id or a local `pretrained_model/` folder;
+- a `rename_map`: maps the wrist camera to the image key the policy was trained with.
 
-The two synthetic-demo checkpoints are local folders under `~/Documents/so101/final_demo/checkpoints/`, outside this
-repo. On another machine, download them as described in the comments in `policies.yaml`, then change the paths. A
-card whose `checkpoint` is `null` shows the camera only. Full guide: [docs/GUI_POLICIES.md](docs/GUI_POLICIES.md).
+All four are filled in already. On another machine, download cards 4 and 5 first (see above), then fix their paths.
+A card whose `checkpoint` is `null` shows the camera only.
 
 **5. Run.** Go from safe to live:
 ```bash
 python run_gui.py --check                    # what is set up; opens no hardware
-python run_gui.py --dry-run --fake-camera    # click through every page, no hardware
-python run_gui.py --dry-run                  # real camera + joints, the policy runs, nothing moves
+python run_gui.py --dry-run --fake-camera    # click through every page: no robot, no camera, no model
+python run_gui.py --dry-run                  # real camera + joints; the policy (or Claude) runs; nothing moves
 python run_gui.py                            # live: the arm MOVES
+python run_gui.py --policy claude --instruction "clear the table"   # skip the home page
 ```
-STOP (or Esc) holds the arm where it is, with torque on. **Go to rest** moves the arm slowly to the `rest` pose. Keep
-a hand on the power switch.
+For the first live run of a policy, set `max_relative_target: 10` in `policies.yaml`: it caps each joint's move per
+step. Start with the arm near rest, and keep a hand on the power switch.
 
-Everything else (the agent from the command line, the skills, the locate tools) is described below.
+**Offline tests** (no robot, no camera, no API):
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests
+```
 
 ---
+
+# Reference: the command-line tools, calibration and geometry
+
+How this repo was built up, step by step (see `PLAN.md`): locating a cube with Claude vision, then the skill library,
+then the agent, then the GUI. The tools from each step still work.
 
 ## Step 1: locating a cube with Claude vision
 
