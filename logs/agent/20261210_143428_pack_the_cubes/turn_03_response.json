@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.16,
+    "input_tokens": 4,
+    "output_tokens": 132,
+    "cache_read_tokens": 5086,
+    "cache_write_tokens": 1382,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The red cube is verified in the brown cup, so the yellow cube is next; it goes to the same cup, using its last seen position.\n\n```python\np = pick(\"yellow cube\")\nprint(p)\nif p == \"picked\":\n    pl = place_in(destination_for(\"yellow cube\"))\n    print(pl)\n    if pl == \"placed\":\n        print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

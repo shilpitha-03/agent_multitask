@@ -23,7 +23,8 @@ PREVIEW_HZ = 15.0
 STATES = {  # state -> (chip text, colour)
     "connecting": ("Connecting ...", "#757575"), "loading": ("Loading the policy ...", "#1565c0"),
     "camera": ("Camera only: not linked", "#ef6c00"), "ready": ("Ready", "#2e7d32"),
-    "running": ("RUNNING: the arm moves", "#6a1b9a"), "error": ("Error", "#c62828"),
+    "running": ("RUNNING: the arm moves", "#6a1b9a"), "homing": ("GOING TO REST: the arm moves", "#6a1b9a"),
+    "error": ("Error", "#c62828"),
     "closed": ("Closed", "#757575")}
 
 
@@ -66,7 +67,12 @@ class PolicyWorker(QtCore.QThread):
     # ------------------------------------------------------------------ called from the GUI thread
     def start_episode(self, task: str, seconds: float):
         with self._lock:
-            self._request = (task, float(seconds))
+            self._request = ("episode", task, float(seconds))
+        self._stop.clear()
+
+    def go_home(self):
+        with self._lock:
+            self._request = ("home",)
         self._stop.clear()
 
     def stop_episode(self):
@@ -132,8 +138,10 @@ class PolicyWorker(QtCore.QThread):
                 with self._lock:
                     req, self._request = self._request, None
                 if req is not None:
-                    if self.loaded:
-                        self._episode(*req)
+                    if req[0] == "home":
+                        self._home()
+                    elif self.loaded:
+                        self._episode(*req[1:])
                     else:
                         self.message.emit("Start ignored: the policy is not loaded")
                     continue
@@ -152,6 +160,27 @@ class PolicyWorker(QtCore.QThread):
             except Exception as e:               # noqa: BLE001
                 self.message.emit(f"disconnect: {type(e).__name__}: {e}")
             self._set("closed", "")
+
+    def _home(self):
+        """runner.go_home (slowly to the rest pose); STOP interrupts it. Then hold, and back to the live view."""
+        before = self.current
+        self._stop.clear()
+        self._set("homing", "Going to the rest pose (STOP holds the arm where it is)")
+        try:
+            self.message.emit(self.runner.go_home(self._stop, self.message.emit) or "at the rest pose")
+        except Exception as e:                   # noqa: BLE001 - shown on the page
+            self.message.emit(f"go to rest: {type(e).__name__}: {e}")
+        finally:
+            try:
+                self.runner.hold()
+            except Exception as e:               # noqa: BLE001
+                self.message.emit(f"hold failed: {type(e).__name__}: {e}")
+        if not self._quit.is_set():
+            back = before if before in ("loading", "ready") else "ready"
+            if back == "ready" and not self.loaded:
+                back = "loading"
+            self._set(back, "Type a task and press Start" if back == "ready" else
+                      "Loading the policy weights (the camera keeps running) ...")
 
     def _episode(self, task: str, seconds: float):
         self._stop.clear()
@@ -279,6 +308,12 @@ class PolicyPage(QtWidgets.QWidget):
         sc = QtWidgets.QShortcut(QtGui.QKeySequence(QtCore.Qt.Key_Escape), self)
         sc.setContext(QtCore.Qt.WindowShortcut)
         sc.activated.connect(self.on_stop)
+        self.home_btn = QtWidgets.QPushButton("Go to rest")
+        self.home_btn.setMinimumHeight(36)
+        self.home_btn.setToolTip("Move the arm slowly to the rest pose (poses.yaml 'rest', as the agent's go_rest). "
+                                 "The gripper stays as it is. STOP (Esc) holds the arm where it is.")
+        self.home_btn.clicked.connect(self.on_home)
+        self.home_btn.setVisible(bool(getattr(self.runner, "can_go_home", False)))
         self.retry_btn = QtWidgets.QPushButton("Retry connection")
         self.retry_btn.clicked.connect(self.on_retry)
         self.retry_btn.hide()
@@ -298,6 +333,7 @@ class PolicyPage(QtWidgets.QWidget):
         ctl.addLayout(form)
         ctl.addWidget(self.start_btn)
         ctl.addWidget(self.stop_btn)
+        ctl.addWidget(self.home_btn)
         ctl.addWidget(self.retry_btn)
         ctl.addWidget(self.detail)
         ctl.addWidget(self.progress)
@@ -359,15 +395,16 @@ class PolicyPage(QtWidgets.QWidget):
         self.retry_btn.setVisible(self.state == "error" and not self.worker.isRunning() and not self.closing)
 
     def _buttons(self):
-        running = self.state == "running"
+        running = self.state in ("running", "homing")
         self.start_btn.setEnabled(self.state == "ready" and self.worker.loaded)
         self.stop_btn.setEnabled(running)
+        self.home_btn.setEnabled(self.state in ("ready", "loading") and bool(getattr(self.runner, "can_go_home", False)))
         self.task.setEnabled(not running)
         self.seconds.setEnabled(not running)
 
     @property
     def running(self) -> bool:
-        return self.state == "running"
+        return self.state in ("running", "homing")
 
     # ------------------------------------------------------------------ actions
     def on_start(self):
@@ -381,6 +418,14 @@ class PolicyPage(QtWidgets.QWidget):
         self.start_btn.setEnabled(False)
         self.log_line(f"Start: {task!r}")
         self.worker.start_episode(task, self.seconds.value())
+
+    def on_home(self):
+        if self.state not in ("ready", "loading") or not getattr(self.runner, "can_go_home", False):
+            return
+        self.home_btn.setEnabled(False)
+        self.start_btn.setEnabled(False)
+        self.log_line("Go to rest")
+        self.worker.go_home()
 
     def on_stop(self):
         if self.running:

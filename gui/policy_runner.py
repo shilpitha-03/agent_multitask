@@ -59,6 +59,62 @@ class PolicyRunner:
     def disconnect(self) -> None:
         """Close the robot and the cameras. Torque stays on (the arm keeps holding)."""
 
+    can_go_home = False            # True: the page offers "Go to rest" (the runner implements go_home)
+
+    def go_home(self, stop, log) -> str:
+        """Move the arm slowly to the rest pose. `stop` (threading.Event) set = stop now and return;
+        `log(text)` writes to the page's log. The caller holds the arm afterwards. Returns one line."""
+        raise NotImplementedError("this runner cannot move the arm")
+
+
+# ---------------------------------------------------------------- going to rest
+HOME_SPEED_DEG_S = 20.0            # like config.yaml motion.speed_deg_s (the agent's speed)
+HOME_CLEAR_MM = 60.0               # like motion.travel_clear_mm: the gripper point this high is clear of the table
+HOME_NEAR_MM = 40.0                # lower than that only this close (horizontally) to the start or the rest point
+
+
+def plan_home(q_now6, q_rest5, fk_xyz_mm, fps: float = 30.0, speed_deg_s: float = HOME_SPEED_DEG_S, via=()):
+    """Joint path from q_now6 (5 joints + gripper, LeRobot degrees) to the rest pose's 5 joints, the gripper
+    kept where it is (a held object stays held). fk_xyz_mm(q5) = the gripper point (x, y, z above the table, mm).
+    The agent's rule: the gripper point travels at least 60 mm above the table, and may be lower only within
+    40 mm (horizontally) of where it starts or of the rest point: rise first, come down last.
+    Tries: all joints together; the shoulder lift first; lift + elbow first; then through each `via` pose
+    (5 joints, e.g. the high "scene" pose). Returns (q6 waypoints at `fps`, description).
+    Raises RuntimeError if no order keeps to the rule (nothing moves then)."""
+    q0 = np.asarray(q_now6, float)
+    q_end = np.asarray(q_rest5, float)
+    grip = float(q0[5])
+    step = speed_deg_s / max(fps, 1e-3)
+    p0, p1 = np.asarray(fk_xyz_mm(q0[:5]), float), np.asarray(fk_xyz_mm(q_end), float)
+
+    def floor(p):
+        f = HOME_CLEAR_MM
+        if np.hypot(*(p[:2] - p0[:2])) <= HOME_NEAR_MM:
+            f = min(f, p0[2])
+        if np.hypot(*(p[:2] - p1[:2])) <= HOME_NEAR_MM:
+            f = min(f, p1[2])
+        return f - 3.0
+
+    def mask(m):
+        return np.where(m, q_end, q0[:5])
+    orders = [("all joints together", [q_end]),
+              ("shoulder lift first, then the rest", [mask([0, 1, 0, 0, 0]), q_end]),
+              ("shoulder lift and elbow first, then the rest", [mask([0, 1, 1, 0, 0]), q_end])]
+    orders += [(f"through the {n} pose", [np.asarray(v, float), q_end]) for n, v in via]
+    worst = []
+    for name, targets in orders:
+        path, a = [], q0[:5]
+        for b in targets:
+            n = max(1, int(np.ceil(np.max(np.abs(b - a)) / step)))
+            path += [a + (b - a) * (i / n) for i in range(1, n + 1)]
+            a = b
+        margin, low = min((p[2] - floor(p), p[2]) for p in map(lambda q: np.asarray(fk_xyz_mm(q), float), path))
+        if margin >= 0:
+            return [np.r_[q, grip] for q in path], f"{name}: {len(path) / fps:.1f} s"
+        worst.append(f"{name}: {low:.0f} mm above the table away from the start and rest points")
+    raise RuntimeError(f"no safe path to rest from here (gripper point {p0[2]:.0f} mm above the table; it must "
+                       f"travel at least {HOME_CLEAR_MM:.0f} mm up): " + "; ".join(worst))
+
 
 def _open_cv2(device, width=None, height=None, fps=None):
     import cv2

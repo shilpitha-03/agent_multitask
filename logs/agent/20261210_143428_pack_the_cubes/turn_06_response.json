@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.3,
+    "input_tokens": 4,
+    "output_tokens": 126,
+    "cache_read_tokens": 8737,
+    "cache_write_tokens": 562,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: The red cube and the yellow cube are both in the brown cup, verified by camera and confirmed in the final scene check, and the arm is at rest. The yellow cube's first pick was refused at the close-up look (the camera and colour mask disagreed on its position). It succeeded after a new search. The pencil sharpener was not part of \"pack the cubes\" and stays on the table.",
+      "type": "text"
+    }
+  ]
+}

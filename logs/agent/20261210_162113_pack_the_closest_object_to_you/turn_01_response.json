@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.02,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 4479,
+    "cache_write_tokens": 48,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "I will start with a scene report to see where every object is, so I can work out which one is closest to the robot base.\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

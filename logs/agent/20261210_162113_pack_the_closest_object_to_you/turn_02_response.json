@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.52,
+    "input_tokens": 4,
+    "output_tokens": 192,
+    "cache_read_tokens": 4527,
+    "cache_write_tokens": 583,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Distances from the robot base (at the origin) in the table plane: yellow cube sqrt(204\u00b2+24\u00b2) \u2248 205 mm, red cube \u2248 267 mm, sharpener \u2248 275 mm. The yellow cube is closest, so I will pick it and put it in the brown cup, then verify.\n\n```python\nr = pick(\"yellow cube\")\nprint(r)\nif r == \"picked\":\n    p = place_in(destination_for(\"yellow cube\"))\n    print(p)\n    if p == \"placed\":\n        print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

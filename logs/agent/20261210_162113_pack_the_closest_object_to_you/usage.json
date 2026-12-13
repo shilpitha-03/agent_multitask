@@ -1,0 +1,38 @@
+[
+  {
+    "latency_s": 1.02,
+    "input_tokens": 4,
+    "output_tokens": 55,
+    "cache_read_tokens": 4479,
+    "cache_write_tokens": 48,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.52,
+    "input_tokens": 4,
+    "output_tokens": 192,
+    "cache_read_tokens": 4527,
+    "cache_write_tokens": 583,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.12,
+    "input_tokens": 4,
+    "output_tokens": 66,
+    "cache_read_tokens": 5110,
+    "cache_write_tokens": 1449,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  {
+    "latency_s": 1.08,
+    "input_tokens": 4,
+    "output_tokens": 83,
+    "cache_read_tokens": 6559,
+    "cache_write_tokens": 685,
+    "stop_reason": "end_turn",
+    "request_id": null
+  }
+]

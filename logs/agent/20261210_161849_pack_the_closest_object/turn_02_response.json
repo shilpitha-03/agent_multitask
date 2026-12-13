@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 2.34,
+    "input_tokens": 4,
+    "output_tokens": 271,
+    "cache_read_tokens": 4525,
+    "cache_write_tokens": 563,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS0wYKEAgUGAI4AUIIdGhpbmtpbmcSDGVPWUt6ELJyDUIAXRoM893D/XHjG417vWCMIjCc+0FGq8Ip7qfhKldyi1/mM9andwARoyieLk/J+rGXhrrtjaLvUdfCoexcRkb6WM4q8AWfs39hzftqb6sNe3NK/+z66dz3zdVQmHycamhfmDXO4Le+AO8mQrq0I6zy2Wapz6uB+6QeJN83rMIEiW2iHV/SXO6wfrof0m61VVI3Ry6IDxWksiZlpYurEvHoVF6a6Qhm7G2Qvwn5QhIX5Oqo7KsShU6+D59kRimuX+/lVqQYE69y2+50PgWyqWxOpsguCLyevodJq8rGqZQTGejng/55VWlNNVaCMJdIqN/U5cVKDZs7tD23219UFYz7o5EVKxfPkNovF/5ialb1nrGgzOwgtpR/WZzaJqcAq1811sC4y+gzHMVG3wSPMOUZDjvtPzg1hHs87ypuHSrD2AIDjUl80rj66uBEa1x+p6AIQYSnNP1c8FjBVenRqOPKEfB9VCC+C+Zc8hE/Iw7IurxWJvRUVRB8lYf2Uj2w1HmYUiFKOjUShy0WjnVhXEVsk81050EJakhw1J1MxGcXuHvIgZgbJiCS74eLAYvBLWsU9d4XaZ8/0gyxaAJNrH2fvxcA7aQNZjT5U46FOr39Kavba/yWb4oPpWr1/YHsZjblffbsa4IeA9WYZ2SpbW2VnICqlQuXmkCck4QrRvtKiNooVuTwBOgkuEzN+CYHH0ajrQZ5iIisiCQ2vatek/2Estnxeyc9mMT0lNux1BQK9TUtLynXh11SlcVTuN2wXF1iARxwenKqYkM7SPOP04kSyJ6jvvqJhUT/a3rele2ap/VtZ6MTKt77OddpcwYqBmgJ221fjzPI7Zsrr/Bnh/z2jxAYRkqKC7vLIHrQwZr1Nwu/O3TXV6zHlvNOwbHIxOz69SFQnKETsweVB3P/Nc8xIkz+qkHxmH4wE4vFj/tquP5Y3V2RQyERHQLkyuvv9Hl8JH1Cste15SWfVCkj+ueuuDIB9Zp4wVsjknay2n3QuQ/PHPbStx38c19/8T+kbtqj26I9Q+B6NAsCFF77bFe5FFl976XpkqphGeJHXP+8+rK3UugJsNf4Z7CvdExLZpbSSx8fhBgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The yellow cube is closest to the robot base (about 206 mm, versus 260 mm for the sharpener and 268 mm for the red cube), so I'll pack it into the brown cup and verify. If any step fails I'll report the failing stage.\n\n```python\nres = pick(\"yellow cube\")\nprint(res)\nif res == \"picked\":\n    p = place_in(destination_for(\"yellow cube\"))\n    print(p)\n    if p == \"placed\":\n        print(verify_in(\"brown cup\", \"yellow cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

@@ -16,7 +16,9 @@ cameras:                        # name -> camera. The names must match the polic
     device: null                # null = config.yaml camera.device. A /dev/v4l/by-id/... path or an index.
     width: 640
     height: 480
-    fps: null                   # null = the camera's default rate
+    fps: 30                     # required by LeRobot; the training datasets were recorded at 30 fps
+    rotation: -90               # as the training demos were recorded (images 480 wide x 640 high); width / height
+                                # above are the camera's raw capture size, before rotating
 
 defaults:                       # every vla entry gets these unless it sets its own
   fps: 30                       # control rate (steps per second)
@@ -41,7 +43,8 @@ policies:
     group: Vision-language-action policies
     kind: vla
     runner: gui.lerobot_runner:LeRobotRunner
-    checkpoint: null            # Hugging Face repo id or a local pretrained_model/ folder
+    checkpoint: asma-4a/xvla_so101_sharpener_cube_v2   # final model (no train_config.json in the repo)
+    rename_map: {"observation.images.wrist": "observation.images.image"}   # ASSUMED, as the cotrain XVLA was trained (same inputs)
 
   - key: smolvla
     title: SmolVLA
@@ -49,7 +52,8 @@ policies:
     group: Vision-language-action policies
     kind: vla
     runner: gui.lerobot_runner:LeRobotRunner
-    checkpoint: null
+    checkpoint: shilpitha-03/smolvla_sharpener_cube    # repo root = final model (15000 steps), real demos
+    rename_map: {"observation.images.wrist": "observation.images.camera2"}  # from its train_config.json
 
   - key: xvla_synth
     title: XVLA (synthetic demos)
@@ -57,7 +61,11 @@ policies:
     group: Fine-tuned on synthetic demos
     kind: vla
     runner: gui.lerobot_runner:LeRobotRunner
-    checkpoint: null
+    # shilpitha-03/xvla_so101_sharpener_cube_cotrain (private), step 15000. The runner cannot load a repo SUBFOLDER,
+    # so the checkpoint was downloaded here (outside the repo, 3.3 GB) with huggingface_hub.snapshot_download(
+    #   allow_patterns=["checkpoints/015000/pretrained_model/*"], local_dir=~/Documents/so101/final_demo/checkpoints/xvla_so101_sharpener_cube_cotrain)
+    checkpoint: /home/shilpitha/Documents/so101/final_demo/checkpoints/xvla_so101_sharpener_cube_cotrain/checkpoints/015000/pretrained_model
+    rename_map: {"observation.images.wrist": "observation.images.image"}    # from its train_config.json
 
   - key: smolvla_synth
     title: SmolVLA (synthetic demos)
@@ -65,4 +73,7 @@ policies:
     group: Fine-tuned on synthetic demos
     kind: vla
     runner: gui.lerobot_runner:LeRobotRunner
-    checkpoint: null
+    # vanil1/smolvla_sharpener_cube_synth (real + synthetic demos, 20000 steps), downloaded here because its config.json
+    # has two fields this LeRobot does not know (dtype, optimizer_fused; both null): removed in the local copy
+    checkpoint: /home/shilpitha/Documents/so101/final_demo/checkpoints/smolvla_sharpener_cube_synth
+    rename_map: {"observation.images.wrist": "observation.images.camera2"}  # from its train_config.json

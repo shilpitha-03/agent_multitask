@@ -104,7 +104,7 @@ def open_page(app, w, key):
 
 # ---------------------------------------------------------------- policies.yaml
 def test_policies_yaml_has_the_five_policies():
-    ps = policies()
+    ps = policies(checkpoint=None)                    # unlinked, whatever policies.yaml links
     assert [p["key"] for p in ps] == KEYS
     assert [p["kind"] for p in ps] == ["claude"] + ["vla"] * 4
     vla = ps[1]
@@ -120,14 +120,14 @@ def test_policies_yaml_has_the_five_policies():
 
 
 def test_check_opens_no_hardware():
-    lines = check(policies())
+    lines = check(policies(checkpoint=None))
     assert sum("NOT LINKED" in s for s in lines) == 4 and any(s.startswith("robot port") for s in lines)
     ps = policies(checkpoint="/nonexistent/ckpt")
     assert "local folder MISSING" in "\n".join(check(ps)) and "imports" in "\n".join(check(ps))
 
 
 def test_banner_says_what_really_happens():
-    vla = policies()[1]
+    vla = policies(checkpoint=None)[1]
     assert "camera only" in banner_text(vla)
     assert "pretend episode" in banner_text(dict(vla, dry_run=True))
     assert "no action is sent" in banner_text(dict(vla, dry_run=True, checkpoint="a/b"))
@@ -201,7 +201,7 @@ class _Cap:
 
 
 def test_not_linked_is_camera_only(app):
-    w, _ = window(app, lambda s: CameraOnlyRunner(s, open_capture=lambda *a: _Cap()))
+    w, _ = window(app, lambda s: CameraOnlyRunner(s, open_capture=lambda *a: _Cap()), checkpoint=None)
     try:
         page = open_page(app, w, "smolvla_synth")
         wait_for(app, lambda: page.cam_labels["wrist"].has_image(), what="a camera frame")
@@ -349,3 +349,68 @@ def test_lerobot_runner_step(dry, capsys):
     else:
         assert r.robot.sent == [{f"{m}.pos": float(i) for i, m in enumerate(MOTORS)}]
         assert r.robot.bus.writes == ["Goal_Position"]                       # hold: freeze where it is
+
+
+# ---------------------------------------------------------------- go to rest
+def test_plan_home_rises_first_and_keeps_the_gripper():
+    import yaml as _yaml
+    from gui.policy_runner import plan_home
+    from skills.geometry import load_kinematics
+    from skills.settings import load_config
+    cfg = load_config()
+    kin, poses = load_kinematics(cfg), _yaml.safe_load(Path(cfg["poses_file"]).read_text())
+
+    def xyz(q):
+        return kin.fk(np.asarray(q, float))[:3, 3] * 1000.0
+    rest, scene = poses["rest"]["joints_deg"], poses["scene"]["joints_deg"]
+    grasp = [-28.6, 102.6, -56.4, 52.2, 83.5, 60.0]   # a real grasp (Dec 8 22:34), 9 mm up
+    path, how = plan_home(grasp, rest, xyz, via=[("scene", scene)])
+    assert np.allclose(path[-1][:5], rest) and all(q[5] == 60.0 for q in path)        # gripper unchanged
+    assert max(np.max(np.abs(b[:5] - a[:5])) for a, b in zip(path, path[1:])) <= 20.0 / 30 + 1e-9
+    p0 = xyz(grasp[:5])
+    for q in path:                                         # 60 mm up before moving 40 mm away from the start
+        p = xyz(q[:5])
+        if np.hypot(*(p[:2] - p0[:2])) > 40 and np.hypot(*(p[:2] - xyz(rest)[:2])) > 40:
+            assert p[2] >= 57
+    with pytest.raises(RuntimeError, match="no safe path"):
+        plan_home(grasp, rest, lambda q: (q[0] * 10.0, q[1] * 10.0, 5.0))   # everything low: refuse
+
+
+class HomingRunner(FakeRunner):
+    can_go_home = True
+
+    def go_home(self, stop, log):
+        self.calls.append("go_home")
+        log("go to rest: fake path")
+        for _ in range(200):
+            if stop.wait(0.01):
+                return "stopped on the way to rest"
+        return "at the rest pose"
+
+
+def test_go_to_rest_button_and_stop(app):
+    w, made = window(app, HomingRunner, checkpoint="fake/ckpt")
+    try:
+        page = open_page(app, w, "smolvla")
+        wait_for(app, lambda: page.start_btn.isEnabled(), what="the policy to load")
+        assert page.home_btn.isVisible() and page.home_btn.isEnabled()
+        page.home_btn.click()
+        wait_for(app, lambda: page.state == "homing", what="going to rest")
+        assert page.stop_btn.isEnabled() and not page.start_btn.isEnabled() and not page.home_btn.isEnabled()
+        page.stop_btn.click()
+        wait_for(app, lambda: page.state == "ready", what="back to ready")
+        r = made["smolvla"]
+        assert r.calls[-2:] == ["go_home", "hold"] and "stopped on the way to rest" in page.log.toPlainText()
+        page.home_btn.click()
+        wait_for(app, lambda: "at the rest pose" in page.log.toPlainText(), what="arriving at rest", timeout=10)
+    finally:
+        w.close()
+
+
+def test_no_go_to_rest_without_a_robot(app):
+    w, _ = window(app, lambda s: CameraOnlyRunner(s, open_capture=lambda *a: _Cap()), checkpoint=None)
+    try:
+        page = open_page(app, w, "xvla")
+        assert page.home_btn.isHidden()
+    finally:
+        w.close()

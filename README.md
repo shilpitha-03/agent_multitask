@@ -1,4 +1,62 @@
-# agent_multitask: step 1, locating a cube with Claude vision
+# agent_multitask
+
+Control an SO-101 arm from a demo GUI with five policies:
+- **Code-as-policy:** Claude writes and runs the robot code, step by step.
+- **XVLA** and **SmolVLA:** trained on real demos.
+- **XVLA** and **SmolVLA fine-tuned on synthetic demos.**
+
+## Quick start: set up and run the GUI
+
+**1. Get the code and the environment.**
+```bash
+git clone https://github.com/shilpitha-03/agent_multitask.git && cd agent_multitask
+git checkout gui
+conda activate lerobot                 # a LeRobot env with the SO-101 (feetech) extras
+pip install anthropic PyQt5
+```
+
+**2. Point it at your arm and camera.** Edit `config.yaml`:
+- `robot.port`, `robot.id` and `robot.calibration_dir`: `robot.id` is the name of your existing LeRobot calibration
+  file, without `.json`. No recalibration is needed.
+- `camera.device`: the wrist camera. To find it, run `v4l2-ctl --list-devices` and `ls /dev/serial/by-id/`.
+
+**3. Enter your API keys.** Set them in your shell only. The code never writes them to a file or a log.
+- **Claude** (needed for the Code-as-policy page): use an API key from https://platform.claude.com/settings/keys.
+  Signing in to Claude Code with `/login` does **not** give this code an API key.
+  ```bash
+  export ANTHROPIC_API_KEY=sk-ant-...      # or sign in once with: ant auth login
+  ```
+  Only Anthropic's API is supported. The models are set in `config.yaml` (`claude-sonnet-5-5` by default), or with
+  `--model`.
+- **Hugging Face** (only needed for private checkpoints):
+  ```bash
+  hf auth login                            # or: export HF_TOKEN=hf_...
+  ```
+  The XVLA and SmolVLA pages don't need the Claude key.
+
+**4. Connect the policies.** Edit `policies.yaml`. For each card:
+- set `checkpoint` to a Hugging Face repo id or a local `pretrained_model/` folder;
+- set `rename_map` to map the camera to the image key the policy was trained with.
+
+The two synthetic-demo checkpoints are local folders under `~/Documents/so101/final_demo/checkpoints/`, outside this
+repo. On another machine, download them as described in the comments in `policies.yaml`, then change the paths. A
+card whose `checkpoint` is `null` shows the camera only. Full guide: [docs/GUI_POLICIES.md](docs/GUI_POLICIES.md).
+
+**5. Run.** Go from safe to live:
+```bash
+python run_gui.py --check                    # what is set up; opens no hardware
+python run_gui.py --dry-run --fake-camera    # click through every page, no hardware
+python run_gui.py --dry-run                  # real camera + joints, the policy runs, nothing moves
+python run_gui.py                            # live: the arm MOVES
+```
+STOP (or Esc) holds the arm where it is, with torque on. **Go to rest** moves the arm slowly to the `rest` pose. Keep
+a hand on the power switch.
+
+Everything else (the agent from the command line, the skills, the locate tools) is described below.
+
+---
+
+## Step 1: locating a cube with Claude vision
 
 This step checks one thing: can Claude find a cube in the wrist-camera image well enough to get
 its position in the robot base frame? The full agent comes later (see PLAN.md).

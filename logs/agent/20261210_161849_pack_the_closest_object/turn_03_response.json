@@ -1,0 +1,23 @@
+{
+  "usage": {
+    "latency_s": 1.64,
+    "input_tokens": 4,
+    "output_tokens": 177,
+    "cache_read_tokens": 5088,
+    "cache_write_tokens": 616,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "signature": "CAQS0QcKEAgUGAI4AUIIdGhpbmtpbmcSDMMhgXLQd3840Z5+xBoM+GlziyVIIg+zduA7IjBQElHYIEIjdATUqxcFR4DP4CqICKo+PIi+mqExNjbLv5EKYW4FIXT0ESLqWWXDBYEq7gZwSXOg/drtGt1m1uXjr7mpzX5ia1nXGHonVDdu64RPIi0RGh6fiHBosVmY0NZiAmGrOnqz2FgR7SpMpHCqW9v2YtC2yVEZjX5VZC3mbTwR4lA0dHg/8WN/mv7GZliNOcGMDM6+tK3E4uO5uywj+TKKn21bixsQnbhfVnnRwneK3DpH7MwpR5/K2Zx4NxlpXpsBcTJJDOijzpmZwsSu17xY+un8qPpqu7DuuHAZbht6JiwPESds7Jl+KRvtZmfBRNvJq6bwdQbqtPWbBmicmseAzmYfuZusfEo8O9VmE5p3OuSbhUCFx/xQWOlHtc2Tr2OItK7Y5njtBFzGRX78uLJXhuNpkoWj6/uosd4J0uAZkpyQV6d+c4xfLQGkVRJ5LUT3C9YZrtXcoJMXzQMhkz8zC2XKjDKAObutW11x9gr7rZcuOPm+wCP77u+I3SW03WTuFKTXZRBtQfrcvBVkmSzKZI0FvTPOAB6NUJePkOA8+LZMod6eCBLVzQ5w3o03WjVBo7oK5JMcblwZqjjBXXPEkvCX1NdgO8lFJaxD0Z9Pqp7nOCVV3PWcv4dnbCDHInYOu1Ntesxv11CubaX5m4iC+TmPRKMpUqhOGYmEodhd+NZGYuNxSNZgYaVBXPqkgYI37YZH99wF3bXwNUojFGrYdtbtD6GAKLTULn2N8QyZRUV9ADI8qffIB//nYynN6h2uIDDMD3U3KjWXAHyrJkYOn2QGnHVAgJDvmiXuql9RzP3PZgr9oSU0wkdauKhghFOuqjocm1PBOXIooWztRc9D6lTDC5Ud8QqrfOAhkfL+lWwSCq6FQeVQDj12QmP8JYjLsnLOy0pNTA8Qlrd3r8B9zD0tLOaDd9lxQxej0LsGyxJRmR6D3cghaPwj5WcvdvBl4LQY7qCgrVrdt5iVDsSbwHpjNJMxK1PeAJAf6oYvLBU7bjODwpN0gEcCD+5mQ4x+TxDNn9irQLT/iPnslitVg21t/ZQanATqvhHj/jR3iXF0W2AfV/jJUHnox7Q6u0PZOGRnAwaTm8x2uIjolbqsiMHfN3JBDywlHjvZQGVNFDNmksb/PuCbEjKYC2MDShNfnox+CIAW8wQTSnD9eqYaq8rd5+tcyisj6OKc9IqejG91ZQQXmQ4nZL62z5kjuja3huUXjFgc2tueV+IjhxgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "The pick stage was refused because the brown cup is out of reach, so the yellow cube was not touched. I'll do the final scene check and fold the arm to rest.\n\n```python\nr = scene_report(move=True)\nprint(r[\"objects\"])\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

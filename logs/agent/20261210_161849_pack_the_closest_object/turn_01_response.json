@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.16,
+    "input_tokens": 4,
+    "output_tokens": 58,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4525,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "I'll start with a scene report to see which object is closest to the robot base, since the instruction doesn't name one.\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

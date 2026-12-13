@@ -1,0 +1,3 @@
+   (target: the red cube as seen by scene_report 3 s ago at (246, 10) mm: going straight to a close-up above it; no look() / search() needed)
+[pick] refused: cannot reach the brown cup at (391, 32) mm, 354 mm from the robot's base axis (place: IK error 8.3 mm). Ask the operator to move it about 84 mm closer to the robot (within about 280 mm of the robot's base axis is comfortable). Checked before picking: the red cube was not picked up.
+refused: cannot reach the brown cup at (391, 32) mm, 354 mm from the robot's base axis (place: IK error 8.3 mm). Ask the operator to move it about 84 mm closer to the robot (within about 280 mm of the robot's base axis is comfortable). Checked before picking: the red cube was not picked up.

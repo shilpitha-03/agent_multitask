@@ -22,6 +22,11 @@ Safety, as in the rest of this repo:
 """
 from __future__ import annotations
 
+import time
+from pathlib import Path
+
+import numpy as np
+
 from .policy_runner import PolicyRunner
 
 
@@ -34,6 +39,7 @@ class LeRobotRunner(PolicyRunner):
         self.action_names: list[str] = []
         self.dry_run = bool(spec.get("dry_run"))
         self.n = 0
+        self._kin = None                                  # forward kinematics, for go_home
 
     # ------------------------------------------------------------------ robot
     def connect(self) -> str:
@@ -48,9 +54,12 @@ class LeRobotRunner(PolicyRunner):
         for name, c in (self.spec.get("cameras") or {}).items():
             dev = c.get("device")
             dev = int(dev) if isinstance(dev, int) or (isinstance(dev, str) and dev.isdigit()) else dev
-            cams[name] = OpenCVCameraConfig(index_or_path=dev, width=c.get("width"), height=c.get("height"),
-                                            fps=c.get("fps"))
-        kw = {"calibration_dir": r["calibration_dir"]} if r.get("calibration_dir") else {}
+            rot = int(c.get("rotation") or 0)          # policies.yaml: width / height = the RAW capture size;
+            w, h = c.get("width"), c.get("height")     # LeRobot's are the rotated frame's, so swap for +-90
+            if rot in (90, -90):
+                w, h = h, w
+            cams[name] = OpenCVCameraConfig(index_or_path=dev, width=w, height=h, fps=c.get("fps"), rotation=rot)
+        kw = {"calibration_dir": Path(r["calibration_dir"]).expanduser()} if r.get("calibration_dir") else {}   # LeRobot needs a Path
         self.robot = SO101Follower(SO101FollowerConfig(
             port=r["port"], id=r.get("id"), cameras=cams, use_degrees=True, disable_torque_on_disconnect=False,
             max_relative_target=r.get("max_relative_target"), **kw))
@@ -93,6 +102,45 @@ class LeRobotRunner(PolicyRunner):
             return
         bus = self.robot.bus
         bus.sync_write("Goal_Position", bus.sync_read("Present_Position"))   # stop where it is, torque on
+
+    can_go_home = True
+
+    def go_home(self, stop, log) -> str:
+        """Slowly to poses.yaml's `rest` (the agent's go_rest pose), gripper unchanged. Dry run: plan only."""
+        import yaml
+
+        from gui.policy_runner import plan_home
+        from skills.geometry import load_kinematics
+        from skills.settings import load_config
+
+        if self.robot is None:
+            raise RuntimeError("not connected")
+        cfg = load_config()
+        poses = yaml.safe_load(Path(cfg["poses_file"]).read_text()) or {}
+        if "rest" not in poses:
+            raise RuntimeError(f"no 'rest' pose in {cfg['poses_file']} (record it with tools/pose_arm.py --save rest)")
+        if self._kin is None:
+            self._kin = load_kinematics(cfg)
+        kin, table_mm = self._kin, float((cfg.get("workspace") or {}).get("table_z_mm", 0.0))
+        names = list(self.robot.bus.motors)                       # shoulder_pan ... gripper
+        pos = self.robot.bus.sync_read("Present_Position")        # degrees (use_degrees=True), gripper 0..100
+        q_now = np.array([float(pos[n]) for n in names])
+        def xyz(q5):                                              # gripper point, mm, z above the table
+            p = kin.fk(np.asarray(q5, float))[:3, 3] * 1000.0
+            return p[0], p[1], p[2] - table_mm
+        via = [(n, poses[n]["joints_deg"]) for n in ("scene",) if n in poses]
+        path, how = plan_home(q_now, poses["rest"]["joints_deg"], xyz, self.fps, via=via)
+        log(f"go to rest: {how}")
+        if self.dry_run:
+            return f"DRY RUN: would move to rest ({how}); nothing sent"
+        period = 1.0 / max(self.fps, 1e-3)
+        for q in path:
+            if stop.is_set():
+                return "stopped on the way to rest: the arm holds where it is"
+            t = time.perf_counter()
+            self.robot.send_action({f"{n}.pos": float(v) for n, v in zip(names, q)})
+            stop.wait(max(0.0, period - (time.perf_counter() - t)))
+        return "at the rest pose"
 
     def disconnect(self) -> None:
         if self.robot is not None:

@@ -1,0 +1,4 @@
+{
+  "role": "user",
+  "content": "Instruction from the operator: pack the closest object to you\n\nRobot state: not holding anything; vision calls used 0/25\n\nWrite the first code block."
+}

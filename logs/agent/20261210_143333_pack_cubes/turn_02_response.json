@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.21,
+    "input_tokens": 4,
+    "output_tokens": 134,
+    "cache_read_tokens": 4524,
+    "cache_write_tokens": 559,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Picking the red cube first since it is visible, then placing it in the brown cup and verifying; the yellow cube was not seen, so I will search for it afterwards.\n\n```python\nres = pick(\"red cube\")\nprint(res)\nif res == \"picked\":\n    p = place_in(destination_for(\"red cube\"))\n    print(p)\n    if p == \"placed\":\n        print(verify_in(\"brown cup\", \"red cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 0.9,
+    "input_tokens": 4,
+    "output_tokens": 60,
+    "cache_read_tokens": 4479,
+    "cache_write_tokens": 46,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Starting with a scene report from the wide \"scene\" pose to see where the cubes and cups are, before picking anything.\n\n```python\nr = scene_report(move=True)\nprint(r)\n```",
+      "type": "text"
+    }
+  ]
+}

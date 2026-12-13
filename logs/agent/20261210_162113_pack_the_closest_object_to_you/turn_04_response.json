@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.08,
+    "input_tokens": 4,
+    "output_tokens": 83,
+    "cache_read_tokens": 6559,
+    "cache_write_tokens": 685,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "FINISH: I packed the closest object, the yellow cube, into the brown cup and verified it. The final scene check confirms it is inside, and the arm is at rest. I left the red cube and the pencil sharpener on the table because only the closest object was requested.",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.12,
+    "input_tokens": 4,
+    "output_tokens": 66,
+    "cache_read_tokens": 5110,
+    "cache_write_tokens": 1449,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "The task was only to pack the closest object, which is done and verified. I will do the final scene check and then return to rest.\n\n```python\nr = scene_report(move=True)\nprint(r)\nprint(go_rest())\n```",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "latency_s": 1.32,
+    "input_tokens": 4,
+    "output_tokens": 139,
+    "cache_read_tokens": 4525,
+    "cache_write_tokens": 561,
+    "stop_reason": "end_turn",
+    "request_id": null
+  },
+  "content": [
+    {
+      "citations": null,
+      "text": "Both cubes are on the table and both go into the brown cup. I'll start with the red cube, then place it and verify it in one block, and do the yellow cube afterwards.\n\n```python\np = pick(\"red cube\")\nprint(p)\nif p == \"picked\":\n    pl = place_in(destination_for(\"red cube\"))\n    print(pl)\n    if pl == \"placed\":\n        print(verify_in(\"brown cup\", \"red cube\"))\n```",
+      "type": "text"
+    }
+  ]
+}

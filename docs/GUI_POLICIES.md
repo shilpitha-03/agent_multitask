@@ -14,7 +14,14 @@
 - **Start**;
 - **STOP** (or Esc). STOP leaves the arm holding where it is, with torque on.
 
-Right now none of the four is linked to a checkpoint. Their pages show the camera only, and Start is disabled.
+- **Go to rest**: moves the arm slowly (20°/s) to the `rest` pose in `poses.yaml`, the pose the agent's `go_rest()`
+  uses. The gripper stays as it is, so a held object stays held. The path follows the agent's rule: the gripper point
+  rises to 60 mm before travelling, and comes down only near the rest point. If no joint order (all together, shoulder
+  lift first, lift + elbow first, or through the `scene` pose) keeps to that rule, it refuses and nothing moves.
+  STOP (Esc) holds the arm wherever it is. In `--dry-run` it only logs the plan. The button shows only for a runner
+  that can move the arm (`gui/lerobot_runner.py`).
+
+All four are linked in `policies.yaml` (Dec 10). A card whose `checkpoint` is `null` shows the camera only, and its Start is disabled.
 
 ## Linking a policy
 
