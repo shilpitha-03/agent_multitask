@@ -179,6 +179,8 @@ demos: the objects on their spots, the cups where they were.
   of the scene and are counterfactually balanced: the red and yellow cubes swap places in otherwise identical scenes,
   so the policy can't tell the colours apart by position.
 
+  ![One counterfactual group in the simulated twin: original scene (top) and the same scene with the cubes swapped (bottom), one column per instruction](docs/images/sim_demo.gif)
+
 **Where the files are on this machine:**
 - Cards 2 and 3 load straight from Hugging Face, which caches them in `~/.cache/huggingface/hub`.
 - Cards 4 and 5 load local copies in `~/Documents/so101/final_demo/checkpoints/`, outside this repo:
