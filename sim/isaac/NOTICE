@@ -1,0 +1,7 @@
+The contents of this folder are built for LeIsaac (https://github.com/LightwheelAI/leisaac),
+Copyright LightwheelAI and contributors, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
+
+leisaac_isaacsim62_port.patch modifies LeIsaac files (base commit 24d3bcd) so they run on
+Isaac Sim 6.2 / Isaac Lab 3. The so101_sharpener_cube task, its scripts and assets are new files
+written for this project and follow LeIsaac's task structure.

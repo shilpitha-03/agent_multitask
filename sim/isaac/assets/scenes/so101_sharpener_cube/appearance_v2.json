@@ -1,0 +1,153 @@
+{
+ "_doc": "Twin nominal appearance v2 (opt-in: SO101_APPEARANCE=v2; v1 = as built). Visual-fidelity stage, 2026-12-08. Applied by sharpener_cube_env_cfg.py (lights) and mdp.events.set_scene_materials (startup). Camera model (colour cast WRIST_CAMERA_GAIN, lens remap, ACES tone mapping of the renderer) is unchanged.",
+ "provenance": {
+  "method": "State-forced renders (checks/phase1/render_states_v2.py) at 120 recorded real states: 12 calibration episodes [0,2,4,14,22,36,44,54,62,68,80,88] x poses rest/rise/survey/approach_start/pre_grasp, compared with the real wrist frames (interior pixels; so101-sim/ (calibration workspace, not published) validation/appearance.py, lighting_eval.py). 12 odd validation episodes [1,11,13,15,17,19,21,25,27,33,35,39] held out for checking.",
+  "lights": "ESTIMATED. 54 light/renderer variants scored on (a) the albedo-free mat shading pattern (std of log real/twin mat luminance over 4x3 image cells x 5 poses) and (b) one global scale fitting differently oriented surfaces whose materials were not changed (mat by pose, wall, jaw, red cup, yellow cube). Winner: soft overhead disk above the cups + weak dome (score 0.441 vs 0.588 nominal before material fixes; 0.376 after). Back-fill / high back lights, neutral tone maps (Linear, Reinhard), RTX ambient 0 and indirect-diffuse off were tested and rejected. Intensity set so the global real/twin luminance ratio is ~1 without changing the camera gain (a post-tone-map gain clipped the yellow cube).",
+  "materials": "ESTIMATED under these lights (not measured reflectances): diffuse albedo x real/twin linear ratio (calibration split), 2 render iterations; capped at 0.85 (0.88 yellow, 0.95 robot) for plausibility. Red cube hue error (dE2000 14.7) is a material error: jaw (white PLA) matched within dE 2 so the camera transform is not the cause.",
+  "results_calib_dE2000_nominal_to_v2": {
+   "red_cube": [
+    14.7,
+    1.5
+   ],
+   "tape": [
+    12.5,
+    3.9
+   ],
+   "mat": [
+    4.5,
+    1.5
+   ],
+   "wall": [
+    4.5,
+    0.4
+   ],
+   "jaw": [
+    2.0,
+    2.2
+   ],
+   "red_cup": [
+    2.4,
+    3.0
+   ],
+   "yellow_cube": [
+    3.1,
+    4.0
+   ],
+   "sharpener": [
+    3.9,
+    3.9
+   ]
+  },
+  "outputs": "C:/leisaac/eval/real_replay_validation_v2/appearance/ (renders_*, analysis_*, lighting_eval_*.json)",
+  "previous_values_v1": {
+   "dome": 1600,
+   "ceiling": {
+    "intensity": 2000,
+    "radius": 0.25,
+    "pos": [
+     0.15,
+     0.0,
+     0.58
+    ]
+   },
+   "red_foam": [
+    0.55,
+    0.19,
+    0.12
+   ],
+   "yellow_foam": [
+    0.83,
+    0.61,
+    0.025
+   ],
+   "red_cup_plastic": [
+    0.7,
+    0.07,
+    0.065
+   ],
+   "tape": [
+    0.34,
+    0.27,
+    0.14
+   ],
+   "tape_edge": [
+    0.45,
+    0.4,
+    0.26
+   ],
+   "navy_fabric_mat": [
+    0.61,
+    0.79,
+    0.605
+   ],
+   "white_canvas_wall": [
+    1.37,
+    1.21,
+    1.44
+   ],
+   "robot_color": [
+    0.78,
+    0.75,
+    0.64
+   ]
+  }
+ },
+ "lights": {
+  "dome": {
+   "intensity": 700.0
+  },
+  "ceiling": {
+   "intensity": 7900.0,
+   "radius": 0.15,
+   "pos": [
+    0.4,
+    0.0,
+    0.58
+   ]
+  }
+ },
+ "materials": {
+  "red_foam": [
+   0.85,
+   0.1501,
+   0.1046
+  ],
+  "yellow_foam": [
+   0.88,
+   0.7009,
+   0.0287
+  ],
+  "red_cup_plastic": [
+   0.85,
+   0.1233,
+   0.1101
+  ],
+  "tape": [
+   0.36,
+   0.3224,
+   0.1851
+  ],
+  "tape_edge": [
+   0.4766,
+   0.4777,
+   0.3437
+  ]
+ },
+ "textures": {
+  "navy_fabric_mat": [
+   0.4455,
+   0.6592,
+   0.554
+  ],
+  "white_canvas_wall": [
+   1.1064,
+   1.2293,
+   1.4171
+  ]
+ },
+ "robot_color": [
+  0.95,
+  0.95,
+  0.79
+ ]
+}

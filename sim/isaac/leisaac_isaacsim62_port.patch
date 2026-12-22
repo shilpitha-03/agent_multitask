@@ -1,0 +1,988 @@
+diff --git a/scripts/environments/teleoperation/teleop_se3_agent.py b/scripts/environments/teleoperation/teleop_se3_agent.py
+index a467482..0412971 100644
+--- a/scripts/environments/teleoperation/teleop_se3_agent.py
++++ b/scripts/environments/teleoperation/teleop_se3_agent.py
+@@ -162,8 +162,9 @@ def main():  # noqa: C901
+     task_name = args_cli.task
+ 
+     if args_cli.quality:
+-        env_cfg.sim.render.antialiasing_mode = "FXAA"
+-        env_cfg.sim.render.rendering_mode = "quality"
++        # Isaac Lab 3: no sim.render / 'quality' preset; apply the equivalent RTX settings directly
++        from leisaac.utils.env_utils import set_rtx
++        set_rtx(antialiasing_mode="FXAA", enable_reflections=True, enable_global_illumination=True)
+ 
+     # precheck task and teleop device
+     if "BiArm" in task_name:
+diff --git a/source/leisaac/leisaac/assets/robots/lerobot.py b/source/leisaac/leisaac/assets/robots/lerobot.py
+index 1d80101..d018c18 100644
+--- a/source/leisaac/leisaac/assets/robots/lerobot.py
++++ b/source/leisaac/leisaac/assets/robots/lerobot.py
+@@ -23,7 +23,7 @@ SO101_FOLLOWER_CFG = ArticulationCfg(
+     ),
+     init_state=ArticulationCfg.InitialStateCfg(
+         pos=(2.2, -0.61, 0.89),
+-        rot=(0.0, 0.0, 0.0, 1.0),
++        rot=(0.0, 0.0, 1.0, 0.0),
+         joint_pos={
+             "shoulder_pan": 0.0,
+             "shoulder_lift": 0.0,
+@@ -97,7 +97,7 @@ LEKIWI_CFG = ArticulationCfg(
+     ),
+     init_state=ArticulationCfg.InitialStateCfg(
+         pos=(0.0, 0.0, 0.0),
+-        rot=(1.0, 0.0, 0.0, 0.0),
++        rot=(0.0, 0.0, 0.0, 1.0),
+         joint_pos={
+             "shoulder_pan": 0.0,
+             "shoulder_lift": 0.0,
+diff --git a/source/leisaac/leisaac/datagen/state_machine/pick_orange.py b/source/leisaac/leisaac/datagen/state_machine/pick_orange.py
+index bf63d4c..402e9d7 100644
+--- a/source/leisaac/leisaac/datagen/state_machine/pick_orange.py
++++ b/source/leisaac/leisaac/datagen/state_machine/pick_orange.py
+@@ -92,7 +92,7 @@ class PickOrangeStateMachine(StateMachineBase):
+         )
+         env.sim.step(render=False)
+         env.scene.update(dt=env.physics_dt)
+-        self._rest_ee_pos_world = robot.data.body_pos_w[:, -1, :].clone()
++        self._rest_ee_pos_world = robot.data.body_pos_w.torch[:, -1, :].clone()
+ 
+     def check_success(self, env) -> bool:
+         """Return True if all oranges are on the plate and the arm is at rest."""
+@@ -125,7 +125,7 @@ class PickOrangeStateMachine(StateMachineBase):
+         if self._orange_now == self._num_oranges and self._step_count >= 680 and self._rest_joint_pos is not None:
+             robot = env.scene["robot"]
+             if self._step_count == 680:
+-                self._home_start_pos = robot.data.joint_pos.clone()
++                self._home_start_pos = robot.data.joint_pos.torch.clone()
+             if self._home_start_pos is not None:
+                 alpha = min((self._step_count - 680) / 299.0, 1.0)
+                 blended = self._home_start_pos + (self._rest_joint_pos - self._home_start_pos) * alpha
+@@ -140,10 +140,10 @@ class PickOrangeStateMachine(StateMachineBase):
+         num_envs = env.num_envs
+         step = self._step_count
+ 
+-        orange_pos_w = env.scene[f"Orange00{self._orange_now}"].data.root_pos_w.clone()
+-        plate_pos_w = env.scene["Plate"].data.root_pos_w.clone()
+-        robot_base_pos_w = robot.data.root_pos_w.clone()
+-        robot_base_quat_w = robot.data.root_quat_w.clone()
++        orange_pos_w = env.scene[f"Orange00{self._orange_now}"].data.root_pos_w.torch.clone()
++        plate_pos_w = env.scene["Plate"].data.root_pos_w.torch.clone()
++        robot_base_pos_w = robot.data.root_pos_w.torch.clone()
++        robot_base_quat_w = robot.data.root_quat_w.torch.clone()
+ 
+         target_quat_w = quat_from_euler_xyz(
+             torch.tensor(0.0, device=device),
+@@ -153,7 +153,7 @@ class PickOrangeStateMachine(StateMachineBase):
+         target_quat = quat_mul(quat_inv(robot_base_quat_w), target_quat_w)
+ 
+         if self._orange_now == 1 and step == 0:
+-            self._initial_ee_pos = robot.data.body_pos_w[:, -1, :].clone()
++            self._initial_ee_pos = robot.data.body_pos_w.torch[:, -1, :].clone()
+ 
+         if self._orange_now == 1 and step < _APPROACH_STEPS:
+             target_pos_w, gripper_cmd = self._phase_approach_hover(orange_pos_w, num_envs, device)
+diff --git a/source/leisaac/leisaac/devices/device_base.py b/source/leisaac/leisaac/devices/device_base.py
+index 5e737bf..d17ccdc 100644
+--- a/source/leisaac/leisaac/devices/device_base.py
++++ b/source/leisaac/leisaac/devices/device_base.py
+@@ -203,10 +203,10 @@ class Device(DeviceBase):
+         delta_rotvec_f = math_utils.axis_angle_from_quat(delta_quat_f)
+ 
+         frame_pos, frame_quat = (
+-            self.robot_asset.data.root_pos_w,
+-            self.robot_asset.data.body_quat_w[:, self.target_frame_idx],
++            self.robot_asset.data.root_pos_w.torch,
++            self.robot_asset.data.body_quat_w.torch[:, self.target_frame_idx],
+         )  # don't consider frame pos here
+-        root_pos, root_quat = self.robot_asset.data.root_pos_w, self.robot_asset.data.root_quat_w
++        root_pos, root_quat = self.robot_asset.data.root_pos_w.torch, self.robot_asset.data.root_quat_w.torch
+         _, frame2root = math_utils.subtract_frame_transforms(root_pos, root_quat, frame_pos, frame_quat)
+         frame2root_quat = math_utils.quat_unique(frame2root)
+ 
+diff --git a/source/leisaac/leisaac/devices/lekiwi/lekiwi_gamepad.py b/source/leisaac/leisaac/devices/lekiwi/lekiwi_gamepad.py
+index 790bb1b..8b93a4d 100644
+--- a/source/leisaac/leisaac/devices/lekiwi/lekiwi_gamepad.py
++++ b/source/leisaac/leisaac/devices/lekiwi/lekiwi_gamepad.py
+@@ -55,7 +55,7 @@ class LeKiwiGamepad(SO101Gamepad):
+ 
+         wheel_action_user = torch.tensor(self._vel_command, device=self.env.device).repeat(self.env.num_envs, 1)
+ 
+-        robot_base_theta = self.env.scene["robot"].data.joint_pos[:, self._joint_names.index("base_theta")]
++        robot_base_theta = self.env.scene["robot"].data.joint_pos.torch[:, self._joint_names.index("base_theta")]
+         wheel_action_world = convert_lekiwi_wheel_action_robot2env(wheel_action_user, robot_base_theta)[0]
+         wheel_action_world = wheel_action_world.cpu().numpy()
+ 
+diff --git a/source/leisaac/leisaac/devices/lekiwi/lekiwi_keyboard.py b/source/leisaac/leisaac/devices/lekiwi/lekiwi_keyboard.py
+index 72d2357..f5682be 100644
+--- a/source/leisaac/leisaac/devices/lekiwi/lekiwi_keyboard.py
++++ b/source/leisaac/leisaac/devices/lekiwi/lekiwi_keyboard.py
+@@ -55,7 +55,7 @@ class LeKiwiKeyboard(SO101Keyboard):
+ 
+         wheel_action_user = torch.tensor(self._vel_command, device=self.env.device).repeat(self.env.num_envs, 1)
+ 
+-        robot_base_theta = self.env.scene["robot"].data.joint_pos[:, self._joint_names.index("base_theta")]
++        robot_base_theta = self.env.scene["robot"].data.joint_pos.torch[:, self._joint_names.index("base_theta")]
+         wheel_action_world = convert_lekiwi_wheel_action_robot2env(wheel_action_user, robot_base_theta)[0]
+         wheel_action_world = wheel_action_world.cpu().numpy()
+ 
+diff --git a/source/leisaac/leisaac/devices/lekiwi/lekiwi_leader.py b/source/leisaac/leisaac/devices/lekiwi/lekiwi_leader.py
+index 94f37b5..d4d3d8a 100644
+--- a/source/leisaac/leisaac/devices/lekiwi/lekiwi_leader.py
++++ b/source/leisaac/leisaac/devices/lekiwi/lekiwi_leader.py
+@@ -63,7 +63,7 @@ class LeKiwiLeader(Device):
+ 
+         wheel_action_user = torch.tensor(self._vel_command, device=self.env.device).repeat(self.env.num_envs, 1)
+ 
+-        robot_base_theta = self.env.scene["robot"].data.joint_pos[:, self._joint_names.index("base_theta")]
++        robot_base_theta = self.env.scene["robot"].data.joint_pos.torch[:, self._joint_names.index("base_theta")]
+         wheel_action_world = convert_lekiwi_wheel_action_robot2env(wheel_action_user, robot_base_theta)[0]
+ 
+         return {
+diff --git a/source/leisaac/leisaac/enhance/assets/cloth_object/cloth_object.py b/source/leisaac/leisaac/enhance/assets/cloth_object/cloth_object.py
+index 80ef087..3cf94a4 100644
+--- a/source/leisaac/leisaac/enhance/assets/cloth_object/cloth_object.py
++++ b/source/leisaac/leisaac/enhance/assets/cloth_object/cloth_object.py
+@@ -5,8 +5,14 @@ from typing import TYPE_CHECKING
+ import isaaclab.sim as sim_utils
+ import torch
+ from isaaclab.scene import InteractiveScene
+-from isaacsim.core.prims import SingleClothPrim, SingleParticleSystem
+-from isaacsim.core.simulation_manager import SimulationManager
++try:
++    from isaacsim.core.prims import SingleClothPrim, SingleParticleSystem
++except ImportError:
++    SingleClothPrim = SingleParticleSystem = None
++try:  # Isaac Sim 5.x; not loaded under Isaac Lab 3 / Isaac Sim 6 (cloth tasks are untested there)
++    from isaacsim.core.simulation_manager import SimulationManager
++except ImportError:
++    SimulationManager = None
+ 
+ if TYPE_CHECKING:
+     from .cloth_object_cfg import ClothObjectCfg
+diff --git a/source/leisaac/leisaac/enhance/envs/direct_rl_env.py b/source/leisaac/leisaac/enhance/envs/direct_rl_env.py
+index e90711c..d92f06a 100644
+--- a/source/leisaac/leisaac/enhance/envs/direct_rl_env.py
++++ b/source/leisaac/leisaac/enhance/envs/direct_rl_env.py
+@@ -5,7 +5,6 @@ import torch
+ from isaaclab.envs.common import VecEnvObs, VecEnvStepReturn
+ from isaaclab.envs.direct_rl_env import DirectRLEnv
+ from isaaclab.managers import RecorderManager
+-from isaacsim.core.simulation_manager import SimulationManager
+ 
+ from .direct_rl_env_cfg import RecorderEnhanceDirectRLEnvCfg
+ 
+@@ -144,7 +143,8 @@ class RecorderEnhanceDirectRLEnv(DirectRLEnv):
+             self.recorder_manager.record_post_reset(indices)
+ 
+         if self.cfg.wait_for_textures and self.sim.has_rtx_sensors():
+-            while SimulationManager.assets_loading():
++            # Isaac Lab 3: the physics manager owns asset-loading state (isaacsim.core.simulation_manager is not loaded)
++            while getattr(self.sim.physics_manager, "assets_loading", lambda: False)():
+                 self.sim.render()
+ 
+         # return observations
+diff --git a/source/leisaac/leisaac/enhance/envs/manager_based_rl_leisaac_mimic_env.py b/source/leisaac/leisaac/enhance/envs/manager_based_rl_leisaac_mimic_env.py
+index 187678c..1322e7e 100644
+--- a/source/leisaac/leisaac/enhance/envs/manager_based_rl_leisaac_mimic_env.py
++++ b/source/leisaac/leisaac/enhance/envs/manager_based_rl_leisaac_mimic_env.py
+@@ -14,8 +14,8 @@ class ManagerBasedRLLeIsaacMimicEnv(ManagerBasedRLMimicEnv):
+     def __init__(self, cfg: ManagerBasedRLEnvCfg, render_mode: str | None = None, **kwargs):
+         cfg.use_teleop_device(f"mimic_{cfg.task_type}")
+         super().__init__(cfg, render_mode, **kwargs)
+-        self.robot_root_pos = self.scene["robot"].data.root_pos_w
+-        self.robot_root_quat = self.scene["robot"].data.root_quat_w
++        self.robot_root_pos = self.scene["robot"].data.root_pos_w.torch
++        self.robot_root_quat = self.scene["robot"].data.root_quat_w.torch
+         self.task_type = cfg.task_type
+ 
+     def get_robot_eef_pose(self, eef_name: str, env_ids: Sequence[int] | None = None) -> torch.Tensor:
+diff --git a/source/leisaac/leisaac/enhance/envs/mdp/__init__.py b/source/leisaac/leisaac/enhance/envs/mdp/__init__.py
+index 14b2373..b8ed03f 100644
+--- a/source/leisaac/leisaac/enhance/envs/mdp/__init__.py
++++ b/source/leisaac/leisaac/enhance/envs/mdp/__init__.py
+@@ -1,3 +1,4 @@
++from isaaclab.managers import ActionTermCfg  # Isaac Lab 3's lazy isaaclab.envs.mdp no longer re-exports it
+ from .events import *
+ from .observations import *
+ from .terminations import *
+diff --git a/source/leisaac/leisaac/enhance/envs/mdp/events.py b/source/leisaac/leisaac/enhance/envs/mdp/events.py
+index 2853083..639c1ea 100644
+--- a/source/leisaac/leisaac/enhance/envs/mdp/events.py
++++ b/source/leisaac/leisaac/enhance/envs/mdp/events.py
+@@ -9,6 +9,13 @@ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.sensors import Camera
+ 
+ 
++def _as_env_ids(env, env_ids) -> torch.Tensor:
++    """Isaac Lab 3 passes ``slice(None)`` for "all envs" where 2.x passed an index tensor."""
++    if env_ids is None or isinstance(env_ids, slice):
++        return torch.arange(env.num_envs, device=env.device)[env_ids if isinstance(env_ids, slice) else slice(None)]
++    return env_ids
++
++
+ def randomize_camera_uniform(
+     env: ManagerBasedRLEnv,
+     env_ids: torch.Tensor,
+@@ -26,14 +33,15 @@ def randomize_camera_uniform(
+     ``(min, max)``. If the dictionary does not contain a key, the position or rotation is set to zero for that axis.
+     """
+     asset: Camera = env.scene[asset_cfg.name]
++    env_ids = _as_env_ids(env, env_ids)
+ 
+-    ori_pos_w = asset.data.pos_w[env_ids]
++    ori_pos_w = asset.data.pos_w.torch[env_ids]
+     if convention == "ros":
+-        ori_quat_w = asset.data.quat_w_ros[env_ids]
++        ori_quat_w = asset.data.quat_w_ros.torch[env_ids]
+     elif convention == "opengl":
+-        ori_quat_w = asset.data.quat_w_opengl[env_ids]
++        ori_quat_w = asset.data.quat_w_opengl.torch[env_ids]
+     elif convention == "world":
+-        ori_quat_w = asset.data.quat_w_world[env_ids]
++        ori_quat_w = asset.data.quat_w_world.torch[env_ids]
+ 
+     range_list = [pose_range.get(key, (0.0, 0.0)) for key in ["x", "y", "z", "roll", "pitch", "yaw"]]
+     ranges = torch.tensor(range_list, device=asset.device)
+@@ -63,6 +71,7 @@ def randomize_particle_object_uniform(
+     ``(min, max)``. If the dictionary does not contain a key, the position or rotation is set to zero for that axis.
+     """
+     particle_object = env.scene.particle_objects[asset_cfg.name]
++    env_ids = _as_env_ids(env, env_ids)
+     ori_world_pos, ori_world_quat = particle_object.get_world_poses()
+ 
+     range_list = [pose_range.get(key, (0.0, 0.0)) for key in ["x", "y", "z", "roll", "pitch", "yaw"]]
+diff --git a/source/leisaac/leisaac/enhance/envs/mdp/observations.py b/source/leisaac/leisaac/enhance/envs/mdp/observations.py
+index 921bc6b..29bdb09 100644
+--- a/source/leisaac/leisaac/enhance/envs/mdp/observations.py
++++ b/source/leisaac/leisaac/enhance/envs/mdp/observations.py
+@@ -2,12 +2,38 @@ import isaaclab.utils.math as math_utils
+ import torch
+ from isaaclab.assets import Articulation
+ from isaaclab.envs import ManagerBasedEnv, ManagerBasedRLEnv
+-from isaaclab.envs.mdp.observations import image
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.sensors import FrameTransformer
+ from leisaac.utils.robot_utils import convert_lekiwi_wheel_action_env2robot
+ 
+ 
++def image(
++    env: ManagerBasedEnv,
++    sensor_cfg: SceneEntityCfg = SceneEntityCfg("tiled_camera"),
++    data_type: str = "rgb",
++    convert_perspective_to_orthogonal: bool = False,
++    normalize: bool = True,
++) -> torch.Tensor:
++    """Isaac Lab 2.x ``mdp.image`` signature on Isaac Lab 3 (which replaced it with class terms like ``image_rgb``).
++
++    LeIsaac only reads raw images (``normalize=False``): RGB as uint8 (alpha dropped), other types as stored.
++    """
++    sensor = env.scene.sensors[sensor_cfg.name]
++    images = sensor.data.output[data_type]
++    images = images.torch if hasattr(images, "torch") else images  # Isaac Lab 3 camera buffers are warp-backed
++    if data_type == "distance_to_camera" and convert_perspective_to_orthogonal:
++        images = math_utils.orthogonalize_perspective_depth(images, sensor.data.intrinsic_matrices.torch)
++    if data_type in ("rgb", "rgba"):
++        images = images[..., :3]
++        if normalize:
++            images = images.float() / 255.0
++            images -= images.mean(dim=(1, 2), keepdim=True)
++    elif normalize and "distance_to" in data_type:
++        images = images.clone()
++        images[images == float("inf")] = 0
++    return images
++
++
+ def overlay_image(
+     env: ManagerBasedEnv,
+     sensor_cfg: SceneEntityCfg = SceneEntityCfg("tiled_camera"),
+@@ -98,9 +124,9 @@ def ee_frame_state(
+     Return the state of the end effector frame in the robot coordinate system.
+     """
+     robot = env.scene[robot_cfg.name]
+-    robot_root_pos, robot_root_quat = robot.data.root_pos_w, robot.data.root_quat_w
++    robot_root_pos, robot_root_quat = robot.data.root_pos_w.torch, robot.data.root_quat_w.torch
+     ee_frame: FrameTransformer = env.scene[ee_frame_cfg.name]
+-    ee_frame_pos, ee_frame_quat = ee_frame.data.target_pos_w[:, 0, :], ee_frame.data.target_quat_w[:, 0, :]
++    ee_frame_pos, ee_frame_quat = ee_frame.data.target_pos_w.torch[:, 0, :], ee_frame.data.target_quat_w.torch[:, 0, :]
+     ee_frame_pos_robot, ee_frame_quat_robot = math_utils.subtract_frame_transforms(
+         robot_root_pos, robot_root_quat, ee_frame_pos, ee_frame_quat
+     )
+@@ -116,7 +142,7 @@ def joint_pos_target(env: ManagerBasedEnv, asset_cfg: SceneEntityCfg = SceneEnti
+     """
+     # extract the used quantities (to enable type-hinting)
+     asset: Articulation = env.scene[asset_cfg.name]
+-    return asset.data.joint_pos_target[:, asset_cfg.joint_ids]
++    return asset.data.joint_pos_target.torch[:, asset_cfg.joint_ids]
+ 
+ 
+ def user_based_velocity_action(
+@@ -129,12 +155,12 @@ def user_based_velocity_action(
+     """
+     asset: Articulation = env.scene[asset_cfg.name]
+     rotate_joint_name = wheel_joint_names[2]
+-    base_theta = asset.data.joint_pos[:, asset.joint_names.index(rotate_joint_name)]
++    base_theta = asset.data.joint_pos.torch[:, asset.joint_names.index(rotate_joint_name)]
+     wheel_vel_action = torch.stack(
+         [
+-            asset.data.joint_vel_target[:, asset.joint_names.index(wheel_joint_names[0])],  # base_x
+-            asset.data.joint_vel_target[:, asset.joint_names.index(wheel_joint_names[1])],  # base_y
+-            asset.data.joint_vel_target[:, asset.joint_names.index(wheel_joint_names[2])],  # base_theta
++            asset.data.joint_vel_target.torch[:, asset.joint_names.index(wheel_joint_names[0])],  # base_x
++            asset.data.joint_vel_target.torch[:, asset.joint_names.index(wheel_joint_names[1])],  # base_y
++            asset.data.joint_vel_target.torch[:, asset.joint_names.index(wheel_joint_names[2])],  # base_theta
+         ],
+         dim=-1,
+     )
+@@ -151,12 +177,12 @@ def user_based_velocity_state(
+     """
+     asset: Articulation = env.scene[asset_cfg.name]
+     rotate_joint_name = wheel_joint_names[2]
+-    base_theta = asset.data.joint_pos[:, asset.joint_names.index(rotate_joint_name)]
++    base_theta = asset.data.joint_pos.torch[:, asset.joint_names.index(rotate_joint_name)]
+     wheel_vel_action = torch.stack(
+         [
+-            asset.data.joint_vel[:, asset.joint_names.index(wheel_joint_names[0])],  # base_x
+-            asset.data.joint_vel[:, asset.joint_names.index(wheel_joint_names[1])],  # base_y
+-            asset.data.joint_vel[:, asset.joint_names.index(wheel_joint_names[2])],  # base_theta
++            asset.data.joint_vel.torch[:, asset.joint_names.index(wheel_joint_names[0])],  # base_x
++            asset.data.joint_vel.torch[:, asset.joint_names.index(wheel_joint_names[1])],  # base_y
++            asset.data.joint_vel.torch[:, asset.joint_names.index(wheel_joint_names[2])],  # base_theta
+         ],
+         dim=-1,
+     )
+diff --git a/source/leisaac/leisaac/enhance/envs/mdp/terminations.py b/source/leisaac/leisaac/enhance/envs/mdp/terminations.py
+index cc8bd25..0c67588 100644
+--- a/source/leisaac/leisaac/enhance/envs/mdp/terminations.py
++++ b/source/leisaac/leisaac/enhance/envs/mdp/terminations.py
+@@ -31,13 +31,13 @@ def object_in_container(
+     done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+ 
+     container: RigidObject = env.scene[container_cfg.name]
+-    container_x = container.data.root_pos_w[:, 0] - env.scene.env_origins[:, 0]
+-    container_y = container.data.root_pos_w[:, 1] - env.scene.env_origins[:, 1]
++    container_x = container.data.root_pos_w.torch[:, 0] - env.scene.env_origins[:, 0]
++    container_y = container.data.root_pos_w.torch[:, 1] - env.scene.env_origins[:, 1]
+ 
+     object: RigidObject = env.scene[object_cfg.name]
+-    object_x = object.data.root_pos_w[:, 0] - env.scene.env_origins[:, 0]
+-    object_y = object.data.root_pos_w[:, 1] - env.scene.env_origins[:, 1]
+-    object_z = object.data.root_pos_w[:, 2] - env.scene.env_origins[:, 2]
++    object_x = object.data.root_pos_w.torch[:, 0] - env.scene.env_origins[:, 0]
++    object_y = object.data.root_pos_w.torch[:, 1] - env.scene.env_origins[:, 1]
++    object_z = object.data.root_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
+ 
+     done = torch.logical_and(done, object_x < container_x + x_range[1])
+     done = torch.logical_and(done, object_x > container_x + x_range[0])
+diff --git a/source/leisaac/leisaac/enhance/managers/lerobot_recorder_manager.py b/source/leisaac/leisaac/enhance/managers/lerobot_recorder_manager.py
+index 5903631..f859c1b 100644
+--- a/source/leisaac/leisaac/enhance/managers/lerobot_recorder_manager.py
++++ b/source/leisaac/leisaac/enhance/managers/lerobot_recorder_manager.py
+@@ -46,7 +46,7 @@ class LeRobotRecorderManager(RecorderManager):
+         self._dataset_file_handler.finalize()
+ 
+     def reset(self, env_ids: Sequence[int] | None = None) -> dict[str, torch.Tensor]:
+-        if env_ids is None:
++        if env_ids is None or isinstance(env_ids, slice):  # Isaac Lab 3 passes slice(None) for all envs
+             env_ids = list(range(self._env.num_envs))
+         self._env_steps_record[env_ids] = 0
+         return super().reset(env_ids)
+@@ -68,7 +68,7 @@ class LeRobotRecorderManager(RecorderManager):
+         if len(self.active_terms) == 0:
+             return
+ 
+-        if env_ids is None:
++        if env_ids is None or isinstance(env_ids, slice):  # Isaac Lab 3 passes slice(None) for all envs
+             env_ids = list(range(self._env.num_envs))
+         if isinstance(env_ids, torch.Tensor):
+             env_ids = env_ids.tolist()
+@@ -100,7 +100,7 @@ class LeRobotRecorderManager(RecorderManager):
+         if len(self.active_terms) == 0:
+             return
+ 
+-        if env_ids is None:
++        if env_ids is None or isinstance(env_ids, slice):  # Isaac Lab 3 passes slice(None) for all envs
+             env_ids = list(range(self._env.num_envs))
+         if isinstance(env_ids, torch.Tensor):
+             env_ids = env_ids.tolist()
+diff --git a/source/leisaac/leisaac/enhance/managers/recorder_manager.py b/source/leisaac/leisaac/enhance/managers/recorder_manager.py
+index 5a5fa34..87532ee 100644
+--- a/source/leisaac/leisaac/enhance/managers/recorder_manager.py
++++ b/source/leisaac/leisaac/enhance/managers/recorder_manager.py
+@@ -91,7 +91,7 @@ class StreamingRecorderManager(RecorderManager):
+         if len(self.active_terms) == 0:
+             return
+ 
+-        if env_ids is None:
++        if env_ids is None or isinstance(env_ids, slice):  # Isaac Lab 3 passes slice(None) for all envs
+             env_ids = list(range(self._env.num_envs))
+         if isinstance(env_ids, torch.Tensor):
+             env_ids = env_ids.tolist()
+@@ -127,7 +127,7 @@ class StreamingRecorderManager(RecorderManager):
+                     self._exported_failed_episode_count[env_id] = self._exported_failed_episode_count.get(env_id, 0) + 1
+ 
+     def _clear_episode_cache(self, env_ids: Sequence[int] | None = None) -> None:
+-        if env_ids is None:
++        if env_ids is None or isinstance(env_ids, slice):  # Isaac Lab 3 passes slice(None) for all envs
+             env_ids = list(range(self._env.num_envs))
+         for env_id in env_ids:
+             del self._episodes[env_id]._data
+@@ -143,7 +143,7 @@ class StreamingRecorderManager(RecorderManager):
+         if len(self.active_terms) == 0:
+             return
+ 
+-        if env_ids is None:
++        if env_ids is None or isinstance(env_ids, slice):  # Isaac Lab 3 passes slice(None) for all envs
+             env_ids = list(range(self._env.num_envs))
+         if isinstance(env_ids, torch.Tensor):
+             env_ids = env_ids.tolist()
+diff --git a/source/leisaac/leisaac/tasks/clean_toy_table/mdp/terminations.py b/source/leisaac/leisaac/tasks/clean_toy_table/mdp/terminations.py
+index a3e9249..f884c74 100644
+--- a/source/leisaac/leisaac/tasks/clean_toy_table/mdp/terminations.py
++++ b/source/leisaac/leisaac/tasks/clean_toy_table/mdp/terminations.py
+@@ -29,13 +29,13 @@ def objs_in_box(
+     """
+     done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+     box: RigidObject = env.scene[box_cfg.name]
+-    box_x = box.data.root_pos_w[:, 0] - env.scene.env_origins[:, 0]
+-    box_y = box.data.root_pos_w[:, 1] - env.scene.env_origins[:, 1]
++    box_x = box.data.root_pos_w.torch[:, 0] - env.scene.env_origins[:, 0]
++    box_y = box.data.root_pos_w.torch[:, 1] - env.scene.env_origins[:, 1]
+ 
+     for object_cfg in object_cfg_list:
+         object: RigidObject = env.scene[object_cfg.name]
+-        object_x = object.data.root_pos_w[:, 0] - env.scene.env_origins[:, 0]
+-        object_y = object.data.root_pos_w[:, 1] - env.scene.env_origins[:, 1]
++        object_x = object.data.root_pos_w.torch[:, 0] - env.scene.env_origins[:, 0]
++        object_y = object.data.root_pos_w.torch[:, 1] - env.scene.env_origins[:, 1]
+         done = torch.logical_and(done, object_x < box_x + x_range[1])
+         done = torch.logical_and(done, object_x > box_x + x_range[0])
+         done = torch.logical_and(done, object_y < box_y + y_range[1])
+@@ -43,14 +43,14 @@ def objs_in_box(
+ 
+     if "robot" in env.scene.keys():
+         done = torch.logical_and(
+-            done, is_so101_at_rest_pose(env.scene["robot"].data.joint_pos, env.scene["robot"].data.joint_names)
++            done, is_so101_at_rest_pose(env.scene["robot"].data.joint_pos.torch, env.scene["robot"].data.joint_names)
+         )
+     else:
+         done = torch.logical_and(
+-            done, is_so101_at_rest_pose(env.scene["left_arm"].data.joint_pos, env.scene["left_arm"].data.joint_names)
++            done, is_so101_at_rest_pose(env.scene["left_arm"].data.joint_pos.torch, env.scene["left_arm"].data.joint_names)
+         )
+         done = torch.logical_and(
+-            done, is_so101_at_rest_pose(env.scene["right_arm"].data.joint_pos, env.scene["right_arm"].data.joint_names)
++            done, is_so101_at_rest_pose(env.scene["right_arm"].data.joint_pos.torch, env.scene["right_arm"].data.joint_names)
+         )
+ 
+     return done
+diff --git a/source/leisaac/leisaac/tasks/cleanup_trash/cleanup_trash_env_cfg.py b/source/leisaac/leisaac/tasks/cleanup_trash/cleanup_trash_env_cfg.py
+index 95c84fd..df19c75 100644
+--- a/source/leisaac/leisaac/tasks/cleanup_trash/cleanup_trash_env_cfg.py
++++ b/source/leisaac/leisaac/tasks/cleanup_trash/cleanup_trash_env_cfg.py
+@@ -59,7 +59,7 @@ class CleanupTrashEnvCfg(LeKiwiTaskEnvCfg):
+         self.viewer.lookat = (-4.4, 3.6, -2.7)
+ 
+         self.scene.robot.init_state.pos = (-2.3, 0.8, 0.035)
+-        self.scene.robot.init_state.rot = (1.0, 0.0, 0.0, 0.0)
++        self.scene.robot.init_state.rot = (0.0, 0.0, 0.0, 1.0)
+ 
+         parse_usd_and_create_subassets(LOFT_USD_PATH, self, specific_name_list=["GarbageCan003", "Tissue005"])
+ 
+diff --git a/source/leisaac/leisaac/tasks/fold_cloth/direct/fold_cloth_bi_arm_env.py b/source/leisaac/leisaac/tasks/fold_cloth/direct/fold_cloth_bi_arm_env.py
+index e583ed1..6dbff91 100644
+--- a/source/leisaac/leisaac/tasks/fold_cloth/direct/fold_cloth_bi_arm_env.py
++++ b/source/leisaac/leisaac/tasks/fold_cloth/direct/fold_cloth_bi_arm_env.py
+@@ -3,6 +3,7 @@ from collections.abc import Sequence
+ import torch
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.utils import configclass
++from leisaac.utils.env_utils import set_rtx
+ from leisaac.assets.scenes.bedroom import LIGHTWHEEL_BEDROOM_USD_PATH
+ from leisaac.enhance.assets import ClothObject
+ from leisaac.enhance.envs.mdp.recorders.recorders_cfg import (
+@@ -37,7 +38,7 @@ class FoldClothBiArmEnvCfg(BiArmTaskDirectEnvCfg):
+         self.scene.right_arm.init_state.pos = (-0.72, 8.35, 3.25)
+ 
+         # some settings for cloth simulation
+-        self.sim.render.antialiasing_mode = "FXAA"
++        set_rtx(antialiasing_mode="FXAA")
+         self.decimation = 2
+ 
+         self.dynamic_reset_gripper_effort_limit = False
+diff --git a/source/leisaac/leisaac/tasks/fold_cloth/fold_cloth_bi_arm_env_cfg.py b/source/leisaac/leisaac/tasks/fold_cloth/fold_cloth_bi_arm_env_cfg.py
+index b5963c9..e0dda9a 100644
+--- a/source/leisaac/leisaac/tasks/fold_cloth/fold_cloth_bi_arm_env_cfg.py
++++ b/source/leisaac/leisaac/tasks/fold_cloth/fold_cloth_bi_arm_env_cfg.py
+@@ -1,5 +1,6 @@
+ from isaaclab.assets import AssetBaseCfg
+ from isaaclab.utils import configclass
++from leisaac.utils.env_utils import set_rtx
+ from leisaac.assets.scenes.bedroom import (
+     LIGHTWHEEL_BEDROOM_CFG,
+     LIGHTWHEEL_BEDROOM_USD_PATH,
+@@ -50,7 +51,7 @@ class FoldClothBiArmEnvCfg(BiArmTaskEnvCfg):
+         self.scene.right_arm.init_state.pos = (-0.72, 8.35, 3.25)
+ 
+         # some settings for cloth simulation
+-        self.sim.render.antialiasing_mode = "FXAA"
++        set_rtx(antialiasing_mode="FXAA")
+         self.decimation = 2
+ 
+         self.dynamic_reset_gripper_effort_limit = False
+diff --git a/source/leisaac/leisaac/tasks/fold_cloth/mdp/terminations.py b/source/leisaac/leisaac/tasks/fold_cloth/mdp/terminations.py
+index 6e1ae19..3b2d342 100644
+--- a/source/leisaac/leisaac/tasks/fold_cloth/mdp/terminations.py
++++ b/source/leisaac/leisaac/tasks/fold_cloth/mdp/terminations.py
+@@ -29,8 +29,8 @@ def cloth_folded(
+     """
+     done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+     is_rest = torch.logical_and(
+-        is_so101_at_rest_pose(env.scene["left_arm"].data.joint_pos, env.scene["left_arm"].data.joint_names),
+-        is_so101_at_rest_pose(env.scene["right_arm"].data.joint_pos, env.scene["right_arm"].data.joint_names),
++        is_so101_at_rest_pose(env.scene["left_arm"].data.joint_pos.torch, env.scene["left_arm"].data.joint_names),
++        is_so101_at_rest_pose(env.scene["right_arm"].data.joint_pos.torch, env.scene["right_arm"].data.joint_names),
+     )
+     done = torch.logical_and(done, is_rest)
+ 
+diff --git a/source/leisaac/leisaac/tasks/lift_cube/lift_cube_env_cfg.py b/source/leisaac/leisaac/tasks/lift_cube/lift_cube_env_cfg.py
+index 05af275..dffa180 100644
+--- a/source/leisaac/leisaac/tasks/lift_cube/lift_cube_env_cfg.py
++++ b/source/leisaac/leisaac/tasks/lift_cube/lift_cube_env_cfg.py
+@@ -37,8 +37,8 @@ class LiftCubeSceneCfg(SingleArmTaskSceneCfg):
+     front: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Robot/base/front_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(-0.6, -0.75, 0.38), rot=(0.77337, 0.55078, -0.2374, -0.20537), convention="opengl"
+-        ),  # wxyz
++            pos=(-0.6, -0.75, 0.38), rot=(0.55078, -0.2374, -0.20537, 0.77337), convention="opengl"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=40.6,
+diff --git a/source/leisaac/leisaac/tasks/lift_cube/mdp/observations.py b/source/leisaac/leisaac/tasks/lift_cube/mdp/observations.py
+index eb808e5..6131355 100644
+--- a/source/leisaac/leisaac/tasks/lift_cube/mdp/observations.py
++++ b/source/leisaac/leisaac/tasks/lift_cube/mdp/observations.py
+@@ -18,10 +18,10 @@ def object_grasped(
+     ee_frame: FrameTransformer = env.scene[ee_frame_cfg.name]
+     object: RigidObject = env.scene[object_cfg.name]
+ 
+-    object_pos = object.data.root_pos_w
+-    end_effector_pos = ee_frame.data.target_pos_w[:, 1, :]
++    object_pos = object.data.root_pos_w.torch
++    end_effector_pos = ee_frame.data.target_pos_w.torch[:, 1, :]
+     pos_diff = torch.linalg.vector_norm(object_pos - end_effector_pos, dim=1)
+ 
+-    grasped = torch.logical_and(pos_diff < diff_threshold, robot.data.joint_pos[:, -1] < grasp_threshold)
++    grasped = torch.logical_and(pos_diff < diff_threshold, robot.data.joint_pos.torch[:, -1] < grasp_threshold)
+ 
+     return grasped
+diff --git a/source/leisaac/leisaac/tasks/lift_cube/mdp/terminations.py b/source/leisaac/leisaac/tasks/lift_cube/mdp/terminations.py
+index 878e222..75a85e1 100644
+--- a/source/leisaac/leisaac/tasks/lift_cube/mdp/terminations.py
++++ b/source/leisaac/leisaac/tasks/lift_cube/mdp/terminations.py
+@@ -30,9 +30,9 @@ def cube_height_above_base(
+     done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+     cube: RigidObject = env.scene[cube_cfg.name]
+     robot: Articulation = env.scene[robot_cfg.name]
+-    cube_height = cube.data.root_pos_w[:, 2]
++    cube_height = cube.data.root_pos_w.torch[:, 2]
+     base_index = robot.data.body_names.index(robot_base_name)
+-    robot_base_height = robot.data.body_pos_w[:, base_index, 2]
++    robot_base_height = robot.data.body_pos_w.torch[:, base_index, 2]
+     above_base = cube_height - robot_base_height > height_threshold
+     done = torch.logical_and(done, above_base)
+ 
+diff --git a/source/leisaac/leisaac/tasks/pick_orange/mdp/observations.py b/source/leisaac/leisaac/tasks/pick_orange/mdp/observations.py
+index 8123d9b..3bc9959 100644
+--- a/source/leisaac/leisaac/tasks/pick_orange/mdp/observations.py
++++ b/source/leisaac/leisaac/tasks/pick_orange/mdp/observations.py
+@@ -18,11 +18,11 @@ def orange_grasped(
+     ee_frame: FrameTransformer = env.scene[ee_frame_cfg.name]
+     object: RigidObject = env.scene[object_cfg.name]
+ 
+-    object_pos = object.data.root_pos_w
+-    end_effector_pos = ee_frame.data.target_pos_w[:, 1, :]
++    object_pos = object.data.root_pos_w.torch
++    end_effector_pos = ee_frame.data.target_pos_w.torch[:, 1, :]
+     pos_diff = torch.linalg.vector_norm(object_pos - end_effector_pos, dim=1)
+ 
+-    grasped = torch.logical_and(pos_diff < diff_threshold, robot.data.joint_pos[:, -1] < grasp_threshold)
++    grasped = torch.logical_and(pos_diff < diff_threshold, robot.data.joint_pos.torch[:, -1] < grasp_threshold)
+ 
+     return grasped
+ 
+@@ -44,18 +44,18 @@ def put_orange_to_plate(
+     orange: RigidObject = env.scene[object_cfg.name]
+     plate: RigidObject = env.scene[plate_cfg.name]
+ 
+-    plate_x, plate_y = plate.data.root_pos_w[:, 0], plate.data.root_pos_w[:, 1]
+-    orange_x, orange_y = orange.data.root_pos_w[:, 0], orange.data.root_pos_w[:, 1]
++    plate_x, plate_y = plate.data.root_pos_w.torch[:, 0], plate.data.root_pos_w.torch[:, 1]
++    orange_x, orange_y = orange.data.root_pos_w.torch[:, 0], orange.data.root_pos_w.torch[:, 1]
+     orange_in_plate_x = torch.logical_and(orange_x < plate_x + x_range[1], orange_x > plate_x + x_range[0])
+     orange_in_plate_y = torch.logical_and(orange_y < plate_y + y_range[1], orange_y > plate_y + y_range[0])
+     orange_in_plate = torch.logical_and(orange_in_plate_x, orange_in_plate_y)
+ 
+-    end_effector_pos = ee_frame.data.target_pos_w[:, 1, :]
+-    orange_pos = orange.data.root_pos_w
++    end_effector_pos = ee_frame.data.target_pos_w.torch[:, 1, :]
++    orange_pos = orange.data.root_pos_w.torch
+     pos_diff = torch.linalg.vector_norm(orange_pos - end_effector_pos, dim=1)
+     ee_near_to_orange = pos_diff < diff_threshold
+ 
+-    gripper_open = robot.data.joint_pos[:, -1] > grasp_threshold
++    gripper_open = robot.data.joint_pos.torch[:, -1] > grasp_threshold
+ 
+     placed = torch.logical_and(orange_in_plate, ee_near_to_orange)
+     placed = torch.logical_and(placed, gripper_open)
+diff --git a/source/leisaac/leisaac/tasks/pick_orange/mdp/terminations.py b/source/leisaac/leisaac/tasks/pick_orange/mdp/terminations.py
+index de747bf..d106115 100644
+--- a/source/leisaac/leisaac/tasks/pick_orange/mdp/terminations.py
++++ b/source/leisaac/leisaac/tasks/pick_orange/mdp/terminations.py
+@@ -34,15 +34,15 @@ def task_done(
+     """
+     done = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+     plate: RigidObject = env.scene[plate_cfg.name]
+-    plate_x = plate.data.root_pos_w[:, 0] - env.scene.env_origins[:, 0]
+-    plate_y = plate.data.root_pos_w[:, 1] - env.scene.env_origins[:, 1]
+-    plate_height = plate.data.root_pos_w[:, 2] - env.scene.env_origins[:, 2]
++    plate_x = plate.data.root_pos_w.torch[:, 0] - env.scene.env_origins[:, 0]
++    plate_y = plate.data.root_pos_w.torch[:, 1] - env.scene.env_origins[:, 1]
++    plate_height = plate.data.root_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
+ 
+     for orange_cfg in oranges_cfg:
+         orange: RigidObject = env.scene[orange_cfg.name]
+-        orange_x = orange.data.root_pos_w[:, 0] - env.scene.env_origins[:, 0]
+-        orange_y = orange.data.root_pos_w[:, 1] - env.scene.env_origins[:, 1]
+-        orange_height = orange.data.root_pos_w[:, 2] - env.scene.env_origins[:, 2]
++        orange_x = orange.data.root_pos_w.torch[:, 0] - env.scene.env_origins[:, 0]
++        orange_y = orange.data.root_pos_w.torch[:, 1] - env.scene.env_origins[:, 1]
++        orange_height = orange.data.root_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
+ 
+         done = torch.logical_and(done, orange_x < plate_x + x_range[1])
+         done = torch.logical_and(done, orange_x > plate_x + x_range[0])
+@@ -51,7 +51,7 @@ def task_done(
+         done = torch.logical_and(done, orange_height < plate_height + height_range[1])
+         done = torch.logical_and(done, orange_height > plate_height + height_range[0])
+ 
+-    joint_pos = env.scene["robot"].data.joint_pos
++    joint_pos = env.scene["robot"].data.joint_pos.torch
+     joint_names = env.scene["robot"].data.joint_names
+     done = torch.logical_and(done, is_so101_at_rest_pose(joint_pos, joint_names))
+ 
+diff --git a/source/leisaac/leisaac/tasks/template/bi_arm_env_cfg.py b/source/leisaac/leisaac/tasks/template/bi_arm_env_cfg.py
+index ecca973..f26ce6f 100644
+--- a/source/leisaac/leisaac/tasks/template/bi_arm_env_cfg.py
++++ b/source/leisaac/leisaac/tasks/template/bi_arm_env_cfg.py
+@@ -18,6 +18,8 @@ from isaaclab.scene import InteractiveSceneCfg
+ from isaaclab.sensors import TiledCameraCfg
+ from isaaclab.utils import configclass
+ from isaaclab.utils.datasets.episode_data import EpisodeData
++from leisaac.utils.env_utils import set_rtx
++from leisaac.utils.env_utils import set_physx
+ from leisaac.assets.robots.lerobot import SO101_FOLLOWER_CFG
+ from leisaac.devices.action_process import init_action_cfg, preprocess_device_action
+ from leisaac.enhance.datasets.lerobot_dataset_handler import LeRobotDatasetCfg
+@@ -40,8 +42,8 @@ class BiArmTaskSceneCfg(InteractiveSceneCfg):
+     left_wrist: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Left_Robot/gripper/left_wrist_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(-0.001, 0.1, -0.04), rot=(-0.404379, -0.912179, -0.0451242, 0.0486914), convention="ros"
+-        ),  # wxyz
++            pos=(-0.001, 0.1, -0.04), rot=(-0.912179, -0.0451242, 0.0486914, -0.404379), convention="ros"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=36.5,
+@@ -58,8 +60,8 @@ class BiArmTaskSceneCfg(InteractiveSceneCfg):
+     right_wrist: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Right_Robot/gripper/right_wrist_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(-0.001, 0.1, -0.04), rot=(-0.404379, -0.912179, -0.0451242, 0.0486914), convention="ros"
+-        ),  # wxyz
++            pos=(-0.001, 0.1, -0.04), rot=(-0.912179, -0.0451242, 0.0486914, -0.404379), convention="ros"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=36.5,
+@@ -76,8 +78,8 @@ class BiArmTaskSceneCfg(InteractiveSceneCfg):
+     top: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Right_Robot/base/top_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(0.225, -0.5, 0.6), rot=(0.1650476, -0.9862856, 0.0, 0.0), convention="ros"
+-        ),  # wxyz
++            pos=(0.225, -0.5, 0.6), rot=(-0.9862856, 0.0, 0.0, 0.1650476), convention="ros"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=28.7,
+@@ -199,9 +201,8 @@ class BiArmTaskEnvCfg(ManagerBasedRLEnvCfg):
+         self.viewer.eye = (2.5, -1.0, 1.3)
+         self.viewer.lookat = (3.6, -0.4, 1.0)
+ 
+-        self.sim.physx.bounce_threshold_velocity = 0.01
+-        self.sim.physx.friction_correlation_distance = 0.00625
+-        self.sim.render.enable_translucency = True
++        set_physx(self.sim, bounce_threshold_velocity=0.01, friction_correlation_distance=0.00625)
++        set_rtx(enable_translucency=True)
+ 
+         self.scene.left_arm.init_state.pos = (3.4, -0.65, 0.89)
+         self.scene.right_arm.init_state.pos = (3.8, -0.65, 0.89)
+diff --git a/source/leisaac/leisaac/tasks/template/direct/bi_arm_env.py b/source/leisaac/leisaac/tasks/template/direct/bi_arm_env.py
+index 73f86c5..e4d6730 100644
+--- a/source/leisaac/leisaac/tasks/template/direct/bi_arm_env.py
++++ b/source/leisaac/leisaac/tasks/template/direct/bi_arm_env.py
+@@ -6,6 +6,8 @@ import torch
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.utils import configclass
+ from isaaclab.utils.datasets.episode_data import EpisodeData
++from leisaac.utils.env_utils import set_rtx
++from leisaac.utils.env_utils import set_physx
+ from leisaac.devices.action_process import preprocess_device_action
+ from leisaac.enhance.datasets.lerobot_dataset_handler import LeRobotDatasetCfg
+ from leisaac.enhance.envs import RecorderEnhanceDirectRLEnv as DirectRLEnv
+@@ -73,9 +75,8 @@ class BiArmTaskDirectEnvCfg(DirectRLEnvCfg):
+         self.viewer.eye = (2.5, -1.0, 1.3)
+         self.viewer.lookat = (3.6, -0.4, 1.0)
+ 
+-        self.sim.physx.bounce_threshold_velocity = 0.01
+-        self.sim.physx.friction_correlation_distance = 0.00625
+-        self.sim.render.enable_translucency = True
++        set_physx(self.sim, bounce_threshold_velocity=0.01, friction_correlation_distance=0.00625)
++        set_rtx(enable_translucency=True)
+ 
+         self.scene.left_arm.init_state.pos = (3.4, -0.65, 0.89)
+         self.scene.right_arm.init_state.pos = (3.8, -0.65, 0.89)
+diff --git a/source/leisaac/leisaac/tasks/template/direct/single_arm_env.py b/source/leisaac/leisaac/tasks/template/direct/single_arm_env.py
+index 33a29e0..103aed3 100644
+--- a/source/leisaac/leisaac/tasks/template/direct/single_arm_env.py
++++ b/source/leisaac/leisaac/tasks/template/direct/single_arm_env.py
+@@ -5,6 +5,8 @@ import torch
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.utils import configclass
+ from isaaclab.utils.datasets.episode_data import EpisodeData
++from leisaac.utils.env_utils import set_rtx
++from leisaac.utils.env_utils import set_physx
+ from leisaac.devices.action_process import preprocess_device_action
+ from leisaac.enhance.datasets.lerobot_dataset_handler import LeRobotDatasetCfg
+ from leisaac.enhance.envs import RecorderEnhanceDirectRLEnv as DirectRLEnv
+@@ -66,9 +68,8 @@ class SingleArmTaskDirectEnvCfg(DirectRLEnvCfg):
+         self.viewer.eye = (1.4, -0.9, 1.2)
+         self.viewer.lookat = (2.0, -0.5, 1.0)
+ 
+-        self.sim.physx.bounce_threshold_velocity = 0.01
+-        self.sim.physx.friction_correlation_distance = 0.00625
+-        self.sim.render.enable_translucency = True
++        set_physx(self.sim, bounce_threshold_velocity=0.01, friction_correlation_distance=0.00625)
++        set_rtx(enable_translucency=True)
+ 
+         self.cameras = []
+         for cam in ["front", "wrist"]:
+diff --git a/source/leisaac/leisaac/tasks/template/lekiwi_env_cfg.py b/source/leisaac/leisaac/tasks/template/lekiwi_env_cfg.py
+index 1ba5cd3..68c11fc 100644
+--- a/source/leisaac/leisaac/tasks/template/lekiwi_env_cfg.py
++++ b/source/leisaac/leisaac/tasks/template/lekiwi_env_cfg.py
+@@ -18,6 +18,8 @@ from isaaclab.scene import InteractiveSceneCfg
+ from isaaclab.sensors import FrameTransformerCfg, OffsetCfg, TiledCameraCfg
+ from isaaclab.utils import configclass
+ from isaaclab.utils.datasets.episode_data import EpisodeData
++from leisaac.utils.env_utils import set_rtx
++from leisaac.utils.env_utils import set_physx
+ from leisaac.assets.robots.lerobot import LEKIWI_CFG
+ from leisaac.devices.action_process import init_action_cfg, preprocess_device_action
+ from leisaac.enhance.datasets.lerobot_dataset_handler import LeRobotDatasetCfg
+@@ -45,7 +47,7 @@ class LeKiwiTaskSceneCfg(InteractiveSceneCfg):
+             FrameTransformerCfg.FrameCfg(
+                 prim_path="{ENV_REGEX_NS}/Robot/jaw",
+                 name="jaw",
+-                offset=OffsetCfg(pos=(0.02, 0.052, -0.06), rot=(0.96593, 0.25882, 0.0, 0.0)),
++                offset=OffsetCfg(pos=(0.02, 0.052, -0.06), rot=(0.25882, 0.0, 0.0, 0.96593)),
+             ),  # set offset for obj detection
+         ],
+     )
+@@ -53,8 +55,8 @@ class LeKiwiTaskSceneCfg(InteractiveSceneCfg):
+     wrist: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Robot/gripper/wrist_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(-0.001, 0.1, -0.04), rot=(0.91218, -0.40438, 0.04869, 0.04512), convention="opengl"
+-        ),  # wxyz
++            pos=(-0.001, 0.1, -0.04), rot=(-0.40438, 0.04869, 0.04512, 0.91218), convention="opengl"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=36.5,
+@@ -71,8 +73,8 @@ class LeKiwiTaskSceneCfg(InteractiveSceneCfg):
+     front: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Robot/base/front_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(0.0, 0.13, 0.025), rot=(0.64279, 0.76604, 0.0, 0.0), convention="opengl"
+-        ),  # wxyz
++            pos=(0.0, 0.13, 0.025), rot=(0.76604, 0.0, 0.0, 0.64279), convention="opengl"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=36.5,
+@@ -199,9 +201,8 @@ class LeKiwiTaskEnvCfg(ManagerBasedRLEnvCfg):
+         self.viewer.eye = (1.4, -0.9, 1.2)
+         self.viewer.lookat = (2.0, -0.5, 1.0)
+ 
+-        self.sim.physx.bounce_threshold_velocity = 0.01
+-        self.sim.physx.friction_correlation_distance = 0.00625
+-        self.sim.render.enable_translucency = True
++        set_physx(self.sim, bounce_threshold_velocity=0.01, friction_correlation_distance=0.00625)
++        set_rtx(enable_translucency=True)
+ 
+         self.scene.ee_frame.visualizer_cfg.markers["frame"].scale = (0.05, 0.05, 0.05)
+ 
+diff --git a/source/leisaac/leisaac/tasks/template/single_arm_env_cfg.py b/source/leisaac/leisaac/tasks/template/single_arm_env_cfg.py
+index d337a20..b57a240 100644
+--- a/source/leisaac/leisaac/tasks/template/single_arm_env_cfg.py
++++ b/source/leisaac/leisaac/tasks/template/single_arm_env_cfg.py
+@@ -17,6 +17,8 @@ from isaaclab.scene import InteractiveSceneCfg
+ from isaaclab.sensors import FrameTransformerCfg, OffsetCfg, TiledCameraCfg
+ from isaaclab.utils import configclass
+ from isaaclab.utils.datasets.episode_data import EpisodeData
++from leisaac.utils.env_utils import set_rtx
++from leisaac.utils.env_utils import set_physx
+ from leisaac.assets.robots.lerobot import SO101_FOLLOWER_CFG
+ from leisaac.devices.action_process import init_action_cfg, preprocess_device_action
+ from leisaac.enhance.datasets.lerobot_dataset_handler import LeRobotDatasetCfg
+@@ -50,8 +52,8 @@ class SingleArmTaskSceneCfg(InteractiveSceneCfg):
+     wrist: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Robot/gripper/wrist_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(-0.001, 0.1, -0.04), rot=(-0.404379, -0.912179, -0.0451242, 0.0486914), convention="ros"
+-        ),  # wxyz
++            pos=(-0.001, 0.1, -0.04), rot=(-0.912179, -0.0451242, 0.0486914, -0.404379), convention="ros"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=36.5,
+@@ -68,8 +70,8 @@ class SingleArmTaskSceneCfg(InteractiveSceneCfg):
+     front: TiledCameraCfg = TiledCameraCfg(
+         prim_path="{ENV_REGEX_NS}/Robot/base/front_camera",
+         offset=TiledCameraCfg.OffsetCfg(
+-            pos=(0.0, -0.5, 0.6), rot=(0.1650476, -0.9862856, 0.0, 0.0), convention="ros"
+-        ),  # wxyz
++            pos=(0.0, -0.5, 0.6), rot=(-0.9862856, 0.0, 0.0, 0.1650476), convention="ros"
++        ),  # xyzw (Isaac Lab 3)
+         data_types=["rgb"],
+         spawn=sim_utils.PinholeCameraCfg(
+             focal_length=28.7,
+@@ -183,9 +185,8 @@ class SingleArmTaskEnvCfg(ManagerBasedRLEnvCfg):
+         self.viewer.eye = (1.4, -0.9, 1.2)
+         self.viewer.lookat = (2.0, -0.5, 1.0)
+ 
+-        self.sim.physx.bounce_threshold_velocity = 0.01
+-        self.sim.physx.friction_correlation_distance = 0.00625
+-        self.sim.render.enable_translucency = True
++        set_physx(self.sim, bounce_threshold_velocity=0.01, friction_correlation_distance=0.00625)
++        set_rtx(enable_translucency=True)
+ 
+         self.scene.ee_frame.visualizer_cfg.markers["frame"].scale = (0.05, 0.05, 0.05)
+ 
+diff --git a/source/leisaac/leisaac/utils/env_utils.py b/source/leisaac/leisaac/utils/env_utils.py
+index 02c6094..127dc81 100644
+--- a/source/leisaac/leisaac/utils/env_utils.py
++++ b/source/leisaac/leisaac/utils/env_utils.py
+@@ -13,7 +13,7 @@ def dynamic_reset_gripper_effort_limit_sim(env, teleop_device):
+ 
+ 
+ def write_gripper_effort_limit_sim(env, env_arm):
+-    gripper_pos = env_arm.data.body_link_pos_w[:, -1]  # [num_envs, 3]
++    gripper_pos = env_arm.data.body_link_pos_w.torch[:, -1]  # [num_envs, 3]
+     num_envs = gripper_pos.shape[0]
+ 
+     object_positions = []
+@@ -21,9 +21,9 @@ def write_gripper_effort_limit_sim(env, env_arm):
+     object_names = []
+ 
+     for name, obj in env.scene._rigid_objects.items():
+-        pos = obj.data.body_link_pos_w[:, 0]  # [num_envs, 3]
++        pos = obj.data.body_link_pos_w.torch[:, 0]  # [num_envs, 3]
+         object_positions.append(pos)
+-        object_masses.append(obj.data.default_mass)
++        object_masses.append(obj.data.default_mass.torch)
+         object_names.append(name)
+ 
+     if not object_positions:
+@@ -38,16 +38,17 @@ def write_gripper_effort_limit_sim(env, env_arm):
+ 
+     target_masses = object_masses[min_indices.cpu(), 0, 0]  # [num_envs]
+ 
+-    target_effort_limits = (target_masses / 0.15).to(env_arm._data.joint_effort_limits.device)
++    effort_limits = env_arm.data.joint_effort_limits.torch  # Isaac Lab 3: warp-backed ProxyArray
++    target_effort_limits = (target_masses / 0.15).to(effort_limits.device)
+ 
+-    current_effort_limit_sim = env_arm._data.joint_effort_limits[:, -1]  # [num_envs]
++    current_effort_limit_sim = effort_limits[:, -1]  # [num_envs]
+     need_update = torch.abs(target_effort_limits - current_effort_limit_sim) > 0.1
+ 
+     if torch.any(need_update):
+         new_limits = current_effort_limit_sim.clone()
+         new_limits[need_update] = target_effort_limits[need_update]
+ 
+-        env_arm.write_joint_effort_limit_to_sim(limits=new_limits, joint_ids=[5 for _ in range(num_envs)])
++        env_arm.write_joint_effort_limit_to_sim_index(limits=new_limits[:, None], joint_ids=[5])
+ 
+ 
+ def get_task_type(task: str, task_type: str | None = None) -> str:
+@@ -67,3 +68,22 @@ def get_task_type(task: str, task_type: str | None = None) -> str:
+ def delete_attribute(obj, attr_name):
+     if hasattr(obj, attr_name):
+         delattr(obj, attr_name)
++
++def set_physx(sim_cfg, **params):
++    """Set PhysX solver parameters on Isaac Lab 3 (``sim.physics``); Isaac Lab 2.x used ``sim.physx``."""
++    from isaaclab_physx.physics import PhysxCfg
++
++    if getattr(sim_cfg, "physics", None) is None:
++        sim_cfg.physics = PhysxCfg()
++    for key, value in params.items():
++        setattr(sim_cfg.physics, key, value)
++
++def set_rtx(**settings):
++    """Apply global RTX render settings on Isaac Lab 3; Isaac Lab 2.x set these via ``sim.render``.
++
++    e.g. ``set_rtx(enable_translucency=True, antialiasing_mode="FXAA")``.
++    """
++    from isaaclab_physx.renderers.isaac_rtx_renderer_cfg import IsaacRtxRendererGlobalSettingsCfg
++    from isaaclab_physx.renderers.isaac_rtx_renderer_utils import apply_isaac_rtx_global_settings
++
++    apply_isaac_rtx_global_settings(IsaacRtxRendererGlobalSettingsCfg(**settings))
+diff --git a/source/leisaac/leisaac/utils/general_assets.py b/source/leisaac/leisaac/utils/general_assets.py
+index 2ee01fe..1f6ffb4 100644
+--- a/source/leisaac/leisaac/utils/general_assets.py
++++ b/source/leisaac/leisaac/utils/general_assets.py
+@@ -54,9 +54,9 @@ def get_prim_pos_rot(prim):
+     matrix = xformable.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+     if matrix.Orthonormalize(issueWarning=True):
+         rot = matrix.ExtractRotationQuat()
+-        rot_list = [rot.GetReal(), rot.GetImaginary()[0], rot.GetImaginary()[1], rot.GetImaginary()[2]]
++        rot_list = [*rot.GetImaginary(), rot.GetReal()]  # xyzw (Isaac Lab 3)
+     else:
+-        rot_list = [1, 0, 0, 0]
++        rot_list = [0, 0, 0, 1]
+     pos = matrix.ExtractTranslation()
+     pos_list = list(pos)
+ 
+@@ -103,7 +103,7 @@ def get_all_joints_without_fixed(articulation_prim):
+     return [joint for joint in joints if not is_fixed_joint(joint)]
+ 
+ 
+-import isaacsim.core.utils.prims as prim_utils
++from isaaclab.sim.utils.stage import get_current_stage  # Isaac Lab 3: replaces isaacsim.core.utils.prims
+ from isaaclab.assets.articulation import ArticulationCfg
+ from isaaclab.assets.rigid_object import RigidObjectCfg
+ from isaaclab.sim.spawners.spawner_cfg import RigidObjectSpawnerCfg
+@@ -123,7 +123,7 @@ def match_specific_name(prim_path, specific_name_list, exlude_name_list):
+ 
+ @clone
+ def spawn_from_prim_path(prim_path, spawn, translation, orientation):
+-    return prim_utils.get_prim_at_path(prim_path)
++    return get_current_stage().GetPrimAtPath(prim_path)
+ 
+ 
+ def parse_usd_and_create_subassets(usd_path, env_cfg, specific_name_list=None, exclude_name_list=None):

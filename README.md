@@ -12,6 +12,12 @@ This project compares two ways to control an **SO-101 robot arm** on the same ta
 
 `python run_gui.py` opens one window where you choose any of the five and run it on the real arm.
 
+![Counterfactual synthetic demos in the simulated twin](docs/images/sim_demo.gif)
+
+*The simulated digital twin, wrist camera (sped up 2×): scripted demos, with the red and yellow cube positions
+swapped across otherwise identical scenes (top: original, bottom: swapped).
+Card 5 was fine-tuned on these demos; the code is in [sim/](sim/README.md).*
+
 **The scene:**
 - **Objects:** a red cube and a yellow cube (25 mm) and a black pencil sharpener.
 - **Cups:** a brown cup (a cardboard tape-roll holder) and a red paper cup with a white scalloped rim.
@@ -198,6 +204,19 @@ demos: the objects on their spots, the cups where they were.
 - **Log:** loading messages, episode progress (time, steps, Hz) and errors.
 
 How to link a policy, change a checkpoint, or write your own runner: [docs/GUI_POLICIES.md](docs/GUI_POLICIES.md).
+
+---
+
+## Part 3: the simulation (synthetic demos for card 5)
+
+[sim/](sim/README.md) holds the code behind card 5's synthetic demos:
+- **Twin:** a digital twin of this scene in Isaac Sim 6.2 / Isaac Lab 3, built on LeIsaac.
+- **Data:** the counterfactual demo generator and its audit.
+- **Training:** the fine-tuning set-up.
+- **Evaluation:** a closed-loop A/B evaluation in the twin.
+
+Result in the twin: fine-tuning on the synthetic demos did **not** make the policy pick cubes by colour. Both card 3
+and card 5 still choose by position. Nothing in `sim/` has been validated on the physical robot.
 
 ---
 

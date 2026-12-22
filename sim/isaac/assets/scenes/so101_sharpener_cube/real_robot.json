@@ -1,0 +1,138 @@
+{
+ "_doc": "Real SO101 (so_follower, use_degrees) <-> LeIsaac USD joint map for the sharpener/cube twin. q_menagerie = deg2rad(sign*(deg + follower_mid_shift_deg) + sim_offset_deg); q_isaac = q_menagerie - isaac_offset_rad. Gripper 0..100 -> grip_closed..grip_open rad. Leader RANGE_M100_100 value v -> deg = v*(max-min)/200*360/4095. Fitted in ~/lerobot/so101-sim (fit_offsets.py, refine) and from FK of both models.",
+ "joints": [
+  "shoulder_pan",
+  "shoulder_lift",
+  "elbow_flex",
+  "wrist_flex",
+  "wrist_roll"
+ ],
+ "sign": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "sim_offset_deg": [
+  0.0,
+  -102.09,
+  85.0,
+  77.12,
+  0.0
+ ],
+ "follower_mid_shift_deg": [
+  1.098901098901099,
+  -0.13186813186813187,
+  0.26373626373626374,
+  -63.07692307692308,
+  0.04395604395604396
+ ],
+ "isaac_offset_rad": [
+  -0.0014968285366580298,
+  0.002439225600179154,
+  0.0016879251506345823,
+  0.01257832015172572,
+  0.04962543788482926
+ ],
+ "grip_closed": -0.1745,
+ "grip_open": 2.0682480888127133,
+ "leader_range": {
+  "shoulder_pan": [
+   763,
+   3414
+  ],
+  "shoulder_lift": [
+   0,
+   4090
+  ],
+  "elbow_flex": [
+   0,
+   4093
+  ],
+  "wrist_flex": [
+   270,
+   2582
+  ],
+  "wrist_roll": [
+   0,
+   4095
+  ],
+  "gripper": [
+   1969,
+   3167
+  ]
+ },
+ "joint_limits_rad": {
+  "shoulder_lift": [
+   -1.8,
+   1.8
+  ],
+  "wrist_flex": [
+   -2.2,
+   2.2
+  ],
+  "gripper": [
+   -0.1745,
+   2.1
+  ]
+ },
+ "object_bands": {
+  "red_cube": [
+   [
+    0.163,
+    0.006
+   ],
+   [
+    0.2,
+    0.107
+   ]
+  ],
+  "yellow_cube": [
+   [
+    0.161,
+    0.011
+   ],
+   [
+    0.201,
+    0.105
+   ]
+  ],
+  "sharpener": [
+   [
+    0.172,
+    -0.121
+   ],
+   [
+    0.211,
+    -0.038
+   ]
+  ]
+ },
+ "_doc_object_bands": "Per-object [[x_lo, y_lo], [x_hi, y_hi]] (m, robot base frame): jaw positions at the grasp in the 122 real demos, +-1 cm (so101-sim fit_offsets.py).",
+ "v3_urdf_offset_deg": [
+  0.48,
+  106.07,
+  -89.05,
+  1.36,
+  -0.13
+ ],
+ "_doc_v3": "Joint map v3 (opt-in SO101_JOINTS=v3): q_urdf = deg - v3_urdf_offset_deg (Shilpitha's so101_kinematics.py, phone level at the URDF zero pose, 2026-10-22), q_isaac = deg2rad(q_urdf) - isaac_offset_rad. Validated on the real dataset's wrist frames together with her hand-eye calibration (outputs/real2sim_validation/handeye_confirm_fit.json).",
+ "mat_profile_v2": {
+  "x_m": [
+   -0.03,
+   0.08,
+   0.34,
+   0.42,
+   0.56
+  ],
+  "lift_m": [
+   0.0,
+   0.0,
+   0.005,
+   0.01,
+   0.0125
+  ]
+ },
+ "_doc_mat_profile_v2": "Twin v4 (SO101_MAT=v2): height of the mat's top surface above the robot's mounting plane (twin layout frame: x forward from the robot model's base origin, which is 3.8 cm behind the pan axis; the base rear face is at x = -0.031), piecewise linear. Measured by the user on 2026-12-07 along the centre line: the robot is clamped flat on top of the 7-8 mm mat at the open edge (x = -0.03); the board under the mat rises towards the far wall: 5 mm at the cup front (x = 0.34, cup centres 41 cm from the clamp edge, radius ~4 cm), 10 mm at the cup back (x = 0.42), 12-13 mm at the far wall (x = 0.56). Where the lift starts is unknown; assumed flat to x = 0.08 (just past the base), which gives 2.5 mm at the grasp area (x = 0.21)."
+}
