@@ -12,12 +12,6 @@ This project compares two ways to control an **SO-101 robot arm** on the same ta
 
 `python run_gui.py` opens one window where you choose any of the five and run it on the real arm.
 
-![Counterfactual synthetic demos in the simulated twin](docs/images/sim_demo.gif)
-
-*The simulated digital twin, wrist camera (sped up 2×): scripted demos, with the red and yellow cube positions
-swapped across otherwise identical scenes (top: original, bottom: swapped).
-Card 5 was fine-tuned on these demos; the code is in [sim/](sim/README.md).*
-
 **The scene:**
 - **Objects:** a red cube and a yellow cube (25 mm) and a black pencil sharpener.
 - **Cups:** a brown cup (a cardboard tape-roll holder) and a red paper cup with a white scalloped rim.
