@@ -203,16 +203,16 @@ How to link a policy, change a checkpoint, or write your own runner: [docs/GUI_P
 
 ---
 
-## Part 3: the simulation (synthetic demos for card 5)
+## Part 3: the simulation (synthetic demos for cards 4 and 5)
 
-[sim/](sim/README.md) holds the code behind card 5's synthetic demos:
+[sim/](sim/README.md) holds the code behind the synthetic demos of cards 4 and 5:
 - **Twin:** a digital twin of this scene in Isaac Sim 6.2 / Isaac Lab 3, built on LeIsaac.
 - **Data:** the counterfactual demo generator and its audit.
-- **Training:** the fine-tuning set-up.
+- **Training:** the fine-tuning set-up (card 5's SmolVLA run).
 - **Evaluation:** a closed-loop A/B evaluation in the twin.
 
 Result in the twin: fine-tuning on the synthetic demos did **not** make the policy pick cubes by colour. Both card 3
-and card 5 still choose by position. Nothing in `sim/` has been validated on the physical robot.
+and card 5 still choose by position. Card 4 was not evaluated in the twin. Nothing in `sim/` has been validated on the physical robot.
 
 ---
 

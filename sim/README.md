@@ -22,7 +22,11 @@ This folder holds the simulation side of the project. The pipeline:
 3. **Fine-tune.** SmolVLA (card 3, [shilpitha-03/smolvla_sharpener_cube](https://huggingface.co/shilpitha-03/smolvla_sharpener_cube))
    was trained further on the real demos twice plus the synthetic train split. The result is card 5:
    [vanil1/smolvla_sharpener_cube_synth](https://huggingface.co/vanil1/smolvla_sharpener_cube_synth).
-4. **Closed-loop A/B** in the twin, on 72 episodes (12 held-out layouts × original/swapped × 3 instructions) never used in training.
+   Card 4's XVLA ([shilpitha-03/xvla_so101_sharpener_cube_cotrain](https://huggingface.co/shilpitha-03/xvla_so101_sharpener_cube_cotrain))
+   was also trained with synthetic demos from this twin, on
+   [shilpitha-03/so101_sharpener_cube_cotrain](https://huggingface.co/datasets/shilpitha-03/so101_sharpener_cube_cotrain).
+   Its training set-up is not in this folder.
+4. **Closed-loop A/B** in the twin, on 72 episodes (12 held-out layouts × original/swapped × 3 instructions) never used in training. Cards 3 and 5 were compared; card 4 was not evaluated.
 
 The data and the model are on Hugging Face:
 - [vanil1/so101_sharpener_cube_lang_synth](https://huggingface.co/datasets/vanil1/so101_sharpener_cube_lang_synth):
